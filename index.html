@@ -6,17 +6,17 @@
   <title>Máy tính giải nhanh Hóa 12 HK1</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f3f7f6;
       --surface: #ffffff;
-      --surface-2: #eef2f9;
+      --surface-2: #edf5f3;
       --text: #0f172a;
       --muted: #475569;
-      --border: #d8e0ef;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #dbeafe;
-      --success: #059669;
-      --success-soft: #d1fae5;
+      --border: #cfe2dc;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: #d1fae5;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
       --warning: #d97706;
       --warning-soft: #fef3c7;
       --danger: #dc2626;
@@ -29,24 +29,24 @@
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1c2842;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #2a3a5c;
-      --primary: #60a5fa;
-      --primary-hover: #93c5fd;
-      --primary-soft: rgba(96, 165, 250, 0.16);
-      --success: #34d399;
-      --success-soft: rgba(52, 211, 153, 0.14);
+      --bg: #081214;
+      --surface: #0f1f22;
+      --surface-2: #162b2f;
+      --text: #f0fdfa;
+      --muted: #94b3ae;
+      --border: #234247;
+      --primary: #10b981;
+      --primary-hover: #34d399;
+      --primary-soft: rgba(16, 185, 129, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.16);
       --warning: #fbbf24;
       --warning-soft: rgba(251, 191, 36, 0.15);
       --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.15);
       --purple: #a78bfa;
       --purple-soft: rgba(167, 139, 250, 0.16);
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
     }
 
     * { box-sizing: border-box; }
@@ -60,24 +60,23 @@
       overflow-x: hidden;
     }
 
-    /* Header & Nav */
+    /* Topbar & Hamburger Menu */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
     }
     .topbar-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
     .brand {
       display: flex;
@@ -91,7 +90,7 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      background: linear-gradient(135deg, #059669, #0d9488);
       color: #fff;
       display: grid;
       place-items: center;
@@ -109,13 +108,29 @@
       align-items: center;
       gap: 8px;
     }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+
     .nav-tabs {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 0 16px 10px;
+      padding: 0 16px 12px;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+    }
+    .nav-tabs.collapsed {
+      display: none;
     }
     .nav-btn {
       border: 1px solid var(--border);
@@ -124,7 +139,7 @@
       padding: 9px 14px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: all 0.16s ease;
       display: inline-flex;
@@ -136,39 +151,27 @@
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
     }
-    [data-theme="dark"] .nav-btn.active {
-      color: #0b1120;
-    }
-    .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.84rem;
-    }
-    .icon-btn:hover { border-color: var(--primary); }
-    .menu-toggle { display: none; }
-    @media (max-width: 780px) {
-      .menu-toggle { display: inline-flex; align-items: center; gap: 4px; }
+    [data-theme="dark"] .nav-btn.active { color: #052e23; }
+
+    @media (max-width: 820px) {
       .nav-tabs {
-        display: none;
         flex-direction: column;
         padding-bottom: 12px;
       }
-      .nav-tabs.open { display: flex; }
-      .nav-btn { width: 100%; justify-content: flex-start; border-radius: 10px; }
+      .nav-btn {
+        width: 100%;
+        justify-content: flex-start;
+        border-radius: 10px;
+      }
     }
 
-    /* Container & Cards */
+    /* Main layout */
     .container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 18px 16px 64px;
+      padding: 18px 16px 68px;
     }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
@@ -251,8 +254,9 @@
       transition: 0.15s ease;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    [data-theme="dark"] .btn-primary { color: #052e23; }
     .btn-primary:hover { background: var(--primary-hover); }
+    .btn-teal { background: var(--teal); color: #042f2e; }
     .btn-soft {
       background: var(--surface-2);
       color: var(--text);
@@ -265,7 +269,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .chip {
       padding: 6px 12px;
@@ -296,7 +300,7 @@
       color: var(--primary);
       white-space: nowrap;
     }
-    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
     .badge-warning { background: var(--warning-soft); color: var(--warning); }
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
     .badge-purple { background: var(--purple-soft); color: var(--purple); }
@@ -313,16 +317,21 @@
       border-left-color: var(--danger);
       background: var(--danger-soft);
     }
-    .result-box.success {
-      border-left-color: var(--success);
-    }
     .warn-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
       background: var(--warning-soft);
       border-left: 4px solid var(--warning);
-      font-size: 0.86rem;
+      font-size: 0.87rem;
+    }
+    .info-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      font-size: 0.87rem;
     }
     .casio-box {
       margin-top: 10px;
@@ -345,7 +354,7 @@
       margin: 10px 0;
     }
 
-    /* Equation Balancer 2 Inputs */
+    /* Equation Balancer 2 Separate Inputs */
     .eq-input-row {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -357,7 +366,7 @@
       .eq-arrow { transform: rotate(90deg); justify-self: center; }
     }
     .eq-arrow {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--primary);
       padding: 0 4px;
@@ -391,7 +400,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     th, td {
       padding: 8px 10px;
@@ -408,14 +417,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.84rem;
     }
-
-    .detail-card {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--primary);
-    }
     .sub-filter {
       margin-top: 8px;
       display: none;
@@ -428,13 +429,13 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #0f172a;
-      color: #fff;
+      background: #064e3b;
+      color: #ecfdf5;
       padding: 10px 16px;
       border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
@@ -456,72 +457,71 @@
       </div>
       <div class="header-actions">
         <button id="themeToggle" class="icon-btn" title="Đổi giao diện Sáng/Tối">☀️ Sáng</button>
-        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Menu">☰ Menu</button>
+        <button id="menuToggle" class="icon-btn" title="Đóng/mở menu 5 tab">☰ Menu</button>
       </div>
     </div>
     <nav id="navTabs" class="nav-tabs">
-      <button class="nav-btn active" data-tab="tab-ester">🔥 1. Đốt cháy &amp; Tìm Ester</button>
-      <button class="nav-btn" data-tab="tab-amine">🧬 2. Amine + Acid</button>
-      <button class="nav-btn" data-tab="tab-galvani">🔋 3. Pin điện hóa</button>
-      <button class="nav-btn" data-tab="tab-balancer">⚖️ 4. Cân bằng PTHH</button>
-      <button class="nav-btn" data-tab="tab-nom">📚 5. Danh pháp 6 chương</button>
+      <button class="nav-btn active" data-tab="tab-forms">🔥 1. Giải nhanh 3 dạng bài (Ester &amp; Amine)</button>
+      <button class="nav-btn" data-tab="tab-galvani">🔋 2. Pin điện hóa (E°pin)</button>
+      <button class="nav-btn" data-tab="tab-balancer">⚖️ 3. Cân bằng &amp; Hoàn thiện PTHH</button>
+      <button class="nav-btn" data-tab="tab-nom">📚 4. Tra cứu Danh pháp, CTCT, CTPT</button>
+      <button class="nav-btn" data-tab="tab-ferment">🍺 5. Lên men Tinh bột &amp; Tính mol nhanh</button>
     </nav>
   </header>
 
   <main class="container">
-    <!-- ==================== TAB 1: ESTER (BÀI 1 & BÀI 4) ==================== -->
-    <section id="tab-ester" class="tab-panel active">
+    <!-- ==================== TAB 1: GIẢI NHANH 3 DẠNG BÀI ==================== -->
+    <section id="tab-forms" class="tab-panel active">
+      <!-- Dạng 1: Đốt cháy Ester -->
       <div class="card">
-        <h2 class="card-title">🔥 Dạng 1 (Bài 1): Đốt cháy Ester no, đơn chức, mạch hở (C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub>)</h2>
-        <p class="card-sub">Phương trình tổng quát: C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> + (3n−2)/2 O<sub>2</sub> → n CO<sub>2</sub> + n H<sub>2</sub>O (n ≥ 2). Khi đốt cháy ester thu được n<sub>CO₂</sub> = n<sub>H₂O</sub> ⇒ ester no, đơn chức, mạch hở.</p>
+        <h2 class="card-title">🔥 Dạng 1 — Đốt cháy Ester no, đơn chức (Bài 1)</h2>
+        <p class="card-sub">Phương trình tổng quát: C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> + (3n−2)/2 O<sub>2</sub> → nCO<sub>2</sub> + nH<sub>2</sub>O (n ≥ 2). Khi n<sub>CO₂</sub> = n<sub>H₂O</sub> ⇒ ester no, đơn chức, mạch hở.</p>
         <div class="grid-3">
           <div>
-            <label class="field-label" for="s1-nester">Số mol ester n<sub>ester</sub> (mol)</label>
+            <label class="field-label" for="s1-nester">n<sub>ester</sub> (mol)</label>
             <input type="number" id="s1-nester" step="any" value="0.1" />
           </div>
           <div>
             <label class="field-label" for="s1-type">Dữ kiện đề cho</label>
             <select id="s1-type">
-              <option value="co2">n(CO₂) (mol)</option>
-              <option value="h2o">n(H₂O) (mol)</option>
-              <option value="o2">n(O₂) phản ứng (mol)</option>
-              <option value="vco2">V(CO₂) đkc 24,79 L (Lít)</option>
-              <option value="vo2">V(O₂) đkc 24,79 L (Lít)</option>
+              <option value="co2">n CO₂ (mol)</option>
+              <option value="h2o">n H₂O (mol)</option>
+              <option value="o2">n O₂ phản ứng (mol)</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="s1-val">Giá trị dữ kiện</label>
+            <label class="field-label" for="s1-val">Giá trị</label>
             <input type="number" id="s1-val" step="any" value="0.3" />
           </div>
         </div>
-        <div style="margin-top: 12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnSolve1">Giải từng bước</button>
           <button class="btn btn-soft" id="btnS1Ex1">VD vở: 0,1 mol → 0,3 mol CO₂</button>
           <button class="btn btn-soft" id="btnS1Ex2">VD: 0,1 mol + 0,5 mol O₂</button>
-          <button class="btn btn-soft" id="btnS1Ex3">VD: 0,1 mol → 7,437 L CO₂ đkc</button>
         </div>
         <div id="s1-result" class="result-box"></div>
       </div>
 
+      <!-- Dạng 2: Tìm Ester từ M hoặc % -->
       <div class="card">
-        <h2 class="card-title">🧪 Dạng 2 (Bài 4): Tìm Ester no, đơn chức từ M hoặc %mC / %mH / %mO</h2>
-        <p class="card-sub">C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> có M = 14n + 32; %mC = 12n/M; %mH = 2n/M; %mO = 32/M (n ≥ 2).</p>
+        <h2 class="card-title">🧪 Dạng 2 — Tìm Ester no, đơn chức từ M hoặc %m nguyên tố (Bài 4)</h2>
+        <p class="card-sub">M = 14n + 32 | %mC = 12n/M | %mH = 2n/M | %mO = 32/M (n ≥ 2).</p>
         <div class="grid-2">
           <div>
-            <label class="field-label" for="s2-mode">Chọn loại dữ kiện</label>
+            <label class="field-label" for="s2-mode">Loại dữ kiện</label>
             <select id="s2-mode">
-              <option value="M">Phân tử khối M (g/mol)</option>
+              <option value="M">M (g/mol)</option>
               <option value="C">%mC (%)</option>
               <option value="H">%mH (%)</option>
               <option value="O">%mO (%)</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="s2-val">Giá trị dữ kiện</label>
+            <label class="field-label" for="s2-val">Giá trị</label>
             <input type="number" id="s2-val" step="any" value="74" />
           </div>
         </div>
-        <div style="margin-top: 12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnSolve2">Giải từng bước</button>
           <button class="btn btn-soft" data-s2="M:60">M = 60</button>
           <button class="btn btn-soft" data-s2="M:74">VD vở: M = 74</button>
@@ -531,58 +531,57 @@
         </div>
         <div id="s2-result" class="result-box"></div>
       </div>
-    </section>
 
-    <!-- ==================== TAB 2: AMINE NO ĐƠN CHỨC + ACID (BÀI 3) ==================== -->
-    <section id="tab-amine" class="tab-panel">
+      <!-- Dạng 3: Amine + Acid -->
       <div class="card">
-        <h2 class="card-title">🧬 Bài 3: Amine no, đơn chức, mạch hở (C<sub>n</sub>H<sub>2n+3</sub>N) + Acid</h2>
-        <p class="card-sub">M = 14n + 17. Hỗ trợ tìm CTPT từ %mC, %mH, %mN hoặc M; tính khối lượng muối theo cả 2 cách (kéo mol &amp; BTKL).</p>
+        <h2 class="card-title">🧬 Dạng 3 — Amine no, đơn chức + Acid (Bài 3)</h2>
+        <p class="card-sub">CTPT: C<sub>n</sub>H<sub>2n+3</sub>N (M = 14n + 17). Hỗ trợ tìm n từ %mC / %mH / %mN / M và tính m<sub>muối</sub> theo 2 cách.</p>
         <div class="grid-2">
           <div>
-            <label class="field-label" for="s3-mode">Dữ kiện xác định amine</label>
+            <label class="field-label" for="s3-mode">Dữ kiện tìm CTPT</label>
             <select id="s3-mode">
               <option value="C">%mC (%)</option>
               <option value="H">%mH (%)</option>
               <option value="N">%mN (%)</option>
-              <option value="M">Phân tử khối M (g/mol)</option>
+              <option value="M">M (g/mol)</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="s3-val">Giá trị</label>
+            <label class="field-label" for="s3-val">Giá trị dữ kiện</label>
             <input type="number" id="s3-val" step="any" value="61.02" />
           </div>
           <div>
-            <label class="field-label" for="s3-mass">Khối lượng amine m (gam)</label>
+            <label class="field-label" for="s3-mass">Khối lượng amine m<sub>amine</sub> (g)</label>
             <input type="number" id="s3-mass" step="any" value="5.9" />
           </div>
           <div>
-            <label class="field-label" for="s3-acid">Chọn acid phản ứng</label>
+            <label class="field-label" for="s3-acid">Chọn acid &amp; loại muối</label>
             <select id="s3-acid">
-              <option value="HCl">HCl (M = 36,5 | tỉ lệ 1:1)</option>
-              <option value="H2SO4">H₂SO₄ (M = 98 | tỉ lệ 2:1 → muối trung hòa)</option>
+              <option value="HCl">HCl (tỉ lệ 1:1 → RNH₃Cl)</option>
+              <option value="H2SO4_trung">H₂SO₄ (tỉ lệ 2:1 → muối trung hòa (RNH₃)₂SO₄)</option>
+              <option value="H2SO4_acid">H₂SO₄ (tỉ lệ 1:1 → muối acid RNH₃HSO₄)</option>
             </select>
           </div>
         </div>
-        <div style="margin-top: 12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnSolve3">Giải từng bước</button>
-          <button class="btn btn-soft" id="btnS3Default">Preset Bài 3 vở: %mC=61,02%, 5,9g + HCl</button>
+          <button class="btn btn-soft" id="btnS3Default">Preset vở: %mC=61,02%, 5,9g + HCl</button>
           <button class="btn btn-soft" id="btnS3Teacher">Preset thầy dặn: %mC=65,75% (C₄H₁₁N)</button>
-          <button class="btn btn-soft" id="btnS3Ex2">VD: C₂H₇N (4,5g) + H₂SO₄</button>
         </div>
         <div id="s3-result" class="result-box"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: PIN ĐIỆN HÓA GALVANI ==================== -->
+    <!-- ==================== TAB 2: PIN ĐIỆN HÓA ==================== -->
     <section id="tab-galvani" class="tab-panel">
       <div class="card">
-        <h2 class="card-title">🔋 Pin điện hóa (Galvani) &amp; Bảng Thế điện cực chuẩn (E°, 25°C, 1 M)</h2>
-        <p class="card-sub">Chọn nhanh 2 cặp oxi hóa – khử từ dãy điện hóa hoặc tự nhập tay tên &amp; giá trị E° bất kỳ.</p>
+        <h2 class="card-title">🔋 Pin điện hóa Galvani (E°<sub>pin</sub>)</h2>
+        <p class="card-sub">Chọn nhanh 2 cặp oxi hóa – khử từ bảng chuẩn 25°C, 1 M hoặc tự nhập tay tên cặp và giá trị E°.</p>
         <div class="chip-row">
-          <button class="chip" id="pinZnCu">⚡ Zn–Cu (1,103 V)</button>
-          <button class="chip" id="pinCuAg">⚡ Cu–Ag (0,459 V)</button>
-          <button class="chip" id="pinNiCd">⚡ Ni–Cd (0,146 V)</button>
+          <button class="chip" id="pinZnCu">⚡ Zn – Cu</button>
+          <button class="chip" id="pinCuAg">⚡ Cu – Ag</button>
+          <button class="chip" id="pinNiCd">⚡ Ni – Cd</button>
+          <button class="chip" id="pinFeCu">⚡ Fe – Cu</button>
         </div>
         <div class="grid-2">
           <div style="background:var(--surface-2); padding:12px; border-radius:10px;">
@@ -615,19 +614,20 @@
           </div>
         </div>
         <div style="margin-top:12px;">
-          <button class="btn btn-primary" id="btnCalcPin">Tính suất điện động &amp; Viết phản ứng pin</button>
+          <button class="btn btn-primary" id="btnCalcPin">Tính E°pin &amp; Viết phản ứng pin</button>
         </div>
         <div id="pin-result" class="result-box"></div>
+
         <div class="warn-box">
-          <b>📌 Mẹo nhớ tránh nhầm dấu:</b><br>
+          <b>📌 Quy tắc vàng tránh nhầm lẫn:</b><br>
           • <b>Pin Galvani (tự phát điện):</b> Anode = <b>cực âm (−)</b> (E° nhỏ hơn, oxi hóa, kim loại tan) | Cathode = <b>cực dương (+)</b> (E° lớn hơn, khử, kim loại bám).<br>
-          • <b>Bình điện phân (cắm nguồn ngoài):</b> Ngược dấu: Anode = <b>cực dương (+)</b> | Cathode = <b>cực âm (−)</b>. (Bản chất không đổi: Anode luôn oxi hóa, Cathode luôn khử).<br>
-          • <b>Sắp xếp tính khử tăng dần:</b> Đi từ E° lớn xuống E° nhỏ (<b>Au → Li</b>).
+          • <b>Bình điện phân (có nguồn điện ngoài):</b> Ngược dấu: Anode = <b>cực dương (+)</b> | Cathode = <b>cực âm (−)</b>. (Bản chất không đổi: Anode luôn oxi hóa, Cathode luôn khử).<br>
+          • <b>Tính khử tăng dần của kim loại:</b> Đi từ <b>Au → Li</b> (E° giảm dần). <b>Tính oxi hóa tăng dần của ion:</b> Đi từ <b>Li⁺ → Au³⁺</b> (E° tăng dần).
         </div>
       </div>
 
       <div class="card">
-        <h3 class="card-title">📊 Bảng Thế điện cực chuẩn (25°C, 1 M)</h3>
+        <h3 class="card-title">📊 Bảng Thế điện cực chuẩn (E°, 25°C, 1 M)</h3>
         <div class="table-wrap">
           <table id="stdPotentialTable">
             <thead>
@@ -644,15 +644,15 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: HOÀN THIỆN & CÂN BẰNG PTHH ==================== -->
+    <!-- ==================== TAB 3: HOÀN THIỆN & CÂN BẰNG PTHH ==================== -->
     <section id="tab-balancer" class="tab-panel">
       <div class="card">
-        <h2 class="card-title">⚖️ Hoàn thiện &amp; Cân bằng PTHH tự động (2 ô riêng biệt)</h2>
-        <p class="card-sub">Nhập chất tham gia (hoặc tên chất) vào <b>ô trái</b>, để trống <b>ô phải</b> để máy tự điền sản phẩm và cân bằng chính xác bằng khử Gauss-Jordan phân số BigInt.</p>
+        <h2 class="card-title">⚖️ Hoàn thiện &amp; Cân bằng PTHH tự động + Tính mol (n, M, m, V)</h2>
+        <p class="card-sub">Nhập chất tham gia (hoặc tên chất) vào <b>ô trái</b>, để trống <b>ô phải</b> để máy tự điền sản phẩm &amp; cân bằng chính xác bằng khử Gauss-Jordan phân số BigInt.</p>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; margin-bottom:12px; background:var(--surface-2); padding:10px; border-radius:10px;">
           <div style="flex:1; min-width:220px;">
-            <label class="field-label" for="eqQuickChem">Chọn nhanh chất theo nhóm:</label>
+            <label class="field-label" for="eqQuickChem">Chọn nhanh chất theo chương:</label>
             <select id="eqQuickChem"></select>
           </div>
           <button class="btn btn-soft btn-sm" id="btnAddChem">➕ Thêm vào PT</button>
@@ -663,7 +663,7 @@
           <div>
             <label class="field-label" for="bal-left">Chất tham gia (ô trái)</label>
             <div class="input-wrap">
-              <input type="text" id="bal-left" placeholder="VD: ethyl acetate + NaOH" value="CH3COOC2H5 + NaOH" />
+              <input type="text" id="bal-left" placeholder="VD: CH3COOC2H5 + NaOH hoặc ethyl acetate + NaOH" value="CH3COOC2H5 + NaOH" />
               <button class="clear-x" id="clearLeft" title="Xóa ô trái">×</button>
             </div>
           </div>
@@ -683,115 +683,108 @@
         </div>
 
         <div class="chip-row" style="margin-top:12px;" id="eqExamples">
-          <button class="chip" data-l="(C17H35COO)3C3H5 + NAOH">Tristearin + NAOH</button>
           <button class="chip" data-l="CH3COOC2H5 + NaOH">CH₃COOC₂H₅ + NaOH</button>
           <button class="chip" data-l="CH3COOH + H2O">CH₃COOH + H₂O</button>
-          <button class="chip" data-l="CH3COOH + NaOH">CH₃COOH + NaOH</button>
           <button class="chip" data-l="CH3COOH + C2H5OH">CH₃COOH + C₂H₅OH</button>
-          <button class="chip" data-l="C3H6O2 + O2">Đốt C₃H₆O₂</button>
+          <button class="chip" data-l="(C17H35COO)3C3H5 + NAOH">Tristearin + NaOH</button>
           <button class="chip" data-l="C3H7NH2 + HCl">C₃H₇NH₂ + HCl</button>
           <button class="chip" data-l="Gly-Ala + NaOH">Gly-Ala + NaOH</button>
+          <button class="chip" data-l="lysine + HCl">Lysine + HCl</button>
+          <button class="chip" data-l="tinh bot len men">Tinh bột lên men</button>
+          <button class="chip" data-l="C3H6O2 + O2">Đốt C₃H₆O₂</button>
           <button class="chip" data-l="Fe + HCl">Fe + HCl</button>
-          <button class="chip" data-l="CaCO3 + HCl">CaCO₃ + HCl</button>
           <button class="chip" data-l="CuSO4 + H2O">Đpdd CuSO₄</button>
-          <button class="chip" data-l="C6H12O6">Lên men glucose</button>
-          <button class="chip" data-l="C17H35COONa + CaCl2">Xà phòng + CaCl₂</button>
-          <button class="chip" data-l="glycine + HCl">glycine + HCl</button>
-          <button class="chip" data-l="lysine + HCl">lysine + HCl</button>
-          <button class="chip" data-l="aniline + Br2">aniline + Br₂</button>
         </div>
 
         <div id="eqResult" class="result-box"></div>
       </div>
 
-      <div class="card">
-        <h3 class="card-title">🧮 Tính nhanh n, M, m, V khí (đkc: 24,79 L/mol)</h3>
+      <!-- Máy tính mol theo PT đã cân bằng -->
+      <div class="card" id="stoichCard" style="display:none;">
+        <h3 class="card-title">🧮 Tính mol, khối lượng &amp; thể tích theo phương trình (đkc: 24,79 L/mol)</h3>
         <div class="grid-3">
           <div>
-            <label class="field-label" for="qc-formula">Công thức hóa học</label>
-            <input type="text" id="qc-formula" value="C3H9N" />
+            <label class="field-label" for="st-species">Chọn chất đã biết</label>
+            <select id="st-species"></select>
           </div>
           <div>
-            <label class="field-label" for="qc-mode">Đã biết</label>
-            <select id="qc-mode">
-              <option value="m">Khối lượng m (g)</option>
+            <label class="field-label" for="st-mode">Đại lượng đã biết</label>
+            <select id="st-mode">
               <option value="n">Số mol n (mol)</option>
+              <option value="m">Khối lượng m (g)</option>
               <option value="V">Thể tích khí V đkc (L)</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="qc-val">Giá trị</label>
-            <input type="number" id="qc-val" step="any" value="5.9" />
+            <label class="field-label" for="st-val">Giá trị</label>
+            <input type="number" id="st-val" step="any" value="0.1" />
           </div>
         </div>
-        <div style="margin-top:10px;">
-          <button class="btn btn-primary btn-sm" id="btnQuickCalc">Tính ngay</button>
+        <div class="grid-2" style="margin-top:10px; align-items:end;">
+          <div>
+            <label class="field-label" for="st-h">Hiệu suất phản ứng H (%)</label>
+            <input type="number" id="st-h" step="any" value="100" />
+          </div>
+          <div>
+            <button class="btn btn-teal" id="btnCalcStoich" style="width:100%;">Tính toàn bộ các chất trong PT</button>
+          </div>
         </div>
-        <div id="qc-result" class="result-box" style="margin-top:10px;"></div>
+        <div id="st-result" class="table-wrap"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 5: DANH PHÁP TOÀN DIỆN 6 CHƯƠNG ==================== -->
+    <!-- ==================== TAB 4: TRA CỨU DANH PHÁP, CTCT, CTPT ==================== -->
     <section id="tab-nom" class="tab-panel">
       <div class="card">
-        <h2 class="card-title">📚 Bảng Danh pháp, CTCT, CTPT Toàn diện 6 Chương Hóa 12 HK1</h2>
-        <p class="card-sub">Tìm kiếm tức thời không dấu / có dấu theo tên thay thế, tên thường, CTCT, CTPT, monomer hoặc đặc điểm thi.</p>
+        <h2 class="card-title">📚 Bảng Tra cứu Danh pháp, CTCT, CTPT đầy đủ 6 chương (GDPT 2018)</h2>
+        <p class="card-sub">Tìm kiếm thông minh không dấu / có dấu theo tên IUPAC, tên thường, CTPT, CTCT, monomer hoặc đặc điểm thi.</p>
+        <input type="text" id="nomSearch" placeholder="VD: chuoi chin, C4H8O2, nylon, isoprene, quỳ đỏ, glucose..." style="margin-bottom:12px;" />
 
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div>
-            <label class="field-label" for="nomSearch">Tìm kiếm nhanh</label>
-            <input type="text" id="nomSearch" placeholder="VD: chuoi chin, C4H8O2, nylon, isoprene, quỳ đỏ..." />
-          </div>
-          <div>
-            <label class="field-label" for="nomJump">Dropdown chọn nhanh 1 chất (hiện thẻ chi tiết)</label>
-            <select id="nomJump"></select>
-          </div>
-        </div>
-
-        <div id="nomDetailCard" class="detail-card" style="display:none;"></div>
-
-        <div class="chip-row" style="margin-top:12px;" id="nomFilters">
+        <div class="chip-row" id="nomFilters">
           <button class="chip active" data-cat="all">Tất cả</button>
-          <button class="chip" data-cat="Ester">Ester (kèm Acid &amp; Alcohol)</button>
+          <button class="chip" data-cat="Polymer">Polymer</button>
+          <button class="chip" data-cat="Carbohydrate">Carbohydrate</button>
           <button class="chip" data-cat="Lipid">Lipid</button>
-          <button class="chip" data-cat="Carbohydrate">Carbohydrate (Mono/Di/Poly)</button>
+          <button class="chip" data-cat="Ester">Ester – Acid – Alcohol</button>
           <button class="chip" data-cat="Amine">Amine</button>
           <button class="chip" data-cat="AminoPeptide">Amino acid &amp; Peptide</button>
-          <button class="chip" data-cat="Polymer">Polymer</button>
-        </div>
-
-        <div class="sub-filter" id="esterSubFilter">
-          <button class="chip active" data-sub="all">Tất cả Ester/Acid/Alcohol</button>
-          <button class="chip" data-sub="Ester">Ester</button>
-          <button class="chip" data-sub="Acid">Acid carboxylic</button>
-          <button class="chip" data-sub="Alcohol">Alcohol &amp; Phenol</button>
         </div>
 
         <div class="sub-filter" id="carbSubFilter">
           <button class="chip active" data-sub="all">Tất cả Carb</button>
-          <button class="chip" data-sub="Mono">Monosaccharide</button>
-          <button class="chip" data-sub="Di">Disaccharide</button>
-          <button class="chip" data-sub="Poly">Polysaccharide</button>
+          <button class="chip" data-sub="Mono">Mono</button>
+          <button class="chip" data-sub="Di">Di</button>
+          <button class="chip" data-sub="Poly">Poly</button>
+        </div>
+        <div class="sub-filter" id="esterSubFilter">
+          <button class="chip active" data-sub="all">Tất cả Ester/Acid/Alcohol</button>
+          <button class="chip" data-sub="Ester">Ester</button>
+          <button class="chip" data-sub="Acid">Acid carboxylic</button>
+          <button class="chip" data-sub="Alcohol">Alcohol</button>
+        </div>
+        <div class="sub-filter" id="aaSubFilter">
+          <button class="chip active" data-sub="all">Tất cả Amino/Peptide</button>
+          <button class="chip" data-sub="Amino acid">Amino acid</button>
+          <button class="chip" data-sub="Peptide">Peptide</button>
         </div>
 
-        <div class="sub-filter" id="polySubFilter">
-          <button class="chip active" data-sub="all">Tất cả Polymer</button>
-          <button class="chip" data-sub="Chất dẻo">Chất dẻo</button>
-          <button class="chip" data-sub="Tơ">Tơ</button>
-          <button class="chip" data-sub="Cao su">Cao su</button>
-          <button class="chip" data-sub="Keo dán">Keo dán</button>
+        <!-- Khung chuyên đề Tinh bột lên men trong Carbohydrate -->
+        <div id="starchFermentBanner" class="info-box" style="display:none;">
+          <b>🍺 Chuyên đề Lên men Tinh bột:</b> (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + nH<sub>2</sub>O → nC<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2nC<sub>2</sub>H<sub>5</sub>OH + 2nCO<sub>2</sub>↑<br>
+          Tỉ lệ khối lượng theo 1 mắt xích: <b>162 g → 180 g → 92 g (2×46) + 88 g (2×44)</b>.
+          <button class="btn btn-primary btn-sm" id="btnGoFerment" style="margin-left:8px;">Mở máy tính Lên men (Tab 5) →</button>
         </div>
 
-        <div id="nomCount" style="font-size:0.86rem; color:var(--muted); margin:12px 0 6px;"></div>
+        <div id="nomCount" style="font-size:0.86rem; color:var(--muted); margin:10px 0 6px;"></div>
         <div class="table-wrap">
           <table id="nomTable">
             <thead>
               <tr>
                 <th>Nhóm</th>
-                <th>Tên gọi (Thường / Thay thế)</th>
-                <th>CTCT / Monomer</th>
+                <th>Tên gọi (IUPAC / Tên thường)</th>
                 <th>CTPT</th>
-                <th>M</th>
+                <th>CTCT thu gọn / Monomer</th>
+                <th>M (g/mol)</th>
                 <th>Đặc điểm &amp; Lưu ý thi</th>
                 <th>Thao tác</th>
               </tr>
@@ -802,12 +795,94 @@
       </div>
 
       <div class="card">
-        <h3 class="card-title">💡 Hộp mẹo &amp; Bẫy thi trọng tâm</h3>
-        <ul style="margin:6px 0 0; padding-left:20px; font-size:0.88rem;">
-          <li><b>Amine no đơn chức (CₙH₂ₙ₊₃N):</b> C₁ = 1 đp; C₂ = 2 đp; C₃ = 4 đp (2 bậc I, 1 bậc II, 1 bậc III); C₄ = 8 đp (4 bậc I, 3 bậc II, 1 bậc III).</li>
-          <li><b>Peptide &amp; Protein:</b> n gốc amino acid → <b>n − 1</b> liên kết peptide; từ <b>tripeptide (≥ 2 lk peptide)</b> trở lên có phản ứng màu Biuret tím với Cu(OH)₂/OH⁻. Hiện tượng riêu cua khi nấu canh cua là <b>đông tụ protein do nhiệt</b>.</li>
-          <li><b>Dầu mỡ bị ôi &amp; nước cứng:</b> Dầu mỡ để lâu bị ôi do nối đôi C=C bị oxi hóa bởi O₂ không khí. Xà phòng gặp nước cứng (Ca²⁺, Mg²⁺) tạo cặn muối không tan, làm ít bọt.</li>
-        </ul>
+        <h3 class="card-title">💡 Phân biệt nhanh &amp; Các bẫy thi trọng tâm</h3>
+        <div class="grid-2" style="font-size:0.88rem;">
+          <div>
+            <b>1. Polymer:</b><br>
+            • <b>Nhựa nhiệt dẻo</b> (tái chế nóng chảy nhiều lần): PE, PP, PVC, PS, PMMA, PVA, Teflon.<br>
+            • <b>Nhựa nhiệt rắn</b> (mạng không gian, KHÔNG tái chế): PPF / poly(phenol formaldehyde).<br>
+            • <b>Trùng hợp:</b> Tơ nitron (olon), PE, PP, PVC, buna. <b>Trùng ngưng:</b> Nylon-6,6, lapsan (PET), PPF.<br>
+            • <b>Cao su lưu hóa:</b> Có cầu nối disulfide <code>–S–S–</code> (mạng không gian), bền &amp; đàn hồi hơn.
+          </div>
+          <div>
+            <b>2. Lipid, Xà phòng &amp; Peptide:</b><br>
+            • <b>Dầu mỡ bị ôi:</b> Nối đôi C=C bị oxi hóa bởi O₂ không khí tạo peroxide → aldehyde/acid mùi khó chịu.<br>
+            • <b>Xà phòng + nước cứng (Ca²⁺, Mg²⁺):</b> Tạo cặn muối không tan, làm ít bọt.<br>
+            • <b>Peptide (k gốc aa):</b> Có <code>k − 1</code> lk peptide; <code>M = ΣM_aa − 18(k−1)</code>. Phản ứng màu <b>Biuret tím</b> từ <b>tripeptide (≥ 2 lk peptide)</b> trở lên.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: LÊN MEN TINH BỘT & ĐỘ RƯỢU ==================== -->
+    <section id="tab-ferment" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">🍺 Máy tính Lên men Tinh bột / Glucose → Ethanol &amp; Độ rượu</h2>
+        <p class="card-sub">Phương trình mắt xích tinh bột: C<sub>6</sub>H<sub>10</sub>O<sub>5</sub> (162) + H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (180) → 2C<sub>2</sub>H<sub>5</sub>OH (2×46) + 2CO<sub>2</sub>↑ (2×44).</p>
+
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="fm-mat">Nguyên liệu</label>
+            <select id="fm-mat">
+              <option value="starch">Tinh bột (C₆H₁₀O₅)ₙ (M = 162)</option>
+              <option value="glucose">Glucose C₆H₁₂O₆ (M = 180)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="fm-dir">Chiều bài toán</label>
+            <select id="fm-dir">
+              <option value="forward">Xuôi: Từ m nguyên liệu → tính rượu &amp; CO₂</option>
+              <option value="rev_v">Ngược: Từ V dung dịch rượu D° → m nguyên liệu</option>
+              <option value="rev_m">Ngược: Từ m C₂H₅OH → m nguyên liệu</option>
+              <option value="rev_caco3">Ngược: Từ m CaCO₃ kết tủa → m nguyên liệu</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="fm-val" id="fm-val-label">m nguyên liệu (g)</label>
+            <input type="number" id="fm-val" step="any" value="162" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:12px;">
+          <div>
+            <label class="field-label" for="fm-purity">% tinh bột/glucose nguyên chất</label>
+            <input type="number" id="fm-purity" step="any" value="100" />
+          </div>
+          <div>
+            <label class="field-label" for="fm-deg">Độ rượu D (°)</label>
+            <input type="number" id="fm-deg" step="any" value="40" />
+          </div>
+          <div>
+            <label class="field-label" for="fm-d">Khối lượng riêng ethanol d (g/mL)</label>
+            <input type="number" id="fm-d" step="any" value="0.8" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:12px;">
+          <div>
+            <label class="field-label" for="fm-hmode">Cách nhập hiệu suất</label>
+            <select id="fm-hmode">
+              <option value="single">1 hiệu suất chung H (%)</option>
+              <option value="split">Tách riêng H₁ (thủy phân) &amp; H₂ (lên men)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="fm-h1" id="fm-h1-label">Hiệu suất H (%)</label>
+            <input type="number" id="fm-h1" step="any" value="80" />
+          </div>
+          <div id="fm-h2-wrap" style="display:none;">
+            <label class="field-label" for="fm-h2">Hiệu suất lên men H₂ (%)</label>
+            <input type="number" id="fm-h2" step="any" value="90" />
+          </div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnCalcFerment">Giải chi tiết từng bước</button>
+          <button class="btn btn-soft" id="btnFmEx1">VD: 1 kg gạo (81% TB), H=80%, rượu 40°</button>
+          <button class="btn btn-soft" id="btnFmEx2">VD: 100 L rượu 10° (d=0,8), H=75%</button>
+        </div>
+
+        <div id="fm-result" class="result-box"></div>
       </div>
     </section>
   </main>
@@ -818,7 +893,7 @@
     (function () {
       "use strict";
 
-      /* ===================== 1. UTILS & THEME ===================== */
+      /* ===================== 1. UTILS, THEME & MENU ===================== */
       function $(id) {
         return document.getElementById(id);
       }
@@ -872,25 +947,29 @@
         return Number(num.toFixed(digits)).toLocaleString("vi-VN");
       }
 
-      var themeToggle = $("themeToggle");
+      function formatSub(str) {
+        return escapeHtml(str).replace(/(\d+)/g, "<sub>$1</sub>");
+      }
+
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
-        themeToggle.textContent = theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+        $("themeToggle").textContent = theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
         try { localStorage.setItem("hoa12_theme", theme); } catch (e) {}
       }
+
       var initTheme = "dark";
       try { initTheme = localStorage.getItem("hoa12_theme") || "dark"; } catch (e) {}
       applyTheme(initTheme);
 
-      themeToggle.addEventListener("click", function () {
+      $("themeToggle").addEventListener("click", function () {
         var cur = document.documentElement.getAttribute("data-theme");
         applyTheme(cur === "dark" ? "light" : "dark");
       });
 
-      var navTabs = $("navTabs");
-      $("menuToggle").addEventListener("click", function () {
-        navTabs.classList.toggle("open");
-      });
+      function toggleMenuDrawer() {
+        $("navTabs").classList.toggle("collapsed");
+      }
+      $("menuToggle").addEventListener("click", toggleMenuDrawer);
 
       function switchTab(tabId) {
         var btns = document.querySelectorAll(".nav-btn");
@@ -901,16 +980,18 @@
         for (var j = 0; j < panels.length; j++) {
           panels[j].classList.toggle("active", panels[j].id === tabId);
         }
-        navTabs.classList.remove("open");
+        if (window.innerWidth <= 820) {
+          $("navTabs").classList.add("collapsed");
+        }
       }
 
-      navTabs.addEventListener("click", function (e) {
+      $("navTabs").addEventListener("click", function (e) {
         var btn = e.target.closest(".nav-btn");
         if (!btn) { return; }
         switchTab(btn.getAttribute("data-tab"));
       });
 
-      /* ===================== 2. TAB 1: ESTER SOLVERS ===================== */
+      /* ===================== 2. TAB 1: 3 DẠNG BÀI ===================== */
       function esterIsomers(n) {
         if (n === 2) { return ["HCOOCH₃ (methyl formate)"]; }
         if (n === 3) { return ["HCOOC₂H₅ (ethyl formate)", "CH₃COOCH₃ (methyl acetate)"]; }
@@ -922,8 +1003,8 @@
             "C₂H₅COOCH₃ (methyl propionate)"
           ];
         }
-        if (n === 5) { return ["Có 9 đồng phân ester no, đơn chức, mạch hở (propyl acetate, isopropyl acetate, ethyl propionate...)."]; }
-        return ["Hãy xét tổng số C của gốc R và R' bằng " + n + "."];
+        if (n === 5) { return ["Có 9 đồng phân ester no, đơn chức, mạch hở (propyl acetate, isopropyl acetate, ethyl propionate, methyl butanoate...)"]; }
+        return ["Tổng số C của gốc R và R' bằng " + n + "."];
       }
 
       function solveForm1() {
@@ -933,37 +1014,26 @@
         var box = $("s1-result");
         if (!isFinite(nE) || !isFinite(val) || nE <= 0 || val <= 0) {
           box.className = "result-box error";
-          box.innerHTML = "Vui lòng nhập số mol/thể tích hợp lệ (&gt; 0).";
+          box.innerHTML = "Vui lòng nhập số mol hợp lệ (&gt; 0).";
           return;
         }
-        var nMol = val;
-        if (type === "vco2" || type === "vo2") {
-          nMol = val / 24.79;
-        }
-        var isO2 = (type === "o2" || type === "vo2");
-        var n = isO2 ? ((2 * nMol / nE) + 2) / 3 : nMol / nE;
+        var isO2 = (type === "o2");
+        var n = isO2 ? ((2 * val / nE) + 2) / 3 : val / nE;
         var nRound = Math.round(n);
         if (nRound < 2 || Math.abs(n - nRound) > 0.15) {
           box.className = "result-box error";
-          box.innerHTML = "Tính được <b>n ≈ " + fmt(n, 3) + "</b> (không gần số nguyên ≥ 2). Kiểm tra lại đề bài!";
+          box.innerHTML = "Tính được <b>n ≈ " + fmt(n, 3) + "</b> (không gần số nguyên ≥ 2). Kiểm tra lại số liệu!";
           return;
         }
         var M = 14 * nRound + 32;
         var iso = esterIsomers(nRound);
-        box.className = "result-box success";
+        box.className = "result-box";
         box.innerHTML =
-          "<div><b>Bước 1:</b> " +
-          (isO2
-            ? "n<sub>O₂</sub> = " + fmt(nMol, 4) + " mol ⇒ (3n−2)/2 = n<sub>O₂</sub>/n<sub>ester</sub> ⇒ n = <b>" + nRound + "</b>"
-            : "n<sub>CO₂/H₂O</sub> = " + fmt(nMol, 4) + " mol ⇒ Số C = n<sub>CO₂</sub> / n<sub>ester</sub> = <b>" + nRound + "</b>") +
-          "</div>" +
-          "<div><b>Bước 2:</b> CTPT là <b>C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound) + "</sub>O<sub>2</sub></b> (M = 14·" + nRound + " + 32 = <b>" + M + "</b> g/mol)</div>" +
-          "<div><b>Đồng phân &amp; tên gọi chuẩn GDPT 2018:</b><br>• " + iso.join("<br>• ") + "</div>" +
-          "<div class='casio-box'><b>Casio fx-580VN X:</b> " +
-          (isO2
-            ? "(2 × " + fmt(nMol, 4) + " ÷ " + fmt(nE, 3) + " + 2) ÷ 3 = " + nRound
-            : fmt(nMol, 4) + " ÷ " + fmt(nE, 3) + " = " + nRound) +
-          "</div>";
+          "<div><b>Bước 1:</b> Nhận xét n<sub>CO₂</sub> = n<sub>H₂O</sub> ⇒ ester no, đơn chức, mạch hở (C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub>).</div>" +
+          "<div><b>Bước 2:</b> PT: C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> + (3n−2)/2 O<sub>2</sub> → nCO<sub>2</sub> + nH<sub>2</sub>O ⇒ n = <b>" + nRound + "</b></div>" +
+          "<div><b>Bước 3:</b> CTPT: <b>C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound) + "</sub>O<sub>2</sub></b> (M = <b>" + M + "</b> g/mol)</div>" +
+          "<div><b>Đồng phân (" + iso.length + "):</b><br>• " + iso.join("<br>• ") + "</div>" +
+          "<div class='casio-box'><b>Casio fx-580VN X:</b> " + (isO2 ? "(2×" + val + "÷" + nE + "+2)÷3 = " : val + "÷" + nE + " = ") + nRound + "</div>";
       }
 
       $("btnSolve1").addEventListener("click", solveForm1);
@@ -972,9 +1042,6 @@
       });
       $("btnS1Ex2").addEventListener("click", function () {
         $("s1-nester").value = 0.1; $("s1-type").value = "o2"; $("s1-val").value = 0.5; solveForm1();
-      });
-      $("btnS1Ex3").addEventListener("click", function () {
-        $("s1-nester").value = 0.1; $("s1-type").value = "vco2"; $("s1-val").value = 7.437; solveForm1();
       });
 
       function solveForm2() {
@@ -990,16 +1057,16 @@
         var casio = "";
         if (mode === "M") {
           n = (val - 32) / 14;
-          casio = "(" + fmt(val, 2) + " - 32) ÷ 14";
+          casio = "SHIFT SOLVE: 14X + 32 = " + val + " → X = ";
         } else if (mode === "C") {
           n = (32 * val) / (1200 - 14 * val);
-          casio = "(32 × " + fmt(val, 2) + ") ÷ (1200 - 14 × " + fmt(val, 2) + ")";
+          casio = "SHIFT SOLVE: 1200X÷(14X+32) = " + val + " → X = ";
         } else if (mode === "H") {
           n = (32 * val) / (200 - 14 * val);
-          casio = "(32 × " + fmt(val, 2) + ") ÷ (200 - 14 × " + fmt(val, 2) + ")";
+          casio = "SHIFT SOLVE: 200X÷(14X+32) = " + val + " → X = ";
         } else {
           n = ((3200 / val) - 32) / 14;
-          casio = "(3200 ÷ " + fmt(val, 2) + " - 32) ÷ 14";
+          casio = "SHIFT SOLVE: 3200÷(14X+32) = " + val + " → X = ";
         }
         var nRound = Math.round(n);
         if (nRound < 2 || Math.abs(n - nRound) > 0.18) {
@@ -1009,12 +1076,12 @@
         }
         var M = 14 * nRound + 32;
         var iso = esterIsomers(nRound);
-        box.className = "result-box success";
+        box.className = "result-box";
         box.innerHTML =
-          "<div><b>Bước 1:</b> Tìm n ≈ " + fmt(n, 3) + " ⇒ <b>n = " + nRound + "</b></div>" +
-          "<div><b>Bước 2:</b> CTPT: <b>C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound) + "</sub>O<sub>2</sub></b> | M = <b>" + M + "</b> g/mol</div>" +
-          "<div><b>Đồng phân &amp; tên gọi (kèm ghi chú + NaOH):</b><br>• " + iso.join("<br>• ") + "</div>" +
-          "<div class='casio-box'><b>Casio fx-580VN X:</b> " + casio + " = " + fmt(n, 3) + " ≈ " + nRound + "</div>";
+          "<div><b>Giải tìm n:</b> n ≈ " + fmt(n, 3) + " ⇒ <b>n = " + nRound + "</b></div>" +
+          "<div><b>CTPT:</b> <b>C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound) + "</sub>O<sub>2</sub></b> | M = <b>" + M + "</b> g/mol</div>" +
+          "<div><b>Đồng phân:</b><br>• " + iso.join("<br>• ") + "</div>" +
+          "<div class='casio-box'><b>Casio fx-580VN X:</b> " + casio + nRound + "</div>";
       }
 
       $("btnSolve2").addEventListener("click", solveForm2);
@@ -1030,13 +1097,16 @@
         })(s2Btns[i2]);
       }
 
-      /* ===================== 3. TAB 2: AMINE + ACID ===================== */
-      function amineIsoCount(n) {
-        if (n === 1) { return "1 đồng phân: 1 bậc I (CH₃NH₂)"; }
-        if (n === 2) { return "2 đồng phân: 1 bậc I (C₂H₅NH₂) + 1 bậc II ((CH₃)₂NH)"; }
-        if (n === 3) { return "4 đồng phân: 2 bậc I + 1 bậc II + 1 bậc III"; }
-        if (n === 4) { return "8 đồng phân: 4 bậc I + 3 bậc II + 1 bậc III"; }
-        return "Ước lượng 2^(n−1) đồng phân (cần viết kiểm tra theo từng bậc I, II, III).";
+      function amineIsomersDetail(n) {
+        if (n === 1) { return "1 đồng phân: Bậc I: CH₃NH₂ (methylamine)"; }
+        if (n === 2) { return "2 đồng phân: Bậc I: C₂H₅NH₂ (ethylamine) | Bậc II: (CH₃)₂NH (dimethylamine)"; }
+        if (n === 3) {
+          return "4 đồng phân: <b>2 bậc I</b> (CH₃CH₂CH₂NH₂, (CH₃)₂CHNH₂) | <b>1 bậc II</b> (CH₃NHC₂H₅) | <b>1 bậc III</b> ((CH₃)₃N)";
+        }
+        if (n === 4) {
+          return "8 đồng phân: <b>4 bậc I</b> (butan-1-amine, butan-2-amine, isobutylamine, tert-butylamine) | <b>3 bậc II</b> (diethylamine, methylpropylamine, methylisopropylamine) | <b>1 bậc III</b> (ethyldimethylamine)";
+        }
+        return "Tổng số đồng phân ước tính: 2^(n−1) = " + Math.pow(2, n - 1);
       }
 
       function solveForm3() {
@@ -1047,24 +1117,15 @@
         var box = $("s3-result");
         if (!isFinite(val) || !isFinite(mass) || val <= 0 || mass <= 0) {
           box.className = "result-box error";
-          box.innerHTML = "Vui lòng nhập đầy đủ giá trị hợp lệ (&gt; 0).";
+          box.innerHTML = "Vui lòng nhập đầy đủ số liệu hợp lệ (&gt; 0).";
           return;
         }
         var n = 0;
-        var casio = "";
-        if (mode === "M") {
-          n = (val - 17) / 14;
-          casio = "(" + fmt(val, 2) + " - 17) ÷ 14";
-        } else if (mode === "C") {
-          n = (17 * val) / (1200 - 14 * val);
-          casio = "(17 × " + fmt(val, 2) + ") ÷ (1200 - 14 × " + fmt(val, 2) + ")";
-        } else if (mode === "H") {
-          n = (17 * val - 300) / (200 - 14 * val);
-          casio = "(17 × " + fmt(val, 2) + " - 300) ÷ (200 - 14 × " + fmt(val, 2) + ")";
-        } else {
-          n = (1400 / val - 17) / 14;
-          casio = "(1400 ÷ " + fmt(val, 2) + " - 17) ÷ 14";
-        }
+        if (mode === "M") { n = (val - 17) / 14; }
+        else if (mode === "C") { n = (17 * val) / (1200 - 14 * val); }
+        else if (mode === "H") { n = (17 * val - 300) / (200 - 14 * val); }
+        else { n = (1400 / val - 17) / 14; }
+
         var nRound = Math.round(n);
         if (nRound < 1 || Math.abs(n - nRound) > 0.18) {
           box.className = "result-box error";
@@ -1074,32 +1135,37 @@
         var M = 14 * nRound + 17;
         var nAmine = mass / M;
         var mSalt = 0;
-        var detail = "";
+        var saltHtml = "";
         if (acid === "HCl") {
           mSalt = mass + nAmine * 36.5;
-          detail =
-            "<b>Phương trình:</b> C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 3) + "</sub>N + HCl → C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 4) + "</sub>NCl<br>" +
-            "• <b>Kéo mol:</b> n<sub>amine</sub> = " + fmt(mass, 2) + "/" + M + " = <b>" + fmt(nAmine, 4) + " mol</b> ⇒ m<sub>muối</sub> = " + fmt(nAmine, 4) + " × (" + M + " + 36,5) = <b>" + fmt(mSalt, 2) + " g</b><br>" +
-            "• <b>BTKL:</b> m<sub>muối</sub> = m<sub>amine</sub> + m<sub>HCl</sub> = " + fmt(mass, 2) + " + " + fmt(nAmine, 4) + "×36,5 = <b>" + fmt(mSalt, 2) + " g</b>";
+          saltHtml =
+            "<b>PT:</b> C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 3) + "</sub>N + HCl → C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 4) + "</sub>NCl<br>" +
+            "• <b>Cách 1 (kéo mol):</b> n<sub>amine</sub> = " + fmt(nAmine, 4) + " mol ⇒ m<sub>muối</sub> = " + fmt(nAmine, 4) + " × (" + M + " + 36,5) = <b>" + fmt(mSalt, 2) + " g</b><br>" +
+            "• <b>Cách 2 (BTKL):</b> m<sub>muối</sub> = m<sub>amine</sub> + m<sub>HCl</sub> = " + fmt(mass, 2) + " + " + fmt(nAmine * 36.5, 2) + " = <b>" + fmt(mSalt, 2) + " g</b>";
+        } else if (acid === "H2SO4_trung") {
+          var nA = nAmine / 2;
+          mSalt = mass + nA * 98;
+          saltHtml =
+            "<b>PT (muối trung hòa):</b> 2C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 3) + "</sub>N + H<sub>2</sub>SO<sub>4</sub> → (C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 4) + "</sub>N)<sub>2</sub>SO<sub>4</sub><br>" +
+            "• n<sub>H₂SO₄</sub> = " + fmt(nA, 4) + " mol ⇒ BTKL: m<sub>muối</sub> = " + fmt(mass, 2) + " + " + fmt(nA * 98, 2) + " = <b>" + fmt(mSalt, 2) + " g</b>";
         } else {
-          var nAcid = nAmine / 2;
-          mSalt = mass + nAcid * 98;
-          detail =
-            "<b>Phương trình:</b> 2C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 3) + "</sub>N + H<sub>2</sub>SO<sub>4</sub> → (C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 4) + "</sub>N)<sub>2</sub>SO<sub>4</sub><br>" +
-            "• <b>Kéo mol:</b> n<sub>amine</sub> = " + fmt(nAmine, 4) + " mol ⇒ n<sub>H₂SO₄</sub> = " + fmt(nAcid, 4) + " mol<br>" +
-            "• <b>BTKL:</b> m<sub>muối</sub> = m<sub>amine</sub> + m<sub>H₂SO₄</sub> = " + fmt(mass, 2) + " + " + fmt(nAcid, 4) + "×98 = <b>" + fmt(mSalt, 2) + " g</b>";
+          mSalt = mass + nAmine * 98;
+          saltHtml =
+            "<b>PT (muối acid):</b> C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 3) + "</sub>N + H<sub>2</sub>SO<sub>4</sub> → C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 4) + "</sub>NHSO<sub>4</sub><br>" +
+            "• n<sub>H₂SO₄</sub> = " + fmt(nAmine, 4) + " mol ⇒ BTKL: m<sub>muối</sub> = " + fmt(mass, 2) + " + " + fmt(nAmine * 98, 2) + " = <b>" + fmt(mSalt, 2) + " g</b>";
         }
-        var noteWarn = "";
+
+        var warn = "";
         if (nRound === 3 && Math.abs(mass - 5.9) < 0.01 && acid === "HCl") {
-          noteWarn = "<div class='warn-box'><b>⚠️ Cảnh báo lỗi cộng sai phổ biến:</b> Trong vở ghi có thể bị cộng nhầm thành 8,15 g (quên 14 của N!). Đáp án đúng phải là <b>9,55 g</b>.</div>";
+          warn = "<div class='warn-box'><b>⚠️ Lưu ý lỗi hay gặp trong vở:</b> Không cộng quên 14 của nguyên tử N (cộng nhầm thành 8,15 g). Đáp án đúng chính xác là <b>9,55 g</b>!</div>";
         }
-        box.className = "result-box success";
+
+        box.className = "result-box";
         box.innerHTML =
           "<div><b>1. Tìm CTPT:</b> n ≈ " + fmt(n, 3) + " ⇒ <b>n = " + nRound + "</b> → <b>C<sub>" + nRound + "</sub>H<sub>" + (2 * nRound + 3) + "</sub>N</b> (M = <b>" + M + "</b>)</div>" +
-          "<div><b>2. Số đồng phân:</b> " + amineIsoCount(nRound) + "</div>" +
-          "<div style='margin-top:6px;'><b>3. Khối lượng muối:</b><br>" + detail + "</div>" +
-          noteWarn +
-          "<div class='casio-box'><b>Casio fx-580VN X:</b> " + casio + " = " + nRound + " | m<sub>muối</sub> = " + fmt(mSalt, 2) + " g</div>";
+          "<div><b>2. Đồng phân:</b> " + amineIsomersDetail(nRound) + "</div>" +
+          "<div style='margin-top:6px;'><b>3. Tính m<sub>muối</sub>:</b><br>" + saltHtml + "</div>" +
+          warn;
       }
 
       $("btnSolve3").addEventListener("click", solveForm3);
@@ -1109,30 +1175,30 @@
       $("btnS3Teacher").addEventListener("click", function () {
         $("s3-mode").value = "C"; $("s3-val").value = 65.75; $("s3-mass").value = 7.3; $("s3-acid").value = "HCl"; solveForm3();
       });
-      $("btnS3Ex2").addEventListener("click", function () {
-        $("s3-mode").value = "M"; $("s3-val").value = 45; $("s3-mass").value = 4.5; $("s3-acid").value = "H2SO4"; solveForm3();
-      });
 
-      /* ===================== 4. TAB 3: PIN ĐIỆN HÓA ===================== */
+      /* ===================== 3. TAB 2: PIN ĐIỆN HÓA ===================== */
       var STD_POTENTIALS = [
         { pair: "Li+/Li", half: "Li⁺ + e ⇌ Li", e0: -3.040 },
-        { pair: "K+/K", half: "K⁺ + e ⇌ K", e0: -2.931 },
-        { pair: "Ba2+/Ba", half: "Ba²⁺ + 2e ⇌ Ba", e0: -2.912 },
-        { pair: "Ca2+/Ca", half: "Ca²⁺ + 2e ⇌ Ca", e0: -2.868 },
-        { pair: "Na+/Na", half: "Na⁺ + e ⇌ Na", e0: -2.714 },
-        { pair: "Mg2+/Mg", half: "Mg²⁺ + 2e ⇌ Mg", e0: -2.372 },
+        { pair: "K+/K", half: "K⁺ + e ⇌ K", e0: -2.924 },
+        { pair: "Ba2+/Ba", half: "Ba²⁺ + 2e ⇌ Ba", e0: -2.920 },
+        { pair: "Ca2+/Ca", half: "Ca²⁺ + 2e ⇌ Ca", e0: -2.840 },
+        { pair: "Na+/Na", half: "Na⁺ + e ⇌ Na", e0: -2.713 },
+        { pair: "Mg2+/Mg", half: "Mg²⁺ + 2e ⇌ Mg", e0: -2.356 },
         { pair: "Al3+/Al", half: "Al³⁺ + 3e ⇌ Al", e0: -1.676 },
+        { pair: "Mn2+/Mn", half: "Mn²⁺ + 2e ⇌ Mn", e0: -1.182 },
         { pair: "Zn2+/Zn", half: "Zn²⁺ + 2e ⇌ Zn", e0: -0.763 },
+        { pair: "Cr3+/Cr", half: "Cr³⁺ + 3e ⇌ Cr", e0: -0.740 },
         { pair: "Fe2+/Fe", half: "Fe²⁺ + 2e ⇌ Fe", e0: -0.440 },
         { pair: "Cd2+/Cd", half: "Cd²⁺ + 2e ⇌ Cd", e0: -0.403 },
         { pair: "Ni2+/Ni", half: "Ni²⁺ + 2e ⇌ Ni", e0: -0.257 },
-        { pair: "Sn2+/Sn", half: "Sn²⁺ + 2e ⇌ Sn", e0: -0.138 },
+        { pair: "Sn2+/Sn", half: "Sn²⁺ + 2e ⇌ Sn", e0: -0.137 },
         { pair: "Pb2+/Pb", half: "Pb²⁺ + 2e ⇌ Pb", e0: -0.126 },
         { pair: "2H+/H2", half: "2H⁺ + 2e ⇌ H₂", e0: 0.000 },
         { pair: "Cu2+/Cu", half: "Cu²⁺ + 2e ⇌ Cu", e0: 0.340 },
+        { pair: "Fe3+/Fe2+", half: "Fe³⁺ + e ⇌ Fe²⁺", e0: 0.771 },
         { pair: "Ag+/Ag", half: "Ag⁺ + e ⇌ Ag", e0: 0.799 },
-        { pair: "Hg2+/Hg", half: "Hg²⁺ + 2e ⇌ Hg", e0: 0.854 },
-        { pair: "Pt2+/Pt", half: "Pt²⁺ + 2e ⇌ Pt", e0: 1.188 },
+        { pair: "Hg2+/Hg", half: "Hg²⁺ + 2e ⇌ Hg", e0: 0.851 },
+        { pair: "Pt2+/Pt", half: "Pt²⁺ + 2e ⇌ Pt", e0: 1.180 },
         { pair: "Au3+/Au", half: "Au³⁺ + 3e ⇌ Au", e0: 1.520 }
       ];
 
@@ -1150,19 +1216,21 @@
         }
         selA.innerHTML = optHtml;
         selB.innerHTML = optHtml;
-        selA.value = "7"; // Zn
-        selB.value = "14"; // Cu
+        selA.value = "8";  // Zn
+        selB.value = "16"; // Cu
         tbody.innerHTML = trHtml;
 
         selA.addEventListener("change", function () {
           var item = STD_POTENTIALS[parseInt(selA.value, 10)];
           $("pin-name-a").value = item.pair;
           $("pin-e-a").value = item.e0;
+          calcPin();
         });
         selB.addEventListener("change", function () {
           var item = STD_POTENTIALS[parseInt(selB.value, 10)];
           $("pin-name-b").value = item.pair;
           $("pin-e-b").value = item.e0;
+          calcPin();
         });
       }
 
@@ -1180,179 +1248,161 @@
         var anode = eA <= eB ? { name: nameA, e: eA } : { name: nameB, e: eB };
         var cathode = eA <= eB ? { name: nameB, e: eB } : { name: nameA, e: eA };
         var epin = cathode.e - anode.e;
-        var aParts = anode.name.split("/");
-        var cParts = cathode.name.split("/");
-        var aOx = aParts[0] || "Ox1";
-        var aKh = aParts[1] || "Kh1";
-        var cOx = cParts[0] || "Ox2";
-        var cKh = cParts[1] || "Kh2";
+        var aOx = anode.name.split("/")[0] || "Ox1";
+        var aKh = anode.name.split("/")[1] || "Kh1";
+        var cOx = cathode.name.split("/")[0] || "Ox2";
+        var cKh = cathode.name.split("/")[1] || "Kh2";
 
-        box.className = "result-box success";
+        box.className = "result-box";
         box.innerHTML =
           "<div class='eq-display'>E°<sub>pin</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> = " + cathode.e.toFixed(3) + " − (" + anode.e.toFixed(3) + ") = <span style='color:var(--primary)'>" + epin.toFixed(3) + " V</span></div>" +
-          "<div>• <b>Anode (cực âm −, E° nhỏ hơn):</b> " + escapeHtml(anode.name) + " (" + anode.e.toFixed(3) + " V) → <b>oxi hóa</b> (kim loại tan): " + escapeHtml(aKh) + " → " + escapeHtml(aOx) + " + ne</div>" +
-          "<div>• <b>Cathode (cực dương +, E° lớn hơn):</b> " + escapeHtml(cathode.name) + " (" + cathode.e.toFixed(3) + " V) → <b>khử</b> (kim loại bám): " + escapeHtml(cOx) + " + me → " + escapeHtml(cKh) + "</div>" +
-          "<div>• <b>Phản ứng tổng quát:</b> " + escapeHtml(aKh) + " + " + escapeHtml(cOx) + " → " + escapeHtml(aOx) + " + " + escapeHtml(cKh) + "</div>" +
-          "<div>• <b>Chiều dòng electron:</b> Từ <b>Anode (" + escapeHtml(aKh) + ")</b> → mạch ngoài → <b>Cathode (" + escapeHtml(cKh) + ")</b>.</div>";
+          "<div>• <b>Anode (cực âm −, E° nhỏ hơn):</b> " + escapeHtml(anode.name) + " (" + anode.e.toFixed(3) + " V) → oxi hóa: " + escapeHtml(aKh) + " → " + escapeHtml(aOx) + " + ne</div>" +
+          "<div>• <b>Cathode (cực dương +, E° lớn hơn):</b> " + escapeHtml(cathode.name) + " (" + cathode.e.toFixed(3) + " V) → khử: " + escapeHtml(cOx) + " + me → " + escapeHtml(cKh) + "</div>" +
+          "<div>• <b>Phản ứng tổng hợp:</b> " + escapeHtml(aKh) + " + " + escapeHtml(cOx) + " → " + escapeHtml(aOx) + " + " + escapeHtml(cKh) + "</div>" +
+          "<div>• <b>Chiều dòng electron:</b> Anode (" + escapeHtml(aKh) + ") → dây dẫn ngoài → Cathode (" + escapeHtml(cKh) + ").</div>";
       }
 
       $("btnCalcPin").addEventListener("click", calcPin);
       $("pinZnCu").addEventListener("click", function () {
         $("pin-name-a").value = "Zn2+/Zn"; $("pin-e-a").value = -0.763;
-        $("pin-name-b").value = "Cu2+/Cu"; $("pin-e-b").value = 0.340;
-        calcPin();
+        $("pin-name-b").value = "Cu2+/Cu"; $("pin-e-b").value = 0.340; calcPin();
       });
       $("pinCuAg").addEventListener("click", function () {
         $("pin-name-a").value = "Cu2+/Cu"; $("pin-e-a").value = 0.340;
-        $("pin-name-b").value = "Ag+/Ag"; $("pin-e-b").value = 0.799;
-        calcPin();
+        $("pin-name-b").value = "Ag+/Ag"; $("pin-e-b").value = 0.799; calcPin();
       });
       $("pinNiCd").addEventListener("click", function () {
         $("pin-name-a").value = "Cd2+/Cd"; $("pin-e-a").value = -0.403;
-        $("pin-name-b").value = "Ni2+/Ni"; $("pin-e-b").value = -0.257;
-        calcPin();
+        $("pin-name-b").value = "Ni2+/Ni"; $("pin-e-b").value = -0.257; calcPin();
+      });
+      $("pinFeCu").addEventListener("click", function () {
+        $("pin-name-a").value = "Fe2+/Fe"; $("pin-e-a").value = -0.440;
+        $("pin-name-b").value = "Cu2+/Cu"; $("pin-e-b").value = 0.340; calcPin();
       });
 
-      /* ===================== 5. TAB 5 DATA: DANH PHÁP 6 CHƯƠNG ===================== */
+      /* ===================== 4. DỮ LIỆU DANH PHÁP 6 CHƯƠNG (TAB 4) ===================== */
       var NOM_DATA = [
-        // ESTER - Acid carboxylic
-        { cat: "Ester", sub: "Acid", name: "Methanoic acid", alt: "Formic acid / Axit fomic", ctct: "HCOOH", ctpt: "CH2O2", M: "46", note: "Acid mạnh nhất dãy no đơn chức; CÓ tráng bạc.", eq: "HCOOH" },
-        { cat: "Ester", sub: "Acid", name: "Ethanoic acid", alt: "Acetic acid / Axit axetic", ctct: "CH3COOH", ctpt: "C2H4O2", M: "60", note: "Giấm ăn (2–5%); quỳ tím hóa đỏ.", eq: "CH3COOH" },
-        { cat: "Ester", sub: "Acid", name: "Propanoic acid", alt: "Propionic acid", ctct: "C2H5COOH", ctpt: "C3H6O2", M: "74", note: "Acid no đơn chức.", eq: "C2H5COOH" },
-        { cat: "Ester", sub: "Acid", name: "Butanoic acid", alt: "Butyric acid", ctct: "CH3(CH2)2COOH", ctpt: "C4H8O2", M: "88", note: "Mùi bơ ôi.", eq: "CH3(CH2)2COOH" },
-        { cat: "Ester", sub: "Acid", name: "Propenoic acid", alt: "Acrylic acid", ctct: "CH2=CHCOOH", ctpt: "C3H4O2", M: "72", note: "Có C=C, làm mất màu nước Br2.", eq: "CH2=CHCOOH" },
-        { cat: "Ester", sub: "Acid", name: "2-Methylpropenoic acid", alt: "Methacrylic acid", ctct: "CH2=C(CH3)COOH", ctpt: "C4H6O2", M: "86", note: "Tạo methyl methacrylate.", eq: "CH2=C(CH3)COOH" },
-        { cat: "Ester", sub: "Acid", name: "Benzoic acid", alt: "Axit benzoic", ctct: "C6H5COOH", ctpt: "C7H6O2", M: "122", note: "Chất bảo quản thực phẩm.", eq: "C6H5COOH" },
-        { cat: "Ester", sub: "Acid", name: "Ethanedioic acid", alt: "Oxalic acid", ctct: "(COOH)2", ctpt: "C2H2O4", M: "90", note: "Acid 2 chức đơn giản nhất.", eq: "(COOH)2" },
-        { cat: "Ester", sub: "Acid", name: "Hexanedioic acid", alt: "Adipic acid", ctct: "HOOC(CH2)4COOH", ctpt: "C6H10O4", M: "146", note: "Monomer trùng ngưng tạo tơ nylon-6,6.", eq: "HOOC(CH2)4COOH" },
-        { cat: "Ester", sub: "Acid", name: "Terephthalic acid", alt: "p-HOOCC6H4COOH", ctct: "p-HOOCC6H4COOH", ctpt: "C8H6O4", M: "166", note: "Monomer trùng ngưng tạo tơ lapsan (PET).", eq: "HOOCC6H4COOH" },
-
-        // ESTER - Alcohol & Phenol
-        { cat: "Ester", sub: "Alcohol", name: "Methanol", alt: "Methyl alcohol", ctct: "CH3OH", ctpt: "CH4O", M: "32", note: "Rất độc, gây mù mắt/tử vong.", eq: "CH3OH" },
-        { cat: "Ester", sub: "Alcohol", name: "Ethanol", alt: "Ethyl alcohol", ctct: "C2H5OH", ctpt: "C2H6O", M: "46", note: "Nhẹ hơn nước, tan vô hạn.", eq: "C2H5OH" },
-        { cat: "Ester", sub: "Alcohol", name: "Propan-1-ol", alt: "Propyl alcohol", ctct: "CH3CH2CH2OH", ctpt: "C3H8O", M: "60", note: "Alcohol bậc I.", eq: "CH3CH2CH2OH" },
-        { cat: "Ester", sub: "Alcohol", name: "Propan-2-ol", alt: "Isopropyl alcohol", ctct: "(CH3)2CHOH", ctpt: "C3H8O", M: "60", note: "Alcohol bậc II.", eq: "(CH3)2CHOH" },
-        { cat: "Ester", sub: "Alcohol", name: "Butan-1-ol", alt: "Butyl alcohol", ctct: "CH3(CH2)3OH", ctpt: "C4H10O", M: "74", note: "Alcohol no đơn chức.", eq: "C4H9OH" },
-        { cat: "Ester", sub: "Alcohol", name: "3-Methylbutan-1-ol", alt: "Isoamyl alcohol", ctct: "(CH3)2CHCH2CH2OH", ctpt: "C5H12O", M: "88", note: "Tạo isoamyl acetate (chuối chín).", eq: "(CH3)2CHCH2CH2OH" },
-        { cat: "Ester", sub: "Alcohol", name: "Prop-2-en-1-ol", alt: "Allyl alcohol", ctct: "CH2=CHCH2OH", ctpt: "C3H6O", M: "58", note: "Không no, mất màu Br2.", eq: "CH2=CHCH2OH" },
-        { cat: "Ester", sub: "Alcohol", name: "Benzyl alcohol", alt: "Ancol benzylic", ctct: "C6H5CH2OH", ctpt: "C7H8O", M: "108", note: "Chỉ tác dụng Na, không tác dụng NaOH.", eq: "C6H5CH2OH" },
-        { cat: "Ester", sub: "Alcohol", name: "Ethane-1,2-diol", alt: "Ethylene glycol", ctct: "(CH2OH)2", ctpt: "C2H6O2", M: "62", note: "Hòa tan Cu(OH)2 tạo dd xanh lam.", eq: "(CH2OH)2" },
-        { cat: "Ester", sub: "Alcohol", name: "Propane-1,2,3-triol", alt: "Glycerol", ctct: "C3H5(OH)3", ctpt: "C3H8O3", M: "92", note: "Hòa tan Cu(OH)2 xanh lam; tạo chất béo.", eq: "C3H5(OH)3" },
-        { cat: "Ester", sub: "Alcohol", name: "Phenol", alt: "Axit phenic (KHÔNG phải alcohol)", ctct: "C6H5OH", ctpt: "C6H6O", M: "94", note: "Ester của phenol + 2 NaOH → 2 muối + H2O.", eq: "C6H5OH" },
-
-        // ESTER (20 chất)
-        { cat: "Ester", sub: "Ester", name: "Methyl formate", alt: "Metyl fomat", ctct: "HCOOCH3", ctpt: "C2H4O2", M: "60", note: "Có tráng bạc.", eq: "HCOOCH3" },
-        { cat: "Ester", sub: "Ester", name: "Ethyl formate", alt: "Etyl fomat", ctct: "HCOOC2H5", ctpt: "C3H6O2", M: "74", note: "Có tráng bạc.", eq: "HCOOC2H5" },
-        { cat: "Ester", sub: "Ester", name: "Methyl acetate", alt: "Metyl axetat", ctct: "CH3COOCH3", ctpt: "C3H6O2", M: "74", note: "Đồng phân ethyl formate.", eq: "CH3COOCH3" },
-        { cat: "Ester", sub: "Ester", name: "Ethyl acetate", alt: "Etyl axetat", ctct: "CH3COOC2H5", ctpt: "C4H8O2", M: "88", note: "Dung môi phổ biến, mùi thơm dễ chịu.", eq: "CH3COOC2H5" },
-        { cat: "Ester", sub: "Ester", name: "Propyl acetate", alt: "Propyl axetat", ctct: "CH3COOCH2CH2CH3", ctpt: "C5H10O2", M: "102", note: "Mùi lê chín.", eq: "CH3COOCH2CH2CH3" },
-        { cat: "Ester", sub: "Ester", name: "Isopropyl acetate", alt: "Isopropyl axetat", ctct: "CH3COOCH(CH3)2", ctpt: "C5H10O2", M: "102", note: "Gốc nhánh.", eq: "CH3COOCH(CH3)2" },
-        { cat: "Ester", sub: "Ester", name: "Methyl propionate", alt: "Metyl propionat", ctct: "C2H5COOCH3", ctpt: "C4H8O2", M: "88", note: "Đồng phân ethyl acetate.", eq: "C2H5COOCH3" },
-        { cat: "Ester", sub: "Ester", name: "Ethyl propionate", alt: "Etyl propionat", ctct: "C2H5COOC2H5", ctpt: "C5H10O2", M: "102", note: "Mùi dứa chín.", eq: "C2H5COOC2H5" },
-        { cat: "Ester", sub: "Ester", name: "Isoamyl acetate", alt: "Isoamyl axetat", ctct: "CH3COOCH2CH2CH(CH3)2", ctpt: "C7H14O2", M: "130", note: "Mùi chuối chín.", eq: "CH3COOCH2CH2CH(CH3)2" },
-        { cat: "Ester", sub: "Ester", name: "Vinyl formate", alt: "Vinyl fomat", ctct: "HCOOCH=CH2", ctpt: "C3H4O2", M: "72", note: "Thủy phân ra aldehyde, có tráng bạc.", eq: "HCOOCH=CH2" },
-        { cat: "Ester", sub: "Ester", name: "Vinyl acetate", alt: "Vinyl axetat", ctct: "CH3COOCH=CH2", ctpt: "C4H6O2", M: "86", note: "Thủy phân ra aldehyde CH3CHO.", eq: "CH3COOCH=CH2" },
-        { cat: "Ester", sub: "Ester", name: "Allyl acetate", alt: "Anlyl axetat", ctct: "CH3COOCH2CH=CH2", ctpt: "C5H8O2", M: "100", note: "Mất màu Br2.", eq: "CH3COOCH2CH=CH2" },
-        { cat: "Ester", sub: "Ester", name: "Methyl acrylate", alt: "Metyl acrylat", ctct: "CH2=CHCOOCH3", ctpt: "C4H6O2", M: "86", note: "Mất màu Br2, trùng hợp được.", eq: "CH2=CHCOOCH3" },
-        { cat: "Ester", sub: "Ester", name: "Ethyl acrylate", alt: "Etyl acrylat", ctct: "CH2=CHCOOC2H5", ctpt: "C5H8O2", M: "100", note: "Không no đơn chức.", eq: "CH2=CHCOOC2H5" },
-        { cat: "Ester", sub: "Ester", name: "Methyl methacrylate", alt: "Metyl metacrylat", ctct: "CH2=C(CH3)COOCH3", ctpt: "C5H8O2", M: "100", note: "Trùng hợp tạo PMMA (thủy tinh hữu cơ).", eq: "CH2=C(CH3)COOCH3" },
-        { cat: "Ester", sub: "Ester", name: "Phenyl formate", alt: "Phenyl fomat", ctct: "HCOOC6H5", ctpt: "C7H6O2", M: "122", note: "+2 NaOH → 2 muối + H2O.", eq: "HCOOC6H5" },
-        { cat: "Ester", sub: "Ester", name: "Phenyl acetate", alt: "Phenyl axetat", ctct: "CH3COOC6H5", ctpt: "C8H8O2", M: "136", note: "+2 NaOH → 2 muối + H2O.", eq: "CH3COOC6H5" },
-        { cat: "Ester", sub: "Ester", name: "Benzyl acetate", alt: "Benzyl axetat", ctct: "CH3COOCH2C6H5", ctpt: "C9H10O2", M: "150", note: "Mùi hoa nhài; +1 NaOH.", eq: "CH3COOCH2C6H5" },
-        { cat: "Ester", sub: "Ester", name: "Methyl benzoate", alt: "Metyl benzoat", ctct: "C6H5COOCH3", ctpt: "C8H8O2", M: "136", note: "Ester thơm; +1 NaOH.", eq: "C6H5COOCH3" },
-        { cat: "Ester", sub: "Ester", name: "Ethyl benzoate", alt: "Etyl benzoat", ctct: "C6H5COOC2H5", ctpt: "C9H10O2", M: "150", note: "Ester thơm; +1 NaOH.", eq: "C6H5COOC2H5" },
-
-        // LIPID
-        { cat: "Lipid", sub: "Acid béo", name: "Palmitic acid", alt: "Axit panmitic", ctct: "C15H31COOH", ctpt: "C16H32O2", M: "256", note: "Acid béo no.", eq: "C15H31COOH" },
-        { cat: "Lipid", sub: "Acid béo", name: "Stearic acid", alt: "Axit stearic", ctct: "C17H35COOH", ctpt: "C18H36O2", M: "284", note: "Acid béo no.", eq: "C17H35COOH" },
-        { cat: "Lipid", sub: "Acid béo", name: "Oleic acid", alt: "ω-9 (1 lk đôi cis)", ctct: "C17H33COOH", ctpt: "C18H34O2", M: "282", note: "Không no; 1 C=C cis.", eq: "C17H33COOH" },
-        { cat: "Lipid", sub: "Acid béo", name: "Linoleic acid", alt: "ω-6 (2 lk đôi cis)", ctct: "C17H31COOH", ctpt: "C18H32O2", M: "280", note: "Không no; 2 C=C cis.", eq: "C17H31COOH" },
-        { cat: "Lipid", sub: "Chất béo", name: "Tripalmitin", alt: "Triglyceride no", ctct: "(C15H31COO)3C3H5", ctpt: "C51H98O6", M: "806", note: "Rắn ở điều kiện thường.", eq: "(C15H31COO)3C3H5" },
-        { cat: "Lipid", sub: "Chất béo", name: "Tristearin", alt: "Triglyceride no", ctct: "(C17H35COO)3C3H5", ctpt: "C57H110O6", M: "890", note: "Rắn; thủy phân + NaOH tạo xà phòng.", eq: "(C17H35COO)3C3H5" },
-        { cat: "Lipid", sub: "Chất béo", name: "Triolein", alt: "Triglyceride không no", ctct: "(C17H33COO)3C3H5", ctpt: "C57H104O6", M: "884", note: "Lỏng; cộng H2 → tristearin.", eq: "(C17H33COO)3C3H5" },
-        { cat: "Lipid", sub: "Chất béo", name: "Trilinolein", alt: "Triglyceride không no", ctct: "(C17H31COO)3C3H5", ctpt: "C57H98O6", M: "878", note: "Lỏng; dễ bị oxi hóa (ôi dầu mỡ).", eq: "(C17H31COO)3C3H5" },
-        { cat: "Lipid", sub: "Xà phòng", name: "Sodium palmitate", alt: "Xà phòng", ctct: "C15H31COONa", ctpt: "C16H31O2Na", M: "278", note: "Tạo cặn trắng với Ca2+/Mg2+.", eq: "C15H31COONa" },
-        { cat: "Lipid", sub: "Xà phòng", name: "Sodium stearate", alt: "Xà phòng", ctct: "C17H35COONa", ctpt: "C18H35O2Na", M: "306", note: "Tạo cặn với nước cứng.", eq: "C17H35COONa" },
-        { cat: "Lipid", sub: "Xà phòng", name: "Sodium oleate", alt: "Xà phòng", ctct: "C17H33COONa", ctpt: "C18H33O2Na", M: "304", note: "Muối Na của oleic acid.", eq: "C17H33COONa" },
-        { cat: "Lipid", sub: "Xà phòng", name: "Potassium stearate", alt: "Xà phòng", ctct: "C17H35COOK", ctpt: "C18H35O2K", M: "322", note: "Muối K của stearic acid.", eq: "C17H35COOK" },
+        // POLYMER
+        { cat: "Polymer", sub: "Chất dẻo", name: "PE (Polyethylene)", alt: "Nhựa nhiệt dẻo • Trùng hợp", ctpt: "(C2H4)n", ctct: "(-CH2-CH2-)n | monomer: CH2=CH2", M: "28", note: "Tái chế nóng chảy được nhiều lần.", eq: "" },
+        { cat: "Polymer", sub: "Chất dẻo", name: "PP (Polypropylene)", alt: "Nhựa nhiệt dẻo • Trùng hợp", ctpt: "(C3H6)n", ctct: "(-CH2-CH(CH3)-)n | CH2=CH-CH3", M: "42", note: "Tái chế nóng chảy được.", eq: "" },
+        { cat: "Polymer", sub: "Chất dẻo", name: "PVC (Poly(vinyl chloride))", alt: "Nhựa nhiệt dẻo • Trùng hợp", ctpt: "(C2H3Cl)n", ctct: "(-CH2-CHCl-)n | CH2=CHCl", M: "62,5", note: "Ống nước, vỏ dây điện.", eq: "" },
+        { cat: "Polymer", sub: "Chất dẻo", name: "PS (Polystyrene)", alt: "Nhựa nhiệt dẻo • Trùng hợp", ctpt: "(C8H8)n", ctct: "(-CH2-CH(C6H5)-)n | C6H5-CH=CH2", M: "104", note: "Hộp xốp, tái chế được.", eq: "" },
+        { cat: "Polymer", sub: "Chất dẻo", name: "PMMA (Thủy tinh hữu cơ)", alt: "Nhựa nhiệt dẻo • Trùng hợp", ctpt: "(C5H8O2)n", ctct: "(-CH2-C(CH3)(COOCH3)-)n", M: "100", note: "Trong suốt, làm kính máy bay.", eq: "" },
+        { cat: "Polymer", sub: "Chất dẻo", name: "PVA (Poly(vinyl acetate))", alt: "Nhựa nhiệt dẻo • Trùng hợp", ctpt: "(C4H6O2)n", ctct: "(-CH2-CH(OCOCH3)-)n", M: "86", note: "Làm keo dán, sơn.", eq: "" },
+        { cat: "Polymer", sub: "Chất dẻo", name: "PTFE (Teflon)", alt: "Nhựa nhiệt dẻo • Trùng hợp", ctpt: "(C2F4)n", ctct: "(-CF2-CF2-)n | CF2=CF2", M: "100", note: "Chống dính, chịu nhiệt cao.", eq: "" },
+        { cat: "Polymer", sub: "Chất dẻo", name: "PPF (Poly(phenol formaldehyde))", alt: "Nhựa nhiệt rắn • Trùng ngưng", ctpt: "(C7H6O)n", ctct: "phenol + HCHO (mạng không gian)", M: "106", note: "KHÔNG nóng chảy tái chế (novolac / resol / Bakelite).", eq: "" },
+        { cat: "Polymer", sub: "Tơ", name: "Tơ nitron / olon (PAN)", alt: "Trùng hợp • Tổng hợp", ctpt: "(C3H3N)n", ctct: "(-CH2-CH(CN)-)n | CH2=CH-CN", M: "53", note: "Giống len, giữ nhiệt tốt.", eq: "" },
+        { cat: "Polymer", sub: "Tơ", name: "Tơ capron / nylon-6", alt: "Trùng ngưng / mở vòng", ctpt: "(C6H11NO)n", ctct: "(-NH-(CH2)5-CO-)n | caprolactam", M: "113", note: "Tơ polyamide.", eq: "" },
+        { cat: "Polymer", sub: "Tơ", name: "Tơ nylon-7 / enant", alt: "Trùng ngưng", ctpt: "(C7H13NO)n", ctct: "(-NH-(CH2)6-CO-)n", M: "127", note: "Tơ polyamide.", eq: "" },
+        { cat: "Polymer", sub: "Tơ", name: "Tơ nylon-6,6", alt: "Trùng ngưng • Tách 2n H2O", ctpt: "(C12H22N2O2)n", ctct: "(-NH-(CH2)6-NH-CO-(CH2)4-CO-)n", M: "226", note: "Hexamethylenediamine + adipic acid.", eq: "" },
+        { cat: "Polymer", sub: "Tơ", name: "Tơ lapsan / PET", alt: "Trùng ngưng • Polyester", ctpt: "(C10H8O4)n", ctct: "(-O-CH2-CH2-O-CO-C6H4-CO-)n", M: "192", note: "Bền nhiệt, chống nhăn.", eq: "" },
+        { cat: "Polymer", sub: "Tơ", name: "Tơ visco & cellulose acetate", alt: "Bán tổng hợp (nhân tạo)", ctpt: "—", ctct: "Chế biến từ cellulose", M: "—", note: "KHÔNG phải tơ tổng hợp.", eq: "" },
+        { cat: "Polymer", sub: "Tơ", name: "Tơ tằm & len", alt: "Thiên nhiên", ctpt: "—", ctct: "Protein thiên nhiên", M: "—", note: "Bền kém trong kiềm/acid mạnh.", eq: "" },
+        { cat: "Polymer", sub: "Cao su", name: "Cao su buna", alt: "Polybutadiene", ctpt: "(C4H6)n", ctct: "(-CH2-CH=CH-CH2-)n", M: "54", note: "Trùng hợp buta-1,3-diene.", eq: "" },
+        { cat: "Polymer", sub: "Cao su", name: "Cao su isoprene", alt: "Polyisoprene", ctpt: "(C5H8)n", ctct: "(-CH2-C(CH3)=CH-CH2-)n", M: "68", note: "Thành phần cao su thiên nhiên (cis).", eq: "" },
+        { cat: "Polymer", sub: "Cao su", name: "Cao su chloroprene", alt: "Trùng hợp", ctpt: "(C4H5Cl)n", ctct: "(-CH2-C(Cl)=CH-CH2-)n", M: "88,5", note: "Bền với dầu mỡ.", eq: "" },
+        { cat: "Polymer", sub: "Cao su", name: "Cao su buna-S", alt: "Đồng trùng hợp", ctpt: "—", ctct: "buta-1,3-diene + styrene", M: "158 (1:1)", note: "Làm lốp xe.", eq: "" },
+        { cat: "Polymer", sub: "Cao su", name: "Cao su buna-N", alt: "Đồng trùng hợp", ctpt: "—", ctct: "buta-1,3-diene + acrylonitrile", M: "107 (1:1)", note: "Chống dầu tốt.", eq: "" },
+        { cat: "Polymer", sub: "Cao su", name: "Cao su lưu hóa", alt: "Mạng không gian", ctpt: "—", ctct: "Cầu nối disulfide –S–S–", M: "—", note: "Bền, đàn hồi hơn; không tái chế nóng chảy.", eq: "" },
 
         // CARBOHYDRATE
-        { cat: "Carbohydrate", sub: "Mono", name: "Glucose", alt: "Glucozơ", ctct: "CH2OH[CHOH]4CHO (vòng 6 cạnh α/β)", ctpt: "C6H12O6", M: "180", note: "Tráng bạc, Cu(OH)2 xanh lam → đun nóng đỏ gạch.", eq: "C6H12O6" },
-        { cat: "Carbohydrate", sub: "Mono", name: "Fructose", alt: "Fructozơ", ctct: "CH2OH[CHOH]3COCH2OH (vòng 5 cạnh)", ctpt: "C6H12O6", M: "180", note: "Tráng bạc trong kiềm; KHÔNG mất màu nước Br2 trực tiếp.", eq: "C6H12O6" },
-        { cat: "Carbohydrate", sub: "Di", name: "Saccharose / Sucrose", alt: "Đường mía", ctct: "1 α-glucose + 1 β-fructose (α-1,2-glycoside)", ctpt: "C12H22O11", M: "342", note: "KHÔNG mở vòng, KHÔNG tráng bạc.", eq: "C12H22O11" },
-        { cat: "Carbohydrate", sub: "Di", name: "Maltose", alt: "Đường mạch nha", ctct: "2 α-glucose (α-1,4-glycoside)", ctpt: "C12H22O11", M: "342", note: "CÓ mở vòng, CÓ tráng bạc.", eq: "C12H22O11" },
-        { cat: "Carbohydrate", sub: "Poly", name: "Tinh bột — Amylose", alt: "Polysaccharide", ctct: "α-glucose, lk α-1,4 không nhánh (xoắn lò xo)", ctpt: "(C6H10O5)n", M: "162n", note: "Xanh tím với I2.", eq: "(C6H10O5)n" },
-        { cat: "Carbohydrate", sub: "Poly", name: "Tinh bột — Amylopectin", alt: "Polysaccharide", ctct: "α-glucose, lk α-1,4 & α-1,6 phân nhánh", ctpt: "(C6H10O5)n", M: "162n", note: "Xanh tím với I2.", eq: "(C6H10O5)n" },
-        { cat: "Carbohydrate", sub: "Poly", name: "Cellulose", alt: "Xenlulozơ", ctct: "β-glucose, lk β-1,4 không nhánh [C6H7O2(OH)3]n", ctpt: "(C6H10O5)n", M: "162n", note: "Tạo cellulose trinitrate (thuốc súng không khói).", eq: "(C6H10O5)n" },
+        { cat: "Carbohydrate", sub: "Mono", name: "Glucose", alt: "Glucozơ", ctpt: "C6H12O6", ctct: "CH2OH[CHOH]4CHO (vòng α/β-glucose)", M: "180", note: "Tráng bạc, hòa tan Cu(OH)2, lên men rượu.", eq: "C6H12O6" },
+        { cat: "Carbohydrate", sub: "Mono", name: "Fructose", alt: "Fructozơ", ctpt: "C6H12O6", ctct: "CH2OH[CHOH]3COCH2OH (ketose)", M: "180", note: "Chuyển hóa thành glucose trong OH- nên tráng bạc.", eq: "C6H12O6" },
+        { cat: "Carbohydrate", sub: "Di", name: "Saccharose / Sucrose", alt: "Đường mía", ctpt: "C12H22O11", ctct: "α-glucose + β-fructose", M: "342", note: "Không có tính khử, KHÔNG tráng bạc.", eq: "C12H22O11" },
+        { cat: "Carbohydrate", sub: "Di", name: "Maltose", alt: "Đường mạch nha", ctpt: "C12H22O11", ctct: "2 gốc α-glucose", M: "342", note: "Có –OH hemiacetal → CÓ tráng bạc.", eq: "C12H22O11" },
+        { cat: "Carbohydrate", sub: "Poly", name: "Tinh bột", alt: "Amylose & Amylopectin", ctpt: "(C6H10O5)n", ctct: "Amylose không nhánh (α-1,4); Amylopectin nhánh (α-1,4 & α-1,6)", M: "162", note: "Xanh tím với I2; lên men ra ethanol.", eq: "tinh bot len men" },
+        { cat: "Carbohydrate", sub: "Poly", name: "Cellulose", alt: "Xenlulozơ", ctpt: "(C6H10O5)n", ctct: "[C6H7O2(OH)3]n (mạch β-1,4 không nhánh)", M: "162", note: "Không phản ứng I2; tạo thuốc súng không khói, tơ visco.", eq: "" },
+
+        // LIPID
+        { cat: "Lipid", sub: "Acid béo", name: "Palmitic acid", alt: "Axit panmitic (no)", ctpt: "C16H32O2", ctct: "C15H31COOH", M: "256", note: "Acid béo no.", eq: "C15H31COOH" },
+        { cat: "Lipid", sub: "Acid béo", name: "Stearic acid", alt: "Axit stearic (no)", ctpt: "C18H36O2", ctct: "C17H35COOH", M: "284", note: "Acid béo no.", eq: "C17H35COOH" },
+        { cat: "Lipid", sub: "Acid béo", name: "Oleic acid", alt: "ω-9 (1 C=C cis)", ctpt: "C18H34O2", ctct: "C17H33COOH", M: "282", note: "Không no; 1 lk đôi.", eq: "C17H33COOH" },
+        { cat: "Lipid", sub: "Acid béo", name: "Linoleic acid", alt: "ω-6 (2 C=C)", ctpt: "C18H32O2", ctct: "C17H31COOH", M: "280", note: "Không no; 2 lk đôi.", eq: "C17H31COOH" },
+        { cat: "Lipid", sub: "Acid béo", name: "Linolenic acid", alt: "ω-3 (3 C=C)", ctpt: "C18H30O2", ctct: "C17H29COOH", M: "278", note: "Không no; 3 lk đôi.", eq: "C17H29COOH" },
+        { cat: "Lipid", sub: "Alcohol béo", name: "Glycerol", alt: "Propane-1,2,3-triol", ctpt: "C3H8O3", ctct: "C3H5(OH)3", M: "92", note: "Tạo chất béo; hòa tan Cu(OH)2 xanh lam.", eq: "C3H5(OH)3" },
+        { cat: "Lipid", sub: "Triglyceride", name: "Tripalmitin", alt: "Chất béo no (rắn)", ctpt: "C51H98O6", ctct: "(C15H31COO)3C3H5", M: "806", note: "Xà phòng hóa tạo sodium palmitate.", eq: "(C15H31COO)3C3H5" },
+        { cat: "Lipid", sub: "Triglyceride", name: "Tristearin", alt: "Chất béo no (rắn)", ctpt: "C57H110O6", ctct: "(C17H35COO)3C3H5", M: "890", note: "Xà phòng hóa tạo sodium stearate.", eq: "(C17H35COO)3C3H5" },
+        { cat: "Lipid", sub: "Triglyceride", name: "Triolein", alt: "Chất béo không no (lỏng)", ctpt: "C57H104O6", ctct: "(C17H33COO)3C3H5", M: "884", note: "Cộng 3 H2 / 3 Br2.", eq: "(C17H33COO)3C3H5" },
+        { cat: "Lipid", sub: "Triglyceride", name: "Trilinolein", alt: "Chất béo không no (lỏng)", ctpt: "C57H98O6", ctct: "(C17H31COO)3C3H5", M: "878", note: "Cộng 6 H2 / 6 Br2; dễ bị ôi.", eq: "(C17H31COO)3C3H5" },
+
+        // ESTER - ACID - ALCOHOL
+        { cat: "Ester", sub: "Ester", name: "Methyl formate", alt: "Metyl fomat", ctpt: "C2H4O2", ctct: "HCOOCH3", M: "60", note: "Có tráng bạc.", eq: "HCOOCH3" },
+        { cat: "Ester", sub: "Ester", name: "Ethyl formate", alt: "Etyl fomat", ctpt: "C3H6O2", ctct: "HCOOC2H5", M: "74", note: "Có tráng bạc.", eq: "HCOOC2H5" },
+        { cat: "Ester", sub: "Ester", name: "Methyl acetate", alt: "Metyl axetat", ctpt: "C3H6O2", ctct: "CH3COOCH3", M: "74", note: "Đồng phân ethyl formate.", eq: "CH3COOCH3" },
+        { cat: "Ester", sub: "Ester", name: "Ethyl acetate", alt: "Etyl axetat", ctpt: "C4H8O2", ctct: "CH3COOC2H5", M: "88", note: "Dung môi phổ biến.", eq: "CH3COOC2H5" },
+        { cat: "Ester", sub: "Ester", name: "Propyl acetate", alt: "Propyl axetat", ctpt: "C5H10O2", ctct: "CH3COOCH2CH2CH3", M: "102", note: "Mùi lê chín.", eq: "CH3COOCH2CH2CH3" },
+        { cat: "Ester", sub: "Ester", name: "Isopropyl acetate", alt: "Isopropyl axetat", ctpt: "C5H10O2", ctct: "CH3COOCH(CH3)2", M: "102", note: "Gốc nhánh.", eq: "CH3COOCH(CH3)2" },
+        { cat: "Ester", sub: "Ester", name: "Vinyl acetate", alt: "Vinyl axetat", ctpt: "C4H6O2", ctct: "CH3COOCH=CH2", M: "86", note: "Thủy phân ra aldehyde CH3CHO.", eq: "CH3COOCH=CH2" },
+        { cat: "Ester", sub: "Ester", name: "Allyl acetate", alt: "Anlyl axetat", ctpt: "C5H8O2", ctct: "CH3COOCH2CH=CH2", M: "100", note: "Mất màu Br2.", eq: "CH3COOCH2CH=CH2" },
+        { cat: "Ester", sub: "Ester", name: "Methyl acrylate", alt: "Metyl acrylat", ctpt: "C4H6O2", ctct: "CH2=CHCOOCH3", M: "86", note: "Trùng hợp được.", eq: "CH2=CHCOOCH3" },
+        { cat: "Ester", sub: "Ester", name: "Ethyl acrylate", alt: "Etyl acrylat", ctpt: "C5H8O2", ctct: "CH2=CHCOOC2H5", M: "100", note: "Không no đơn chức.", eq: "CH2=CHCOOC2H5" },
+        { cat: "Ester", sub: "Ester", name: "Methyl methacrylate", alt: "Metyl metacrylat", ctpt: "C5H8O2", ctct: "CH2=C(CH3)COOCH3", M: "100", note: "Tạo thủy tinh hữu cơ (PMMA).", eq: "CH2=C(CH3)COOCH3" },
+        { cat: "Ester", sub: "Ester", name: "Isoamyl acetate", alt: "Isoamyl axetat", ctpt: "C7H14O2", ctct: "CH3COOCH2CH2CH(CH3)2", M: "130", note: "Mùi chuối chín.", eq: "CH3COOCH2CH2CH(CH3)2" },
+        { cat: "Ester", sub: "Ester", name: "Benzyl acetate", alt: "Benzyl axetat", ctpt: "C9H10O2", ctct: "CH3COOCH2C6H5", M: "150", note: "Mùi hoa nhài; +1 NaOH.", eq: "CH3COOCH2C6H5" },
+        { cat: "Ester", sub: "Ester", name: "Phenyl acetate", alt: "Phenyl axetat", ctpt: "C8H8O2", ctct: "CH3COOC6H5", M: "136", note: "Tác dụng 2 NaOH.", eq: "CH3COOC6H5" },
+        { cat: "Ester", sub: "Ester", name: "Dimethyl oxalate", alt: "Ester 2 chức", ctpt: "C4H6O4", ctct: "(COOCH3)2", M: "118", note: "Tác dụng 2 NaOH.", eq: "(COOCH3)2" },
+
+        { cat: "Ester", sub: "Acid", name: "Methanoic acid", alt: "Formic acid", ctpt: "CH2O2", ctct: "HCOOH", M: "46", note: "Có tráng bạc.", eq: "HCOOH" },
+        { cat: "Ester", sub: "Acid", name: "Ethanoic acid", alt: "Acetic acid", ctpt: "C2H4O2", ctct: "CH3COOH", M: "60", note: "Giấm ăn; quỳ đỏ.", eq: "CH3COOH" },
+        { cat: "Ester", sub: "Acid", name: "Propanoic acid", alt: "Propionic acid", ctpt: "C3H6O2", ctct: "C2H5COOH", M: "74", note: "Acid no đơn chức.", eq: "C2H5COOH" },
+        { cat: "Ester", sub: "Acid", name: "Butanoic acid", alt: "Butyric acid", ctpt: "C4H8O2", ctct: "C3H7COOH", M: "88", note: "Mùi bơ ôi.", eq: "C3H7COOH" },
+        { cat: "Ester", sub: "Acid", name: "Propenoic acid", alt: "Acrylic acid", ctpt: "C3H4O2", ctct: "CH2=CHCOOH", M: "72", note: "Mất màu Br2.", eq: "CH2=CHCOOH" },
+        { cat: "Ester", sub: "Acid", name: "2-Methylpropenoic acid", alt: "Methacrylic acid", ctpt: "C4H6O2", ctct: "CH2=C(CH3)COOH", M: "86", note: "Tạo methyl methacrylate.", eq: "CH2=C(CH3)COOH" },
+        { cat: "Ester", sub: "Acid", name: "Ethanedioic acid", alt: "Oxalic acid", ctpt: "C2H2O4", ctct: "(COOH)2", M: "90", note: "Acid 2 chức.", eq: "(COOH)2" },
+        { cat: "Ester", sub: "Acid", name: "Benzoic acid", alt: "Axit benzoic", ctpt: "C7H6O2", ctct: "C6H5COOH", M: "122", note: "Bảo quản thực phẩm.", eq: "C6H5COOH" },
+
+        { cat: "Ester", sub: "Alcohol", name: "Methanol", alt: "Methyl alcohol", ctpt: "CH4O", ctct: "CH3OH", M: "32", note: "Độc.", eq: "CH3OH" },
+        { cat: "Ester", sub: "Alcohol", name: "Ethanol", alt: "Ethyl alcohol", ctpt: "C2H6O", ctct: "C2H5OH", M: "46", note: "Sản phẩm lên men.", eq: "C2H5OH" },
+        { cat: "Ester", sub: "Alcohol", name: "Propan-1-ol", alt: "Propyl alcohol", ctpt: "C3H8O", ctct: "CH3CH2CH2OH", M: "60", note: "Bậc I.", eq: "CH3CH2CH2OH" },
+        { cat: "Ester", sub: "Alcohol", name: "Propan-2-ol", alt: "Isopropyl alcohol", ctpt: "C3H8O", ctct: "(CH3)2CHOH", M: "60", note: "Bậc II.", eq: "(CH3)2CHOH" },
+        { cat: "Ester", sub: "Alcohol", name: "Butan-1-ol", alt: "Butyl alcohol", ctpt: "C4H10O", ctct: "C4H9OH", M: "74", note: "No đơn chức.", eq: "C4H9OH" },
+        { cat: "Ester", sub: "Alcohol", name: "Prop-2-en-1-ol", alt: "Allyl alcohol", ctpt: "C3H6O", ctct: "CH2=CHCH2OH", M: "58", note: "Không no.", eq: "CH2=CHCH2OH" },
+        { cat: "Ester", sub: "Alcohol", name: "3-Methylbutan-1-ol", alt: "Isoamyl alcohol", ctpt: "C5H12O", ctct: "(CH3)2CHCH2CH2OH", M: "88", note: "Tạo mùi chuối chín.", eq: "(CH3)2CHCH2CH2OH" },
+        { cat: "Ester", sub: "Alcohol", name: "Phenylmethanol", alt: "Benzyl alcohol", ctpt: "C7H8O", ctct: "C6H5CH2OH", M: "108", note: "Không tác dụng NaOH.", eq: "C6H5CH2OH" },
+        { cat: "Ester", sub: "Alcohol", name: "Ethane-1,2-diol", alt: "Ethylene glycol", ctpt: "C2H6O2", ctct: "(CH2OH)2", M: "62", note: "Hòa tan Cu(OH)2 xanh lam.", eq: "(CH2OH)2" },
+        { cat: "Ester", sub: "Alcohol", name: "Phenol (LƯU Ý)", alt: "KHÔNG phải alcohol!", ctpt: "C6H6O", ctct: "C6H5OH", M: "94", note: "Tác dụng NaOH, tạo ↓ trắng Br2.", eq: "C6H5OH" },
 
         // AMINE
-        { cat: "Amine", sub: "Bậc I", name: "Methylamine", alt: "Methanamine", ctct: "CH3NH2", ctpt: "CH5N", M: "31", note: "Khí mùi khai, quỳ xanh.", eq: "CH3NH2" },
-        { cat: "Amine", sub: "Bậc I", name: "Ethylamine", alt: "Ethanamine", ctct: "C2H5NH2", ctpt: "C2H7N", M: "45", note: "Khí mùi khai, quỳ xanh.", eq: "C2H5NH2" },
-        { cat: "Amine", sub: "Bậc II", name: "Dimethylamine", alt: "N-methylmethanamine", ctct: "(CH3)2NH", ctpt: "C2H7N", M: "45", note: "Khí mùi khai, quỳ xanh.", eq: "(CH3)2NH" },
-        { cat: "Amine", sub: "Bậc III", name: "Trimethylamine", alt: "N,N-dimethylmethanamine", ctct: "(CH3)3N", ctpt: "C3H9N", M: "59", note: "Khí mùi tanh cá.", eq: "(CH3)3N" },
-        { cat: "Amine", sub: "Bậc I", name: "Propylamine", alt: "Propan-1-amine", ctct: "CH3CH2CH2NH2", ctpt: "C3H9N", M: "59", note: "Bậc I.", eq: "C3H7NH2" },
-        { cat: "Amine", sub: "Bậc I", name: "Isopropylamine", alt: "Propan-2-amine", ctct: "(CH3)2CHNH2", ctpt: "C3H9N", M: "59", note: "Bậc I.", eq: "C3H7NH2" },
-        { cat: "Amine", sub: "Bậc II", name: "Ethylmethylamine", alt: "N-methylethanamine", ctct: "CH3NHC2H5", ctpt: "C3H9N", M: "59", note: "Bậc II.", eq: "CH3NHC2H5" },
-        { cat: "Amine", sub: "Bậc I", name: "Butylamine", alt: "Butan-1-amine", ctct: "CH3(CH2)3NH2", ctpt: "C4H11N", M: "73", note: "Bậc I.", eq: "C4H9NH2" },
-        { cat: "Amine", sub: "Bậc II", name: "Diethylamine", alt: "N-ethylethanamine", ctct: "(C2H5)2NH", ctpt: "C4H11N", M: "73", note: "Bậc II.", eq: "(C2H5)2NH" },
-        { cat: "Amine", sub: "Bậc I", name: "Hexamethylenediamine", alt: "Hexane-1,6-diamine", ctct: "H2N(CH2)6NH2", ctpt: "C6H16N2", M: "116", note: "Nguyên liệu nylon-6,6.", eq: "H2N(CH2)6NH2" },
-        { cat: "Amine", sub: "Thơm", name: "Aniline", alt: "Phenylamine / Benzenamine", ctct: "C6H5NH2", ctpt: "C6H7N", M: "93", note: "Không đổi màu quỳ; +3 Br2 ↓ trắng.", eq: "C6H5NH2" },
-        { cat: "Amine", sub: "Thơm", name: "Benzylamine", alt: "Phenylmethanamine", ctct: "C6H5CH2NH2", ctpt: "C7H9N", M: "107", note: "Bậc I.", eq: "C6H5CH2NH2" },
-        { cat: "Amine", sub: "Thơm", name: "N-methylaniline", alt: "Bậc II thơm", ctct: "C6H5NHCH3", ctpt: "C7H9N", M: "107", note: "Bậc II.", eq: "C6H5NHCH3" },
-        { cat: "Amine", sub: "Thơm", name: "o-/m-/p-Toluidine", alt: "Bậc I thơm", ctct: "CH3C6H4NH2", ctpt: "C7H9N", M: "107", note: "Đồng phân của benzylamine.", eq: "CH3C6H4NH2" },
+        { cat: "Amine", sub: "Bậc I", name: "Methylamine", alt: "%mN = 45,16%", ctpt: "CH5N", ctct: "CH3NH2", M: "31", note: "Khí mùi khai, quỳ xanh.", eq: "CH3NH2" },
+        { cat: "Amine", sub: "Bậc I", name: "Ethylamine", alt: "%mN = 31,11%", ctpt: "C2H7N", ctct: "C2H5NH2", M: "45", note: "Khí mùi khai, quỳ xanh.", eq: "C2H5NH2" },
+        { cat: "Amine", sub: "Bậc I", name: "Propylamine", alt: "%mN = 23,73%", ctpt: "C3H9N", ctct: "CH3CH2CH2NH2", M: "59", note: "Bậc I.", eq: "C3H7NH2" },
+        { cat: "Amine", sub: "Bậc I", name: "Isopropylamine", alt: "%mN = 23,73%", ctpt: "C3H9N", ctct: "(CH3)2CHNH2", M: "59", note: "Bậc I.", eq: "C3H7NH2" },
+        { cat: "Amine", sub: "Bậc II", name: "Dimethylamine", alt: "%mN = 31,11%", ctpt: "C2H7N", ctct: "(CH3)2NH", M: "45", note: "Bậc II.", eq: "(CH3)2NH" },
+        { cat: "Amine", sub: "Bậc I", name: "Butylamine", alt: "%mN = 19,18%", ctpt: "C4H11N", ctct: "C4H9NH2", M: "73", note: "4 đồng phân bậc I.", eq: "C4H9NH2" },
+        { cat: "Amine", sub: "Bậc II", name: "Ethylmethylamine", alt: "%mN = 23,73%", ctpt: "C3H9N", ctct: "C2H5NHCH3", M: "59", note: "Bậc II.", eq: "C2H5NHCH3" },
+        { cat: "Amine", sub: "Bậc II", name: "Diethylamine", alt: "%mN = 19,18%", ctpt: "C4H11N", ctct: "(C2H5)2NH", M: "73", note: "Bậc II.", eq: "(C2H5)2NH" },
+        { cat: "Amine", sub: "Bậc III", name: "Trimethylamine", alt: "%mN = 23,73%", ctpt: "C3H9N", ctct: "(CH3)3N", M: "59", note: "Mùi tanh cá.", eq: "(CH3)3N" },
+        { cat: "Amine", sub: "Bậc III", name: "Ethyldimethylamine", alt: "%mN = 19,18%", ctpt: "C4H11N", ctct: "C2H5N(CH3)2", M: "73", note: "Bậc III.", eq: "C2H5N(CH3)2" },
+        { cat: "Amine", sub: "Diamine", name: "Hexamethylenediamine", alt: "%mN = 24,14%", ctpt: "C6H16N2", ctct: "H2N-(CH2)6-NH2", M: "116", note: "Tạo nylon-6,6.", eq: "H2N(CH2)6NH2" },
+        { cat: "Amine", sub: "Thơm", name: "Aniline / Benzenamine", alt: "%mN = 15,05%", ctpt: "C6H7N", ctct: "C6H5NH2", M: "93", note: "Không đổi màu quỳ; ↓ trắng Br2.", eq: "C6H5NH2" },
+        { cat: "Amine", sub: "Thơm", name: "N-methylaniline", alt: "%mN = 13,08%", ctpt: "C7H9N", ctct: "C6H5NHCH3", M: "107", note: "Bậc II thơm.", eq: "C6H5NHCH3" },
+        { cat: "Amine", sub: "Thơm", name: "p-Toluidine", alt: "%mN = 13,08%", ctpt: "C7H9N", ctct: "CH3C6H4NH2", M: "107", note: "Bậc I thơm.", eq: "CH3C6H4NH2" },
 
         // AMINO ACID & PEPTIDE
-        { cat: "AminoPeptide", sub: "Amino acid", name: "Glycine (Gly)", alt: "Aminoethanoic acid", ctct: "H2N-CH2-COOH", ctpt: "C2H5NO2", M: "75", note: "%mN = 18,67%; quỳ tím không đổi.", eq: "glycine" },
-        { cat: "AminoPeptide", sub: "Amino acid", name: "Alanine (Ala)", alt: "2-aminopropanoic acid", ctct: "CH3-CH(NH2)-COOH", ctpt: "C3H7NO2", M: "89", note: "%mN = 15,73%; quỳ tím không đổi.", eq: "alanine" },
-        { cat: "AminoPeptide", sub: "Amino acid", name: "Valine (Val)", alt: "2-amino-3-methylbutanoic acid", ctct: "(CH3)2CH-CH(NH2)-COOH", ctpt: "C5H11NO2", M: "117", note: "%mN = 11,97%; quỳ tím không đổi.", eq: "valine" },
-        { cat: "AminoPeptide", sub: "Amino acid", name: "Glutamic acid (Glu)", alt: "2-aminopentane-1,5-dioic acid", ctct: "HOOC-(CH2)2-CH(NH2)-COOH", ctpt: "C5H9NO4", M: "147", note: "%mN = 9,52%; quỳ HÓA ĐỎ; MSG (umami).", eq: "glutamic acid" },
-        { cat: "AminoPeptide", sub: "Amino acid", name: "Lysine (Lys)", alt: "2,6-diaminohexanoic acid", ctct: "H2N-(CH2)4-CH(NH2)-COOH", ctpt: "C6H14N2O2", M: "146", note: "%mN = 19,18% (2N); quỳ HÓA XANH.", eq: "lysine" },
-        { cat: "AminoPeptide", sub: "Amino acid", name: "Tyrosine (Tyr)", alt: "2-amino-3-(4-hydroxyphenyl)propanoic acid", ctct: "p-HO-C6H4-CH2-CH(NH2)-COOH", ctpt: "C9H11NO3", M: "181", note: "%mN = 7,73%; quỳ không đổi.", eq: "tyrosine" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Gly", alt: "Dipeptide", ctct: "Gly–Gly", ctpt: "C4H8N2O3", M: "132", note: "1 lk peptide; KHÔNG Biuret.", eq: "Gly-Gly" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Ala", alt: "Dipeptide", ctct: "Gly–Ala", ctpt: "C5H10N2O3", M: "146", note: "1 lk peptide; KHÔNG Biuret.", eq: "Gly-Ala" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Ala-Gly", alt: "Dipeptide", ctct: "Ala–Gly", ctpt: "C5H10N2O3", M: "146", note: "1 lk peptide; KHÔNG Biuret.", eq: "Ala-Gly" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Ala-Ala", alt: "Dipeptide", ctct: "Ala–Ala", ctpt: "C6H12N2O3", M: "160", note: "1 lk peptide; KHÔNG Biuret.", eq: "Ala-Ala" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Val", alt: "Dipeptide", ctct: "Gly–Val", ctpt: "C7H14N2O3", M: "174", note: "1 lk peptide; KHÔNG Biuret.", eq: "Gly-Val" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Gly-Gly", alt: "Tripeptide", ctct: "Gly–Gly–Gly", ctpt: "C6H11N3O4", M: "189", note: "2 lk peptide; CÓ Biuret tím.", eq: "Gly-Gly-Gly" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Ala-Gly", alt: "Tripeptide", ctct: "Gly–Ala–Gly", ctpt: "C7H13N3O4", M: "203", note: "2 lk peptide; CÓ Biuret tím.", eq: "Gly-Ala-Gly" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Ala-Val", alt: "Tripeptide", ctct: "Gly–Ala–Val", ctpt: "C10H19N3O4", M: "245", note: "2 lk peptide; CÓ Biuret tím.", eq: "Gly-Ala-Val" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Ala-Gly-Val", alt: "Tripeptide", ctct: "Ala–Gly–Val", ctpt: "C10H19N3O4", M: "245", note: "2 lk peptide; CÓ Biuret tím.", eq: "Ala-Gly-Val" },
-        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Ala-Gly-Ala", alt: "Tetrapeptide", ctct: "Gly–Ala–Gly–Ala", ctpt: "C10H18N4O5", M: "274", note: "3 lk peptide; CÓ Biuret tím.", eq: "Gly-Ala-Gly-Ala" },
-
-        // POLYMER
-        { cat: "Polymer", sub: "Chất dẻo", name: "PE (Polyethylene)", alt: "Trùng hợp", ctct: "(-CH2-CH2-)n | monomer: CH2=CH2", ctpt: "(C2H4)n", M: "28", note: "Nhiệt dẻo, tái chế được.", eq: "" },
-        { cat: "Polymer", sub: "Chất dẻo", name: "PP (Polypropylene)", alt: "Trùng hợp", ctct: "(-CH2-CH(CH3)-)n | monomer: CH2=CH-CH3", ctpt: "(C3H6)n", M: "42", note: "Nhiệt dẻo, tái chế được.", eq: "" },
-        { cat: "Polymer", sub: "Chất dẻo", name: "PVC (Poly(vinyl chloride))", alt: "Trùng hợp", ctct: "(-CH2-CH(Cl)-)n | monomer: CH2=CH-Cl", ctpt: "(C2H3Cl)n", M: "62,5", note: "Nhiệt dẻo, ống nước, vỏ dây điện.", eq: "" },
-        { cat: "Polymer", sub: "Chất dẻo", name: "PS (Polystyrene)", alt: "Trùng hợp", ctct: "(-CH2-CH(C6H5)-)n | monomer: C6H5-CH=CH2", ctpt: "(C8H8)n", M: "104", note: "Nhiệt dẻo, hộp xốp.", eq: "" },
-        { cat: "Polymer", sub: "Chất dẻo", name: "PMMA (Thủy tinh hữu cơ)", alt: "Trùng hợp", ctct: "(-CH2-C(CH3)(COOCH3)-)n | CH2=C(CH3)COOCH3", ctpt: "(C5H8O2)n", M: "100", note: "Nhiệt dẻo, trong suốt.", eq: "" },
-        { cat: "Polymer", sub: "Chất dẻo", name: "PTFE (Teflon)", alt: "Trùng hợp", ctct: "(-CF2-CF2-)n | monomer: CF2=CF2", ctpt: "(C2F4)n", M: "100", note: "Chống dính, chịu nhiệt.", eq: "" },
-        { cat: "Polymer", sub: "Chất dẻo", name: "PPF (Poly(phenol formaldehyde))", alt: "Trùng ngưng", ctct: "phenol + HCHO (mạng không gian)", ctpt: "(C7H6O)n", M: "106", note: "NHIỆT RẮN: KHÔNG tái chế nóng chảy được.", eq: "" },
-        { cat: "Polymer", sub: "Tơ", name: "Tơ nitron / olon (PAN)", alt: "Trùng hợp • Tổng hợp", ctct: "(-CH2-CH(CN)-)n | CH2=CH-CN", ctpt: "(C3H3N)n", M: "53", note: "Giống len, giữ nhiệt.", eq: "" },
-        { cat: "Polymer", sub: "Tơ", name: "Tơ nylon-6 (Capron)", alt: "Trùng ngưng / mở vòng", ctct: "(-NH-(CH2)5-CO-)n | H2N-(CH2)5-COOH", ctpt: "(C6H11NO)n", M: "113", note: "Tơ polyamide.", eq: "" },
-        { cat: "Polymer", sub: "Tơ", name: "Tơ nylon-7 (Enant)", alt: "Trùng ngưng", ctct: "(-NH-(CH2)6-CO-)n | H2N-(CH2)6-COOH", ctpt: "(C7H13NO)n", M: "127", note: "Tơ polyamide.", eq: "" },
-        { cat: "Polymer", sub: "Tơ", name: "Tơ nylon-6,6", alt: "Trùng ngưng", ctct: "(-NH-(CH2)6-NH-CO-(CH2)4-CO-)n", ctpt: "(C12H22N2O2)n", M: "226", note: "Loại 2n H2O.", eq: "" },
-        { cat: "Polymer", sub: "Tơ", name: "Tơ lapsan (PET)", alt: "Trùng ngưng • Polyester", ctct: "(-CO-C6H4-CO-O-CH2-CH2-O-)n", ctpt: "(C10H8O4)n", M: "192", note: "Bền nhiệt, chống nhăn.", eq: "" },
-        { cat: "Polymer", sub: "Tơ", name: "Tơ visco & cellulose acetate", alt: "Bán tổng hợp (nhân tạo)", ctct: "Chế biến từ cellulose", ctpt: "—", M: "—", note: "KHÔNG phải tơ tổng hợp.", eq: "" },
-        { cat: "Polymer", sub: "Tơ", name: "Tơ tằm / len / bông", alt: "Thiên nhiên", ctct: "Protein (tằm, len) / Cellulose (bông)", ctpt: "—", M: "—", note: "Có sẵn trong tự nhiên.", eq: "" },
-        { cat: "Polymer", sub: "Cao su", name: "Cao su thiên nhiên", alt: "Polyisoprene (cis)", ctct: "(-CH2-C(CH3)=CH-CH2-)n", ctpt: "(C5H8)n", M: "68", note: "Có nối đôi C=C.", eq: "" },
-        { cat: "Polymer", sub: "Cao su", name: "Cao su buna", alt: "Polybutadiene", ctct: "(-CH2-CH=CH-CH2-)n", ctpt: "(C4H6)n", M: "54", note: "Trùng hợp buta-1,3-diene.", eq: "" },
-        { cat: "Polymer", sub: "Cao su", name: "Cao su buna-S", alt: "Đồng trùng hợp", ctct: "buta-1,3-diene + styrene", ctpt: "—", M: "158 (1:1)", note: "Làm lốp xe.", eq: "" },
-        { cat: "Polymer", sub: "Cao su", name: "Cao su buna-N", alt: "Đồng trùng hợp", ctct: "buta-1,3-diene + acrylonitrile", ctpt: "—", M: "107 (1:1)", note: "Chống dầu tốt.", eq: "" },
-        { cat: "Polymer", sub: "Cao su", name: "Cao su chloroprene", alt: "Trùng hợp", ctct: "(-CH2-C(Cl)=CH-CH2-)n", ctpt: "(C4H5Cl)n", M: "88,5", note: "Bền với dầu mỡ.", eq: "" },
-        { cat: "Polymer", sub: "Cao su", name: "Cao su lưu hóa", alt: "Mạng không gian", ctct: "Cầu nối disulfide –S–S–", ctpt: "—", M: "—", note: "Đàn hồi, bền nhiệt hơn.", eq: "" },
-        { cat: "Polymer", sub: "Keo dán", name: "Poly(urea-formaldehyde)", alt: "Trùng ngưng", ctct: "H2N-CO-NH2 + HCHO", ctpt: "—", M: "—", note: "Keo dán gỗ.", eq: "" },
-        { cat: "Polymer", sub: "Keo dán", name: "Nhựa vá săm", alt: "Dung dịch cao su", ctct: "Cao su thiên nhiên trong dung môi hữu cơ", ctpt: "—", M: "—", note: "Vá săm xe.", eq: "" },
-        { cat: "Polymer", sub: "Keo dán", name: "Keo dán epoxy", alt: "2 thành phần", ctct: "Nhựa epoxy + chất đóng rắn", ctpt: "—", M: "—", note: "Bền cơ học cao.", eq: "" }
+        { cat: "AminoPeptide", sub: "Amino acid", name: "Glycine (Gly)", alt: "Aminoethanoic acid", ctpt: "C2H5NO2", ctct: "H2N-CH2-COOH", M: "75", note: "%mN = 18,67%; quỳ không đổi.", eq: "glycine" },
+        { cat: "AminoPeptide", sub: "Amino acid", name: "Alanine (Ala)", alt: "2-aminopropanoic acid", ctpt: "C3H7NO2", ctct: "CH3-CH(NH2)-COOH", M: "89", note: "%mN = 15,73%; quỳ không đổi.", eq: "alanine" },
+        { cat: "AminoPeptide", sub: "Amino acid", name: "Valine (Val)", alt: "2-amino-3-methylbutanoic acid", ctpt: "C5H11NO2", ctct: "(CH3)2CH-CH(NH2)-COOH", M: "117", note: "%mN = 11,97%; quỳ không đổi.", eq: "valine" },
+        { cat: "AminoPeptide", sub: "Amino acid", name: "Glutamic acid (Glu)", alt: "2-aminopentane-1,5-dioic acid", ctpt: "C5H9NO4", ctct: "HOOC-(CH2)2-CH(NH2)-COOH", M: "147", note: "%mN = 9,52%; quỳ hóa ĐỎ; tạo mì chính (umami).", eq: "glutamic acid" },
+        { cat: "AminoPeptide", sub: "Amino acid", name: "Lysine (Lys)", alt: "2,6-diaminohexanoic acid", ctpt: "C6H14N2O2", ctct: "H2N-(CH2)4-CH(NH2)-COOH", M: "146", note: "2N: %mN = 19,18%; quỳ hóa XANH; +2 HCl.", eq: "lysine" },
+        { cat: "AminoPeptide", sub: "Amino acid", name: "Tyrosine (Tyr)", alt: "Có nhóm –OH phenol", ctpt: "C9H11NO3", ctct: "p-HO-C6H4-CH2-CH(NH2)-COOH", M: "181", note: "%mN = 7,73%; +2 NaOH; ↓ trắng Br2.", eq: "tyrosine" },
+        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Gly", alt: "Dipeptide (1 lk)", ctpt: "C4H8N2O3", ctct: "Gly–Gly", M: "132", note: "KHÔNG phản ứng màu Biuret.", eq: "Gly-Gly" },
+        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Ala", alt: "Dipeptide (1 lk)", ctpt: "C5H10N2O3", ctct: "Gly–Ala", M: "146", note: "KHÔNG Biuret; +2 NaOH.", eq: "Gly-Ala" },
+        { cat: "AminoPeptide", sub: "Peptide", name: "Ala-Gly", alt: "Dipeptide (1 lk)", ctpt: "C5H10N2O3", ctct: "Ala–Gly", M: "146", note: "KHÔNG Biuret.", eq: "Ala-Gly" },
+        { cat: "AminoPeptide", sub: "Peptide", name: "Ala-Ala", alt: "Dipeptide (1 lk)", ctpt: "C6H12N2O3", ctct: "Ala–Ala", M: "160", note: "KHÔNG Biuret.", eq: "Ala-Ala" },
+        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Val", alt: "Dipeptide (1 lk)", ctpt: "C7H14N2O3", ctct: "Gly–Val", M: "174", note: "KHÔNG Biuret.", eq: "Gly-Val" },
+        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Ala-Val", alt: "Tripeptide (2 lk)", ctpt: "C10H19N3O4", ctct: "Gly–Ala–Val", M: "245", note: "CÓ Biuret tím.", eq: "Gly-Ala-Val" },
+        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Ala-Ala", alt: "Tripeptide (2 lk)", ctpt: "C8H15N3O4", ctct: "Gly–Ala–Ala", M: "217", note: "CÓ Biuret tím.", eq: "Gly-Ala-Ala" },
+        { cat: "AminoPeptide", sub: "Peptide", name: "Gly-Gly-Ala", alt: "Tripeptide (2 lk)", ctpt: "C7H13N3O4", ctct: "Gly–Gly–Ala", M: "203", note: "CÓ Biuret tím.", eq: "Gly-Gly-Ala" }
       ];
 
-      /* ===================== 6. TAB 4: SMARTCASE & BIGINT BALANCER ===================== */
+      /* ===================== 5. TAB 3: BALANCER & STOICHIOMETRY ===================== */
       var ATOMIC_MASS = {
         H: 1, He: 4, Li: 7, C: 12, N: 14, O: 16, F: 19, Na: 23, Mg: 24,
         Al: 27, Si: 28, P: 31, S: 32, Cl: 35.5, K: 39, Ca: 40, Fe: 56,
-        Cu: 64, Zn: 65, Br: 80, Ag: 108, I: 127, Ba: 137, Au: 197, Co: 59, Ni: 59, Cd: 112
+        Cu: 64, Zn: 65, Br: 80, Ag: 108, I: 127, Ba: 137, Au: 197, Ni: 59, Cd: 112
       };
 
-      // Sửa triệt để lỗi CO -> Co: KHÔNG tự biến CO, COO, COOH, CO3 thành Cobalt
+      // Tuyệt đối KHÔNG biến CO, COO, COOH, CO3 thành Co!
       function normFormula(raw) {
         var s = String(raw || "").trim();
         s = s.replace(/\bnaoh\b/gi, "NaOH")
@@ -1362,11 +1412,15 @@
           .replace(/\bhno3\b/gi, "HNO3")
           .replace(/\bh2o\b/gi, "H2O")
           .replace(/\bcaco3\b/gi, "CaCO3")
+          .replace(/\bnahco3\b/gi, "NaHCO3")
+          .replace(/\bna2co3\b/gi, "Na2CO3")
           .replace(/\bcacl2\b/gi, "CaCl2")
           .replace(/\bmgcl2\b/gi, "MgCl2")
           .replace(/\bnacl\b/gi, "NaCl")
           .replace(/\bcuso4\b/gi, "CuSO4")
+          .replace(/\bcu\(oh\)2\b/gi, "Cu(OH)2")
           .replace(/\bch3cooh\b/gi, "CH3COOH")
+          .replace(/\bhcooh\b/gi, "HCOOH")
           .replace(/\bc2h5oh\b/gi, "C2H5OH")
           .replace(/\bch3oh\b/gi, "CH3OH")
           .replace(/\bch3coona\b/gi, "CH3COONa")
@@ -1383,7 +1437,7 @@
         return s;
       }
 
-      var NAME_TO_FORMULA = {
+      var NAME_MAP = {
         "ethyl acetate": "CH3COOC2H5",
         "methyl acetate": "CH3COOCH3",
         "methyl formate": "HCOOCH3",
@@ -1392,30 +1446,28 @@
         "tristearin": "(C17H35COO)3C3H5",
         "tripalmitin": "(C15H31COO)3C3H5",
         "triolein": "(C17H33COO)3C3H5",
+        "tinh bot": "C6H10O5",
+        "tinh bot len men": "TINH_BOT_LEN_MEN",
+        "glucose len men": "C6H12O6",
+        "glucose": "C6H12O6",
         "glycine": "C2H5NO2",
-        "gly": "C2H5NO2",
         "alanine": "C3H7NO2",
-        "ala": "C3H7NO2",
         "valine": "C5H11NO2",
-        "val": "C5H11NO2",
         "lysine": "C6H14N2O2",
-        "lys": "C6H14N2O2",
         "glutamic acid": "C5H9NO4",
-        "glu": "C5H9NO4",
         "tyrosine": "C9H11NO3",
-        "tyr": "C9H11NO3",
         "gly-ala": "C5H10N2O3",
         "gly-gly": "C4H8N2O3",
         "ala-gly": "C5H10N2O3",
-        "aniline": "C6H5NH2",
+        "methylamine": "CH3NH2",
         "dimethylamine": "(CH3)2NH",
-        "glucose": "C6H12O6"
+        "aniline": "C6H5NH2"
       };
 
       function normalizeTerm(term) {
         var t = normFormula(term);
-        var key = removeAccents(t).trim();
-        if (NAME_TO_FORMULA[key]) { return NAME_TO_FORMULA[key]; }
+        var k = removeAccents(t).trim();
+        if (NAME_MAP[k]) { return NAME_MAP[k]; }
         return t.replace(/\s+/g, "").replace(/[=\-]/g, "");
       }
 
@@ -1436,9 +1488,7 @@
             if (stack.length < 2) { throw new Error("Ngoặc không hợp lệ trong: " + rawFormula); }
             var top = stack.pop();
             var parent = stack[stack.length - 1];
-            for (var el in top) {
-              parent[el] = (parent[el] || 0) + top[el] * mult;
-            }
+            for (var el in top) { parent[el] = (parent[el] || 0) + top[el] * mult; }
           } else if (/[A-Z]/.test(ch)) {
             var sym = ch;
             i++;
@@ -1452,33 +1502,36 @@
             i++;
           }
         }
-        if (stack.length !== 1) { throw new Error("Thiếu dấu ngoặc đóng trong: " + rawFormula); }
+        if (stack.length !== 1) { throw new Error("Thiếu ngoặc đóng trong: " + rawFormula); }
         return stack[0];
+      }
+
+      function calcMolarMass(formula) {
+        var map = parseFormula(formula);
+        var M = 0;
+        for (var el in map) {
+          if (!ATOMIC_MASS[el]) { return NaN; }
+          M += ATOMIC_MASS[el] * map[el];
+        }
+        return M;
       }
 
       function gcdBig(a, b) {
         a = a < 0n ? -a : a;
         b = b < 0n ? -b : b;
-        while (b !== 0n) {
-          var t = a % b;
-          a = b;
-          b = t;
-        }
+        while (b !== 0n) { var t = a % b; a = b; b = t; }
         return a;
       }
-
       function lcmBig(a, b) {
         if (a === 0n || b === 0n) { return 0n; }
         return (a / gcdBig(a, b)) * b;
       }
-
       function fracNorm(n, d) {
         if (d < 0n) { n = -n; d = -d; }
         if (n === 0n) { return { n: 0n, d: 1n }; }
         var g = gcdBig(n, d);
         return { n: n / g, d: d / g };
       }
-
       function fracSub(a, b) { return fracNorm(a.n * b.d - b.n * a.d, a.d * b.d); }
       function fracMul(a, b) { return fracNorm(a.n * b.n, a.d * b.d); }
       function fracDiv(a, b) { return fracNorm(a.n * b.d, a.d * b.n); }
@@ -1535,9 +1588,7 @@
           var pc = pivotCols[idx];
           var sum = { n: 0n, d: 1n };
           for (var cc = pc + 1; cc < cols; cc++) {
-            if (mat[idx][cc].n !== 0n) {
-              sum = fracSub(sum, fracMul(mat[idx][cc], x[cc]));
-            }
+            if (mat[idx][cc].n !== 0n) { sum = fracSub(sum, fracMul(mat[idx][cc], x[cc])); }
           }
           x[pc] = sum;
         }
@@ -1545,56 +1596,72 @@
         var denLcm = 1n;
         for (var i2 = 0; i2 < cols; i2++) { denLcm = lcmBig(denLcm, x[i2].d); }
         var coeffs = x.map(function (f) { return (f.n * denLcm) / f.d; });
-        if (coeffs.every(function (v) { return v < 0n; })) {
-          coeffs = coeffs.map(function (v) { return -v; });
-        }
+        if (coeffs.every(function (v) { return v < 0n; })) { coeffs = coeffs.map(function (v) { return -v; }); }
         var gAll = 0n;
         for (var i3 = 0; i3 < cols; i3++) { gAll = gcdBig(gAll, coeffs[i3]); }
-        if (gAll > 1n) {
-          coeffs = coeffs.map(function (v) { return v / gAll; });
-        }
+        if (gAll > 1n) { coeffs = coeffs.map(function (v) { return v / gAll; }); }
         if (coeffs.some(function (v) { return v <= 0n; })) { return null; }
         return { coeffs: coeffs, elements: elements, maps: maps };
       }
 
-      var AUTO_PRODUCTS = [
-        { k: ["(c17h35coo)3c3h5", "naoh"], r: "C17H35COONa + C3H5(OH)3" },
+      var AUTO_RULES = [
         { k: ["ch3cooc2h5", "naoh"], r: "CH3COONa + C2H5OH" },
         { k: ["ch3cooh", "h2o"], r: "ION_CH3COOH" },
         { k: ["ch3cooh", "naoh"], r: "CH3COONa + H2O" },
         { k: ["ch3cooh", "c2h5oh"], r: "CH3COOC2H5 + H2O" },
+        { k: ["(c17h35coo)3c3h5", "naoh"], r: "C17H35COONa + C3H5(OH)3" },
+        { k: ["c17h35coona", "cacl2"], r: "(C17H35COO)2Ca + NaCl" },
         { k: ["c3h6o2", "o2"], r: "CO2 + H2O" },
         { k: ["c3h7nh2", "hcl"], r: "C3H7NH3Cl" },
-        { k: ["c5h10n2o3", "naoh"], r: "C2H4NO2Na + C3H6NO2Na + H2O" },
+        { k: ["ch3nh2", "hcl"], r: "CH3NH3Cl" },
+        { k: ["(ch3)2nh", "hcl"], r: "(CH3)2NH2Cl" },
+        { k: ["c6h5nh2", "br2"], r: "C6H2Br3NH2 + HBr" },
         { k: ["c2h5no2", "hcl"], r: "C2H6NO2Cl" },
         { k: ["c6h14n2o2", "hcl"], r: "C6H16N2O2Cl2" },
-        { k: ["c6h5nh2", "br2"], r: "C6H2Br3NH2 + HBr" },
+        { k: ["c5h9no4", "naoh"], r: "C5H7NO4Na2 + H2O" },
+        { k: ["c9h11no3", "naoh"], r: "C9H9NO3Na2 + H2O" },
+        { k: ["c5h10n2o3", "naoh"], r: "C2H4NO2Na + C3H6NO2Na + H2O" },
+        { k: ["c6h10o5", "h2o"], r: "C6H12O6" },
+        { k: ["c6h12o6"], r: "C2H5OH + CO2" },
         { k: ["fe", "hcl"], r: "FeCl2 + H2" },
+        { k: ["zn", "hcl"], r: "ZnCl2 + H2" },
         { k: ["caco3", "hcl"], r: "CaCl2 + CO2 + H2O" },
         { k: ["cuso4", "h2o"], r: "Cu + O2 + H2SO4" },
-        { k: ["c6h12o6"], r: "C2H5OH + CO2" },
-        { k: ["c17h35coona", "cacl2"], r: "(C17H35COO)2Ca + NaCl" }
+        { k: ["fe", "cuso4"], r: "FeSO4 + Cu" }
       ];
 
-      function predictProducts(leftList) {
-        var normSet = leftList.map(function (s) { return normalizeTerm(s).toLowerCase(); }).sort().join("|");
-        for (var i = 0; i < AUTO_PRODUCTS.length; i++) {
-          var kSet = AUTO_PRODUCTS[i].k.slice().sort().join("|");
-          if (normSet === kSet) { return AUTO_PRODUCTS[i].r; }
+      function predictProducts(leftTerms) {
+        if (leftTerms.length === 1 && leftTerms[0] === "TINH_BOT_LEN_MEN") {
+          return "TINH_BOT_LEN_MEN";
+        }
+        var key = leftTerms.map(function (s) { return s.toLowerCase(); }).sort().join("|");
+        for (var i = 0; i < AUTO_RULES.length; i++) {
+          var rk = AUTO_RULES[i].k.slice().sort().join("|");
+          if (key === rk) { return AUTO_RULES[i].r; }
+        }
+        // Đốt cháy tổng quát hợp chất hữu cơ CxHyOzNt
+        if (leftTerms.length === 2 && leftTerms.indexOf("O2") !== -1) {
+          var other = leftTerms[0] === "O2" ? leftTerms[1] : leftTerms[0];
+          try {
+            var m = parseFormula(other);
+            if (m.C && m.H) {
+              return m.N ? "CO2 + H2O + N2" : "CO2 + H2O";
+            }
+          } catch (e) {}
         }
         return "";
       }
 
+      var lastBalanced = null;
       var rightIsAuto = false;
+
       $("bal-left").addEventListener("input", function () {
         if (rightIsAuto) {
           $("bal-right").value = "";
           rightIsAuto = false;
         }
       });
-      $("bal-right").addEventListener("input", function () {
-        rightIsAuto = false;
-      });
+      $("bal-right").addEventListener("input", function () { rightIsAuto = false; });
       $("clearLeft").addEventListener("click", function () {
         $("bal-left").value = ""; $("bal-right").value = ""; rightIsAuto = false;
       });
@@ -1602,11 +1669,21 @@
         $("bal-right").value = ""; rightIsAuto = false;
       });
       $("btnClearBoth").addEventListener("click", function () {
-        $("bal-left").value = ""; $("bal-right").value = ""; $("eqResult").innerHTML = ""; rightIsAuto = false;
+        $("bal-left").value = ""; $("bal-right").value = ""; $("eqResult").innerHTML = "";
+        $("stoichCard").style.display = "none"; rightIsAuto = false;
       });
 
       function runBalance() {
         var leftRaw = $("bal-left").value.trim();
+        // Nếu dán lẫn dấu -> vào ô trái thì tự tách sang ô phải
+        if (leftRaw.indexOf("->") !== -1 || leftRaw.indexOf("→") !== -1) {
+          var parts = leftRaw.split(/->|→/);
+          leftRaw = parts[0].trim();
+          $("bal-left").value = leftRaw;
+          if (!$("bal-right").value.trim() && parts[1]) {
+            $("bal-right").value = parts[1].trim();
+          }
+        }
         var rightRaw = $("bal-right").value.trim();
         var box = $("eqResult");
         if (!leftRaw) {
@@ -1621,14 +1698,25 @@
           var auto = predictProducts(leftTerms);
           if (!auto) {
             box.className = "result-box error";
-            box.innerHTML = "Chưa có quy tắc tự điền cho cặp chất này. Hãy điền sản phẩm vào ô phải để máy cân bằng!";
+            box.innerHTML = "Chưa có quy tắc tự điền cho cặp chất này. Hãy nhập sản phẩm vào ô phải để máy cân bằng!";
+            $("stoichCard").style.display = "none";
             return;
           }
           if (auto === "ION_CH3COOH") {
             $("bal-right").value = "CH3COO- + H3O+";
             rightIsAuto = true;
-            box.className = "result-box success";
-            box.innerHTML = "<div class='eq-display'>CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺</div><div>Phản ứng điện li yếu (thuận nghịch) tự cân bằng tỉ lệ 1 : 1 : 1 : 1.</div>";
+            box.className = "result-box";
+            box.innerHTML = "<div class='eq-display'>CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺</div><div>Phản ứng điện li yếu (bảo toàn điện tích: 0 = −1 + 1).</div>";
+            $("stoichCard").style.display = "none";
+            return;
+          }
+          if (auto === "TINH_BOT_LEN_MEN") {
+            $("bal-left").value = "C6H10O5 + H2O";
+            $("bal-right").value = "2C2H5OH + 2CO2";
+            rightIsAuto = true;
+            box.className = "result-box";
+            box.innerHTML = "<div class='eq-display'>(C₆H₁₀O₅)<sub>n</sub> + nH₂O → nC₆H₁₂O₆ → 2nC₂H₅OH + 2nCO₂↑</div><div>Theo 1 mắt xích: <b>C₆H₁₀O₅ (162) + H₂O (18) → 2C₂H₅OH (92) + 2CO₂ (88)</b>. Bạn có thể chuyển sang Tab 5 để tính nhanh độ rượu!</div>";
+            $("stoichCard").style.display = "none";
             return;
           }
           $("bal-right").value = auto;
@@ -1644,6 +1732,7 @@
           if (!res) {
             box.className = "result-box error";
             box.innerHTML = "Không tìm được bộ hệ số nguyên dương. Kiểm tra lại công thức hai vế.";
+            $("stoichCard").style.display = "none";
             return;
           }
           var lStr = leftDisplay.map(function (s, i) {
@@ -1662,18 +1751,66 @@
             var sumR = 0n;
             for (var i = 0; i < leftTerms.length; i++) { sumL += res.coeffs[i] * BigInt(res.maps[i][el] || 0); }
             for (var j = 0; j < rightTerms.length; j++) { sumR += res.coeffs[leftTerms.length + j] * BigInt(res.maps[leftTerms.length + j][el] || 0); }
-            tbl += "<tr><td><b>" + el + "</b></td><td>" + sumL.toString() + "</td><td>" + sumR.toString() + "</td><td><span class='badge badge-success'>✓ Khớp</span></td></tr>";
+            tbl += "<tr><td><b>" + el + "</b></td><td>" + sumL.toString() + "</td><td>" + sumR.toString() + "</td><td><span class='badge'>✓ Khớp</span></td></tr>";
           }
           tbl += "</tbody></table>";
-          box.className = "result-box success";
+          box.className = "result-box";
           box.innerHTML = "<div class='eq-display'>" + lStr + " → " + rStr + "</div><div class='table-wrap'>" + tbl + "</div>";
+
+          // Chuẩn bị máy tính mol bên dưới
+          lastBalanced = {
+            names: leftDisplay.concat(rightDisplay),
+            terms: leftTerms.concat(rightTerms),
+            coeffs: res.coeffs.map(function (v) { return Number(v); }),
+            nLeft: leftDisplay.length
+          };
+          var sel = $("st-species");
+          var opt = "";
+          for (var idx = 0; idx < lastBalanced.names.length; idx++) {
+            opt += "<option value='" + idx + "'>" + escapeHtml(lastBalanced.names[idx]) + (idx < lastBalanced.nLeft ? " (Tham gia)" : " (Sản phẩm)") + "</option>";
+          }
+          sel.innerHTML = opt;
+          $("stoichCard").style.display = "block";
+          calcStoich();
         } catch (err) {
           box.className = "result-box error";
           box.innerHTML = "Lỗi phân tích công thức: " + escapeHtml(err.message);
         }
       }
 
+      function calcStoich() {
+        if (!lastBalanced) { return; }
+        var idx = parseInt($("st-species").value, 10);
+        var mode = $("st-mode").value;
+        var val = parseFloat($("st-val").value);
+        var H = parseFloat($("st-h").value) / 100;
+        var out = $("st-result");
+        if (!isFinite(val) || val <= 0 || !isFinite(H) || H <= 0) {
+          out.innerHTML = "<div class='warn-box'>Nhập giá trị &gt; 0 và hiệu suất H% &gt; 0.</div>";
+          return;
+        }
+        var M0 = calcMolarMass(lastBalanced.terms[idx]);
+        var n0 = mode === "n" ? val : (mode === "m" ? val / M0 : val / 24.79);
+        var unit = n0 / lastBalanced.coeffs[idx];
+        var isKnownReactant = idx < lastBalanced.nLeft;
+
+        var html = "<table><thead><tr><th>Chất</th><th>Hệ số</th><th>M (g/mol)</th><th>n (mol)</th><th>m (g)</th><th>V đkc (L)</th></tr></thead><tbody>";
+        for (var i = 0; i < lastBalanced.names.length; i++) {
+          var isReactant = i < lastBalanced.nLeft;
+          var n = unit * lastBalanced.coeffs[i];
+          if (isKnownReactant && !isReactant) { n = n * H; }
+          if (!isKnownReactant && isReactant) { n = n / H; }
+          var M = calcMolarMass(lastBalanced.terms[i]);
+          html += "<tr><td><b>" + escapeHtml(lastBalanced.names[i]) + "</b></td><td>" + lastBalanced.coeffs[i] + "</td><td>" + fmt(M, 2) + "</td><td><b>" + fmt(n, 4) + "</b></td><td>" + fmt(n * M, 2) + "</td><td>" + fmt(n * 24.79, 3) + "</td></tr>";
+        }
+        html += "</tbody></table>";
+        out.innerHTML = html;
+      }
+
       $("btnBalance").addEventListener("click", runBalance);
+      $("btnCalcStoich").addEventListener("click", calcStoich);
+      $("bal-left").addEventListener("keydown", function (e) { if (e.key === "Enter") { runBalance(); } });
+      $("bal-right").addEventListener("keydown", function (e) { if (e.key === "Enter") { runBalance(); } });
       $("eqExamples").addEventListener("click", function (e) {
         var chip = e.target.closest(".chip");
         if (!chip) { return; }
@@ -1683,86 +1820,33 @@
         runBalance();
       });
 
-      $("btnQuickCalc").addEventListener("click", function () {
-        var f = $("qc-formula").value.trim();
-        var mode = $("qc-mode").value;
-        var val = parseFloat($("qc-val").value);
-        var box = $("qc-result");
-        try {
-          var map = parseFormula(f);
-          var M = 0;
-          for (var el in map) {
-            if (!ATOMIC_MASS[el]) { throw new Error("Chưa có NTK của: " + el); }
-            M += ATOMIC_MASS[el] * map[el];
-          }
-          if (!isFinite(val) || val <= 0) { throw new Error("Giá trị phải > 0."); }
-          var n = mode === "m" ? val / M : (mode === "n" ? val : val / 24.79);
-          box.className = "result-box success";
-          box.innerHTML = "<b>" + escapeHtml(f) + "</b>: M = <b>" + fmt(M, 2) + "</b> g/mol | n = <b>" + fmt(n, 4) + "</b> mol | m = <b>" + fmt(n * M, 2) + "</b> g | V<sub>đkc</sub> = <b>" + fmt(n * 24.79, 3) + "</b> L";
-        } catch (err) {
-          box.className = "result-box error";
-          box.innerHTML = escapeHtml(err.message);
-        }
-      });
-
-      /* ===================== 7. TAB 5: NOMENCLATURE TABLE & SYNC ===================== */
-      function initDropdowns() {
-        var eqSel = $("eqQuickChem");
-        var jumpSel = $("nomJump");
-        var eqHtml = "";
-        var groups = ["Ester", "Lipid", "Carbohydrate", "Amine", "AminoPeptide"];
-        for (var g = 0; g < groups.length; g++) {
-          eqHtml += "<optgroup label='" + groups[g] + "'>";
+      /* ===================== 6. TAB 4: DANH PHÁP & ĐỒNG BỘ TAB 3 ===================== */
+      function initQuickChemDropdown() {
+        var sel = $("eqQuickChem");
+        var cats = ["Ester", "Lipid", "Carbohydrate", "Amine", "AminoPeptide"];
+        var html = "";
+        for (var c = 0; c < cats.length; c++) {
+          html += "<optgroup label='" + cats[c] + "'>";
           for (var i = 0; i < NOM_DATA.length; i++) {
-            var item = NOM_DATA[i];
-            if (item.cat === groups[g] && item.eq) {
-              eqHtml += "<option value='" + escapeHtml(item.eq) + "'>" + escapeHtml(item.name) + " (" + escapeHtml(item.ctpt) + ")</option>";
+            var it = NOM_DATA[i];
+            if (it.cat === cats[c] && it.eq) {
+              html += "<option value='" + escapeHtml(it.eq) + "'>" + escapeHtml(it.name) + " (" + escapeHtml(it.ctpt) + ")</option>";
             }
           }
-          eqHtml += "</optgroup>";
+          html += "</optgroup>";
         }
-        eqSel.innerHTML = eqHtml;
-
-        var jHtml = "<option value=''>-- Chọn 1 chất để xem chi tiết --</option>";
-        for (var k = 0; k < NOM_DATA.length; k++) {
-          jHtml += "<option value='" + k + "'>" + escapeHtml(NOM_DATA[k].name) + " [" + NOM_DATA[k].sub + "]</option>";
-        }
-        jumpSel.innerHTML = jHtml;
-
+        sel.innerHTML = html;
         $("btnAddChem").addEventListener("click", function () {
-          var v = eqSel.value;
+          var v = sel.value;
           var cur = $("bal-left").value.trim();
           $("bal-left").value = cur ? cur + " + " + v : v;
           if (rightIsAuto) { $("bal-right").value = ""; rightIsAuto = false; }
           showToast("Đã thêm " + v + " vào ô trái");
         });
         $("btnReplaceLeft").addEventListener("click", function () {
-          $("bal-left").value = eqSel.value;
+          $("bal-left").value = sel.value;
           $("bal-right").value = "";
           rightIsAuto = false;
-        });
-
-        jumpSel.addEventListener("change", function () {
-          var idx = jumpSel.value;
-          var detail = $("nomDetailCard");
-          if (idx === "") {
-            detail.style.display = "none";
-            return;
-          }
-          var x = NOM_DATA[parseInt(idx, 10)];
-          detail.style.display = "block";
-          detail.innerHTML =
-            "<div style='display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;'>" +
-              "<div><b style='font-size:1.05rem; color:var(--primary);'>" + escapeHtml(x.name) + "</b> <span style='color:var(--muted);'>(" + escapeHtml(x.alt) + ")</span></div>" +
-              "<span class='badge badge-purple'>" + escapeHtml(x.cat + " / " + x.sub) + "</span>" +
-            "</div>" +
-            "<div class='mono' style='margin:6px 0;'><b>CTCT:</b> " + escapeHtml(x.ctct) + " | <b>CTPT:</b> " + escapeHtml(x.ctpt) + " | <b>M:</b> " + escapeHtml(x.M) + "</div>" +
-            "<div style='font-size:0.88rem; margin-bottom:8px;'>" + escapeHtml(x.note) + "</div>" +
-            "<div style='display:flex; gap:8px; flex-wrap:wrap;'>" +
-              "<button class='btn btn-soft btn-sm' data-copy='" + escapeHtml(x.ctct) + "'>📋 Copy CTCT</button>" +
-              "<button class='btn btn-soft btn-sm' data-copy='" + escapeHtml(x.ctpt) + "'>📋 Copy CTPT</button>" +
-              (x.eq ? "<button class='btn btn-primary btn-sm' data-toeq='" + escapeHtml(x.eq) + "'>⚡ Đưa vào cân bằng PT</button>" : "") +
-            "</div>";
         });
       }
 
@@ -1773,14 +1857,15 @@
         var q = removeAccents($("nomSearch").value.trim());
         var list = NOM_DATA.filter(function (item) {
           if (activeCat !== "all" && item.cat !== activeCat) { return false; }
-          if (activeSub !== "all" && (activeCat === "Ester" || activeCat === "Carbohydrate" || activeCat === "Polymer") && item.sub !== activeSub) {
+          if (activeSub !== "all" && (activeCat === "Carbohydrate" || activeCat === "Ester" || activeCat === "AminoPeptide") && item.sub !== activeSub) {
             return false;
           }
           if (!q) { return true; }
-          var hay = removeAccents(item.name + " " + item.alt + " " + item.ctct + " " + item.ctpt + " " + item.note + " " + item.sub + " " + item.cat);
+          var hay = removeAccents(item.name + " " + item.alt + " " + item.ctpt + " " + item.ctct + " " + item.note + " " + item.sub + " " + item.cat);
           return hay.indexOf(q) !== -1;
         });
 
+        $("starchFermentBanner").style.display = (activeCat === "Carbohydrate" || activeCat === "all") ? "block" : "none";
         $("nomCount").textContent = "Đang hiển thị " + list.length + " / " + NOM_DATA.length + " chất.";
         var tbody = $("nomTable").querySelector("tbody");
         if (list.length === 0) {
@@ -1794,8 +1879,8 @@
             "<tr>" +
               "<td><span class='badge'>" + escapeHtml(x.sub) + "</span></td>" +
               "<td><b>" + escapeHtml(x.name) + "</b><br><small style='color:var(--muted);'>" + escapeHtml(x.alt) + "</small></td>" +
+              "<td class='mono'><b>" + formatSub(x.ctpt) + "</b></td>" +
               "<td class='mono'>" + escapeHtml(x.ctct) + "</td>" +
-              "<td class='mono'><b>" + escapeHtml(x.ctpt) + "</b></td>" +
               "<td>" + escapeHtml(x.M) + "</td>" +
               "<td>" + escapeHtml(x.note) + "</td>" +
               "<td style='white-space:nowrap;'>" +
@@ -1808,6 +1893,7 @@
       }
 
       $("nomSearch").addEventListener("input", renderNomenclature);
+      $("btnGoFerment").addEventListener("click", function () { switchTab("tab-ferment"); });
 
       $("nomFilters").addEventListener("click", function (e) {
         var chip = e.target.closest(".chip");
@@ -1817,10 +1903,9 @@
         var chips = $("nomFilters").querySelectorAll(".chip");
         for (var i = 0; i < chips.length; i++) { chips[i].classList.remove("active"); }
         chip.classList.add("active");
-
-        $("esterSubFilter").classList.toggle("show", activeCat === "Ester");
         $("carbSubFilter").classList.toggle("show", activeCat === "Carbohydrate");
-        $("polySubFilter").classList.toggle("show", activeCat === "Polymer");
+        $("esterSubFilter").classList.toggle("show", activeCat === "Ester");
+        $("aaSubFilter").classList.toggle("show", activeCat === "AminoPeptide");
         renderNomenclature();
       });
 
@@ -1835,9 +1920,9 @@
           renderNomenclature();
         });
       }
-      bindSubFilter("esterSubFilter");
       bindSubFilter("carbSubFilter");
-      bindSubFilter("polySubFilter");
+      bindSubFilter("esterSubFilter");
+      bindSubFilter("aaSubFilter");
 
       document.body.addEventListener("click", function (e) {
         var cp = e.target.closest("[data-copy]");
@@ -1849,18 +1934,119 @@
           $("bal-right").value = "";
           rightIsAuto = false;
           switchTab("tab-balancer");
-          showToast("Đã đưa " + f + " sang Tab 4");
+          showToast("Đã đưa " + f + " sang Tab 3");
         }
       });
 
-      /* ===================== 8. INIT ===================== */
-      initGalvani();
-      initDropdowns();
+      /* ===================== 7. TAB 5: LÊN MEN TINH BỘT & ĐỘ RƯỢU ===================== */
+      $("fm-dir").addEventListener("change", function () {
+        var d = $("fm-dir").value;
+        var lbl = $("fm-val-label");
+        if (d === "forward") { lbl.textContent = "m nguyên liệu (g)"; }
+        else if (d === "rev_v") { lbl.textContent = "V dung dịch rượu D° (mL)"; }
+        else if (d === "rev_m") { lbl.textContent = "m C₂H₅OH (g)"; }
+        else { lbl.textContent = "m CaCO₃ kết tủa (g)"; }
+      });
+
+      $("fm-hmode").addEventListener("change", function () {
+        var split = $("fm-hmode").value === "split";
+        $("fm-h2-wrap").style.display = split ? "block" : "none";
+        $("fm-h1-label").textContent = split ? "Hiệu suất thủy phân H₁ (%)" : "Hiệu suất chung H (%)";
+      });
+
+      function calcFerment() {
+        var mat = $("fm-mat").value;
+        var dir = $("fm-dir").value;
+        var val = parseFloat($("fm-val").value);
+        var purity = parseFloat($("fm-purity").value) / 100;
+        var deg = parseFloat($("fm-deg").value);
+        var d = parseFloat($("fm-d").value);
+        var hmode = $("fm-hmode").value;
+        var h1 = parseFloat($("fm-h1").value) / 100;
+        var h2 = hmode === "split" ? parseFloat($("fm-h2").value) / 100 : 1;
+        var H = h1 * h2;
+        var box = $("fm-result");
+
+        if (!isFinite(val) || val <= 0 || !isFinite(purity) || purity <= 0 || !isFinite(H) || H <= 0) {
+          box.className = "result-box error";
+          box.innerHTML = "Vui lòng nhập đầy đủ số liệu hợp lệ (&gt; 0).";
+          return;
+        }
+
+        var Mmat = mat === "starch" ? 162 : 180;
+        var matName = mat === "starch" ? "Tinh bột (C₆H₁₀O₅)" : "Glucose (C₆H₁₂O₆)";
+        var html = "";
+
+        if (dir === "forward") {
+          var mPure = val * purity;
+          var nMat = mPure / Mmat;
+          var nEtOH = nMat * 2 * H;
+          var mEtOH = nEtOH * 46;
+          var vEtOH = mEtOH / d;
+          var vDdRuou = vEtOH * 100 / deg;
+          var nCO2 = nEtOH;
+          var vCO2 = nCO2 * 24.79;
+          var mCaCO3 = nCO2 * 100;
+          html =
+            "<div><b>Chiều xuôi (nhân H = " + fmt(H * 100, 1) + "%):</b></div>" +
+            "• m<sub>" + matName + " nguyên chất</sub> = " + fmt(val, 2) + " × " + fmt(purity * 100, 1) + "% = <b>" + fmt(mPure, 2) + " g</b><br>" +
+            "• n<sub>mắt xích</sub> = " + fmt(mPure, 2) + " / " + Mmat + " = <b>" + fmt(nMat, 4) + " mol</b><br>" +
+            "• n<sub>C₂H₅OH</sub> = 2 × n × H = <b>" + fmt(nEtOH, 4) + " mol</b> ⇒ m<sub>C₂H₅OH</sub> = <b>" + fmt(mEtOH, 2) + " g</b><br>" +
+            "• V<sub>C₂H₅OH nguyên chất</sub> = " + fmt(mEtOH, 2) + " / " + d + " = <b>" + fmt(vEtOH, 2) + " mL</b> (" + fmt(vEtOH / 1000, 4) + " L)<br>" +
+            "• <b>V<sub>dung dịch rượu " + deg + "°</sub></b> = V<sub>nc</sub> × 100 / " + deg + " = <b>" + fmt(vDdRuou, 2) + " mL</b> (" + fmt(vDdRuou / 1000, 3) + " L)<br>" +
+            "• V<sub>CO₂ (đkc)</sub> = " + fmt(nCO2, 4) + " × 24,79 = <b>" + fmt(vCO2, 2) + " L</b> | m<sub>CaCO₃ ↓</sub> = <b>" + fmt(mCaCO3, 2) + " g</b>";
+        } else {
+          var nEtOH2 = 0;
+          if (dir === "rev_v") {
+            var vNc = val * deg / 100;
+            var mNc = vNc * d;
+            nEtOH2 = mNc / 46;
+          } else if (dir === "rev_m") {
+            nEtOH2 = val / 46;
+          } else {
+            nEtOH2 = val / 100;
+          }
+          var nMatReq = (nEtOH2 / 2) / H;
+          var mPureReq = nMatReq * Mmat;
+          var mRawReq = mPureReq / purity;
+          html =
+            "<div><b>Chiều ngược (chia H = " + fmt(H * 100, 1) + "%):</b></div>" +
+            "• n<sub>C₂H₅OH / CO₂</sub> = <b>" + fmt(nEtOH2, 4) + " mol</b><br>" +
+            "• n<sub>" + matName + " cần dùng</sub> = (n/2) ÷ H = <b>" + fmt(nMatReq, 4) + " mol</b><br>" +
+            "• m<sub>" + matName + " nguyên chất</sub> = " + fmt(nMatReq, 4) + " × " + Mmat + " = <b>" + fmt(mPureReq, 2) + " g</b> (" + fmt(mPureReq / 1000, 3) + " kg)<br>" +
+            "• <b>m<sub>nguyên liệu ban đầu (có tạp chất)</sub></b> = <b>" + fmt(mRawReq, 2) + " g</b> (" + fmt(mRawReq / 1000, 3) + " kg)";
+        }
+
+        box.className = "result-box";
+        box.innerHTML = html;
+      }
+
+      $("btnCalcFerment").addEventListener("click", calcFerment);
+      $("btnFmEx1").addEventListener("click", function () {
+        $("fm-mat").value = "starch"; $("fm-dir").value = "forward"; $("fm-val").value = 1000;
+        $("fm-val-label").textContent = "m nguyên liệu (g)";
+        $("fm-purity").value = 81; $("fm-deg").value = 40; $("fm-d").value = 0.8;
+        $("fm-hmode").value = "single"; $("fm-h2-wrap").style.display = "none"; $("fm-h1").value = 80;
+        calcFerment();
+      });
+      $("btnFmEx2").addEventListener("click", function () {
+        $("fm-mat").value = "starch"; $("fm-dir").value = "rev_v"; $("fm-val").value = 100000;
+        $("fm-val-label").textContent = "V dung dịch rượu D° (mL)";
+        $("fm-purity").value = 100; $("fm-deg").value = 10; $("fm-d").value = 0.8;
+        $("fm-hmode").value = "single"; $("fm-h2-wrap").style.display = "none"; $("fm-h1").value = 75;
+        calcFerment();
+      });
+
+      /* ===================== 8. INIT ALL ===================== */
       solveForm1();
       solveForm2();
       solveForm3();
+      initGalvani();
       calcPin();
+      initQuickChemDropdown();
+      runBalance();
       renderNomenclature();
+      calcFerment();
     })();
   </script>
 </body>
