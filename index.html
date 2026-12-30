@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Máy tính Giải nhanh Hóa 12 HK1 — Tự nhập số &amp; Cân bằng PT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .chem sub, .chem sup { font-size: 72%; line-height: 0; position: relative; vertical-align: baseline; }
+    .chem sup { top: -0.45em; }
+    .chem sub { bottom: -0.22em; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.2em; line-height: 1.15; font-size: 0.9em; }
+    .frac .num { padding: 0 0.3em 0.14em; border-bottom: 1.5px solid currentColor; white-space: nowrap; }
+    .frac .den { padding: 0.14em 0.3em 0; white-space: nowrap; }
+    .rxn-arrow { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.45em; min-width: 2.8em; line-height: 1; }
+    .rxn-arrow .cond { font-size: 0.72em; font-weight: 600; margin-bottom: 3px; white-space: nowrap; }
+    .rxn-arrow .shaft { position: relative; display: block; width: 100%; height: 1.6px; background: currentColor; }
+    .rxn-arrow .shaft::after { content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%) rotate(45deg); width: 6px; height: 6px; border-top: 1.6px solid currentColor; border-right: 1.6px solid currentColor; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-teal-500 to-indigo-600 flex items-center justify-center text-white font-mono font-extrabold text-xs shadow-md">H12</div>
+        <div class="leading-tight min-w-0">
+          <div class="font-extrabold text-sm sm:text-base truncate">Máy tính Giải nhanh Hóa 12</div>
+          <div class="text-[11px] font-semibold text-teal-600 dark:text-teal-400 truncate">Chỉ cần nhập số &amp; chất → Ra đáp án ngay</div>
+        </div>
+      </div>
+      <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-600 dark:text-slate-300" title="Đổi giao diện Sáng / Tối">
+        <svg class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="sticky top-16 z-30 bg-white/95 dark:bg-slate-950/95 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button data-tab="ester" onclick="switchTab('ester')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition">1. Ester (Bài 1 &amp; 4)</button>
+      <button data-tab="amine" onclick="switchTab('amine')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition">2. Amine + Acid (Bài 3)</button>
+      <button data-tab="pin" onclick="switchTab('pin')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition">3. Pin điện Galvani</button>
+      <button data-tab="balancer" onclick="switchTab('balancer')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition">4. Hoàn thiện &amp; Cân bằng PT</button>
+      <button data-tab="lookup" onclick="switchTab('lookup')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition">5. Tra tên → CTCT</button>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-5 flex-1 w-full space-y-5">
+
+    <!-- ========== TAB 1: ESTER (BÀI 1 & BÀI 4) ========== -->
+    <section id="panel-ester" class="tab-panel space-y-5">
+      <!-- Bài 1: Đốt cháy Ester -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300 mb-1">DẠNG 1 · BÀI 1</span>
+            <h2 class="text-base sm:text-lg font-extrabold">Đốt cháy Ester no, đơn chức, mạch hở (C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub>)</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-400">Hỗ trợ dấu <code>,</code> và <code>.</code></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Số mol ester n<sub>E</sub> (mol)</span>
+            <input id="e1-ne" type="text" value="0.1" oninput="solveE1()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </label>
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Đề bài cho dữ kiện nào?</span>
+            <select id="e1-mode" onchange="solveE1()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="co2">n CO₂ (hoặc n H₂O) [mol]</option>
+              <option value="o2">n O₂ phản ứng [mol]</option>
+              <option value="mco2">m CO₂ [gam]</option>
+              <option value="mh2o">m H₂O [gam]</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Giá trị đề cho</span>
+            <input id="e1-val" type="text" value="0.3" oninput="solveE1()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </label>
+        </div>
+
+        <div id="e1-out" class="p-4 rounded-xl bg-teal-50/70 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/70 text-xs sm:text-sm chem space-y-1.5"></div>
+      </div>
+
+      <!-- Bài 4: Tìm Ester từ M hoặc %C / %H / %O -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 mb-1">DẠNG 2 · BÀI 4</span>
+          <h2 class="text-base sm:text-lg font-extrabold">Tìm Ester no, đơn chức từ M hoặc %C / %H / %O</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Phòng hờ thầy đổi từ cho phân tử khối <code>M</code> sang cho <code>%mC</code>, <code>%mH</code> hoặc <code>%mO</code>. <button type="button" onclick="openLookupCat('ester')" class="underline font-bold text-sky-600 dark:text-sky-400 hover:text-sky-700">Tra tên Ester →</button></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Đề bài cho gì?</span>
+            <select id="e2-mode" onchange="onE2ModeChange()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <option value="M">Phân tử khối M (g/mol)</option>
+              <option value="C">% khối lượng C (%mC)</option>
+              <option value="H">% khối lượng H (%mH)</option>
+              <option value="O">% khối lượng O (%mO)</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Giá trị đề cho</span>
+            <input id="e2-val" type="text" value="74" oninput="solveE2()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <span class="text-slate-400 self-center mr-1">Thử nhanh M:</span>
+          <button onclick="setE2('M', 60)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-mono font-bold hover:border-sky-500">60 (C₂)</button>
+          <button onclick="setE2('M', 74)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-mono font-bold hover:border-sky-500">74 (C₃)</button>
+          <button onclick="setE2('M', 88)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-mono font-bold hover:border-sky-500">88 (C₄)</button>
+          <button onclick="setE2('M', 102)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-mono font-bold hover:border-sky-500">102 (C₅)</button>
+        </div>
+
+        <div id="e2-out" class="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800/70 text-xs sm:text-sm chem space-y-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 2: AMINE + ACID (BÀI 3) ========== -->
+    <section id="panel-amine" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 mb-1">DẠNG 3 · BÀI 3</span>
+          <h2 class="text-base sm:text-lg font-extrabold">Tìm Amine no, đơn chức (C<sub>n</sub>H<sub>2n+3</sub>N) từ %C / %H / %N / M &amp; tính muối</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Hỗ trợ đổi bất kỳ nguyên tố nào thầy random ra (%C ↔ %H ↔ %N ↔ M). <button type="button" onclick="openLookupCat('amine')" class="underline font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700">Tra tên Amine →</button></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Đề cho gì?</span>
+            <select id="am-mode" onchange="onAmModeChange()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="C">% khối lượng C (%mC)</option>
+              <option value="H">% khối lượng H (%mH)</option>
+              <option value="N">% khối lượng N (%mN)</option>
+              <option value="M">Phân tử khối M (g/mol)</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Giá trị đề cho</span>
+            <input id="am-val" type="text" value="61.02" oninput="solveAmine()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </label>
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Khối lượng amine (gam)</span>
+            <input id="am-m" type="text" value="5.9" oninput="solveAmine()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </label>
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Phản ứng với acid</span>
+            <select id="am-acid" onchange="solveAmine()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="HCl">HCl (36,5)</option>
+              <option value="H2SO4">H₂SO₄ (98)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <span class="text-slate-400 self-center mr-1">Thử nhanh:</span>
+          <button onclick="setAm('C', 61.02, 5.9)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:border-indigo-500">Bài 3 (%C=61,02%, m=5,9)</button>
+          <button onclick="setAm('H', 16.13, 3.1)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:border-indigo-500">Đề cương (%H=16,13%, m=3,1)</button>
+          <button onclick="setAm('C', 65.75, 7.3)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:border-indigo-500">C₄H₁₁N (%C=65,75%)</button>
+        </div>
+
+        <div id="am-out" class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800/70 text-xs sm:text-sm chem space-y-2"></div>
+
+        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200">
+          <strong>⚠️ Nhắc nhẹ từ ảnh vở Bài 3:</strong> Ở cuối bài bạn ghi <code>0,1 × (12×3 + 10 + 35,5) = 8,15 g</code> là bị <strong>cộng thiếu 14 (nguyên tử N)</strong>! Đáp án chuẩn là <code>0,1 × (59 + 36,5) = <strong>9,55 g</strong></code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 3: PIN ĐIỆN HÓA GALVANI ========== -->
+    <section id="panel-pin" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 mb-1">DẠNG 4 · PIN ĐIỆN</span>
+          <h2 class="text-base sm:text-lg font-extrabold">Tính nhanh Pin điện hóa Galvani (nhập số E° &amp; tên chất bất kỳ)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Chọn nhanh từ danh sách có sẵn hoặc <strong>tự gõ trực tiếp</strong> tên kim loại và thế điện cực chuẩn E° (V) nếu đề cho số khác.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- Pair 1 -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="font-bold text-slate-700 dark:text-slate-200">Cặp oxi hóa – khử 1</div>
+            <select id="pin-preset-1" onchange="pickPinPreset(1)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-xs"></select>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="space-y-1">
+                <span class="text-[11px] font-semibold text-slate-500">Kim loại</span>
+                <input id="pin-n1" type="text" value="Cu" oninput="solvePin()" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono font-bold text-center" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[11px] font-semibold text-slate-500">Hóa trị (n)</span>
+                <input id="pin-q1" type="number" min="1" max="3" value="2" oninput="solvePin()" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono font-bold text-center" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[11px] font-semibold text-slate-500">E° (V)</span>
+                <input id="pin-e1" type="text" value="0.340" oninput="solvePin()" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono font-bold text-center" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Pair 2 -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="font-bold text-slate-700 dark:text-slate-200">Cặp oxi hóa – khử 2</div>
+            <select id="pin-preset-2" onchange="pickPinPreset(2)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-xs"></select>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="space-y-1">
+                <span class="text-[11px] font-semibold text-slate-500">Kim loại</span>
+                <input id="pin-n2" type="text" value="Ag" oninput="solvePin()" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono font-bold text-center" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[11px] font-semibold text-slate-500">Hóa trị (n)</span>
+                <input id="pin-q2" type="number" min="1" max="3" value="1" oninput="solvePin()" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono font-bold text-center" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[11px] font-semibold text-slate-500">E° (V)</span>
+                <input id="pin-e2" type="text" value="0.799" oninput="solvePin()" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono font-bold text-center" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="pin-out" class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 text-xs sm:text-sm chem space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 4: HOÀN THIỆN & CÂN BẰNG PHƯƠNG TRÌNH + TÍNH n, M, m ========== -->
+    <section id="panel-balancer" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 mb-1">CÔNG CỤ CÂN BẰNG PTHH &amp; TÍNH MOL</span>
+          <h2 class="text-base sm:text-lg font-extrabold">Điền chất tham gia bên trái → Tự điền sản phẩm bên phải &amp; Cân bằng</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Chỉ cần nhập <strong>ô trái</strong> (hỗ trợ tự sửa <code>NAOH → NaOH</code>, <code>hcl → HCl</code> hoặc <strong>gõ thẳng tên chất</strong> như <code>ethyl acetate + NaOH</code>, <code>Gly-Ala + NaOH</code>, <code>lysine + HCl</code>) rồi bấm nút — máy tự điền sản phẩm vào <strong>ô phải</strong> và cân bằng.</p>
+        </div>
+
+        <!-- Danh sách chọn nhanh chất theo tên (Ester, Amino acid & Peptide, Amine, Thuốc thử) -->
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <select id="bal-chem-picker" onchange="updateBalPickerPreview()" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">— Đề chỉ cho tên? Chọn nhanh chất (Ester · Amino acid · Peptide · Amine) —</option>
+            </select>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="addPickedChem(false)" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 text-xs font-bold transition whitespace-nowrap">➕ Thêm vào PT</button>
+              <button type="button" onclick="addPickedChem(true)" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:border-emerald-500 border border-slate-200 dark:border-slate-700 text-xs font-bold transition whitespace-nowrap">↺ Thay ô trái</button>
+            </div>
+          </div>
+          <div id="bal-pick-preview" class="hidden text-xs chem px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"></div>
+        </div>
+
+        <!-- 2-Box Equation Input (Reactants -> Products) -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2">
+          <input id="bal-left" type="text" value="(C17H35COO)3C3H5 + NAOH" oninput="onBalLeftInput()" onkeydown="if(event.key==='Enter') runBalancer()"
+            placeholder="Chất tham gia (VD: CH3COOH + H2O)"
+            class="flex-1 min-w-0 px-3.5 py-3 text-sm sm:text-base font-mono rounded-xl bg-slate-50 dark:bg-slate-950 border-2 border-emerald-300 dark:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <div class="flex items-center justify-center px-1 text-emerald-600 dark:text-emerald-400 font-extrabold text-xl select-none shrink-0">→</div>
+          <div class="relative flex-1 min-w-0 flex">
+            <input id="bal-right" type="text" value="" oninput="onBalRightInput()" onkeydown="if(event.key==='Enter') runBalancer()"
+              placeholder="Sản phẩm (tự điền)"
+              class="w-full min-w-0 pl-3.5 pr-9 py-3 text-sm sm:text-base font-mono rounded-xl bg-slate-50 dark:bg-slate-950 border-2 border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors" />
+            <button type="button" onclick="clearBalRight()" title="Xóa ô sản phẩm để máy tự điền lại"
+              class="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center justify-center text-sm font-bold">×</button>
+          </div>
+          <button onclick="runBalancer()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition whitespace-nowrap shrink-0">⚡ Hoàn thiện &amp; Cân bằng</button>
+        </div>
+
+        <!-- Presets -->
+        <div id="bal-presets" class="flex flex-wrap gap-1.5"></div>
+
+        <div id="bal-auto-info" class="hidden p-3 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-xs sm:text-sm chem space-y-1"></div>
+        <div id="bal-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs sm:text-sm text-rose-700 dark:text-rose-200 font-medium"></div>
+
+        <!-- Result Box -->
+        <div id="bal-result-wrap" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Phương trình đã cân bằng</span>
+            <button onclick="copyBalancedEq()" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 hover:border-emerald-500">📋 Copy phương trình</button>
+          </div>
+          <div id="bal-eq-display" class="chem flex flex-wrap items-center justify-center gap-1.5 p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border-2 border-emerald-200 dark:border-emerald-800/70 text-base sm:text-lg font-semibold"></div>
+
+          <!-- Balance Verification Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse text-center">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800">
+                  <th class="p-2 border border-slate-200 dark:border-slate-700">Nguyên tố</th>
+                  <th class="p-2 border border-slate-200 dark:border-slate-700">Vế trái</th>
+                  <th class="p-2 border border-slate-200 dark:border-slate-700">Vế phải</th>
+                  <th class="p-2 border border-slate-200 dark:border-slate-700">Kiểm tra</th>
+                </tr>
+              </thead>
+              <tbody id="bal-verify-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Quick Stoichiometry (n, M, m, V) -->
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="font-extrabold text-sm text-indigo-700 dark:text-indigo-400">Tính nhanh n, M, m, V theo phương trình vừa cân bằng</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <label class="space-y-1">
+                <span class="font-bold text-slate-600 dark:text-slate-300">Chất đề cho</span>
+                <select id="stoich-known" onchange="calcStoich()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-semibold"></select>
+              </label>
+              <label class="space-y-1">
+                <span class="font-bold text-slate-600 dark:text-slate-300">Đại lượng</span>
+                <select id="stoich-mode" onchange="calcStoich()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-semibold">
+                  <option value="m">Khối lượng m (gam)</option>
+                  <option value="n">Số mol n (mol)</option>
+                  <option value="vdkc">Thể tích khí đkc (L, 24,79)</option>
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="font-bold text-slate-600 dark:text-slate-300">Giá trị</span>
+                <input id="stoich-val" type="text" value="89" oninput="calcStoich()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-mono font-bold" />
+              </label>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse min-w-[540px]">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800 text-left">
+                    <th class="p-2 border border-slate-200 dark:border-slate-700">Chất</th>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700 text-center">Hệ số</th>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700 text-center">M (g/mol)</th>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700 text-center">n (mol)</th>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700 text-center">m (gam)</th>
+                  </tr>
+                </thead>
+                <tbody id="stoich-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 5: TRA CỨU TÊN CHẤT → CTCT (ESTER, AMINO ACID & PEPTIDE, AMINE) ========== -->
+    <section id="panel-lookup" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300 mb-1">TRA CỨU NHANH TÊN → CTCT</span>
+          <h2 class="text-base sm:text-lg font-extrabold">Danh sách chọn chất: Ester · Amino acid &amp; Peptide · Amine</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Dùng khi đề chỉ cho tên gọi (VD: <em>ethyl acetate, triolein, glycine, Gly-Ala, methylamine, aniline...</em>) mà không ghi CTCT. Bấm vào chất để xem nhanh hoặc đẩy thẳng sang công cụ cân bằng.</p>
+        </div>
+
+        <!-- Quick select dropdown + Search -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Chọn nhanh từ danh sách</span>
+            <select id="lk-select" onchange="onLookupSelect()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-semibold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+          </label>
+          <label class="space-y-1">
+            <span class="font-bold text-slate-600 dark:text-slate-300">Tìm tên / CTCT / CTPT / tính chất</span>
+            <input id="lk-search" type="text" oninput="renderLookupTable()" placeholder="VD: ethyl, fomat, triolein, gly, lys, anilin, biuret..."
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          </label>
+        </div>
+
+        <!-- Category filter pills -->
+        <div id="lk-cats" class="flex flex-wrap gap-1.5">
+          <button type="button" data-cat="all" onclick="setLookupCat('all')" class="lk-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">Tất cả</button>
+          <button type="button" data-cat="ester" onclick="setLookupCat('ester')" class="lk-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">Ester &amp; Chất béo</button>
+          <button type="button" data-cat="amino" onclick="setLookupCat('amino')" class="lk-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">Amino acid</button>
+          <button type="button" data-cat="peptide" onclick="setLookupCat('peptide')" class="lk-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">Peptide</button>
+          <button type="button" data-cat="amine" onclick="setLookupCat('amine')" class="lk-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">Amine</button>
+        </div>
+
+        <!-- Highlighted Detail Card -->
+        <div id="lk-detail" class="p-4 rounded-2xl bg-violet-50/75 dark:bg-violet-950/35 border border-violet-200 dark:border-violet-800/70 chem space-y-2"></div>
+
+        <!-- Responsive Full Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs border-collapse min-w-[660px]">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-left">
+                <th class="p-2.5 border-b border-slate-200 dark:border-slate-700">Tên gọi (SGK mới &amp; tên hay gặp)</th>
+                <th class="p-2.5 border-b border-slate-200 dark:border-slate-700">CTCT thu gọn</th>
+                <th class="p-2.5 border-b border-slate-200 dark:border-slate-700 text-center">CTPT</th>
+                <th class="p-2.5 border-b border-slate-200 dark:border-slate-700 text-center">M</th>
+                <th class="p-2.5 border-b border-slate-200 dark:border-slate-700">Lưu ý thi</th>
+                <th class="p-2.5 border-b border-slate-200 dark:border-slate-700 text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="lk-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-[11.5px] text-slate-400">
+    Máy tính Giải nhanh Hóa học 12 HK1 — Chạy trực tiếp 100% offline từ 1 file <code>index.html</code> duy nhất.
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 dark:bg-teal-600 text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity"></div>
+
+  <script>
+    // =========================================================================
+    // 1. UI HELPERS & THEME
+    // =========================================================================
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+    function parseNum(id) {
+      return parseFloat((document.getElementById(id).value || '').trim().replace(',', '.'));
+    }
+    function fmtVi(v, d = 3) {
+      if (!isFinite(v)) return '—';
+      return String(Number(v.toFixed(d))).replace('.', ',');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.add('opacity-0'), 2000);
+    }
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = `tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+          active ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500'
+        }`;
+      });
+    }
+
+    // =========================================================================
+    // 2. TAB 1 — ESTER SOLVERS (BÀI 1 & BÀI 4)
+    // =========================================================================
+    const ESTER_ISOMERS = {
+      2: ['HCOOCH<sub>3</sub> — <strong>methyl formate</strong> (methyl methanoate)'],
+      3: ['HCOOC<sub>2</sub>H<sub>5</sub> — <strong>ethyl formate</strong> (ethyl methanoate)', 'CH<sub>3</sub>COOCH<sub>3</sub> — <strong>methyl acetate</strong> (methyl ethanoate)'],
+      4: ['HCOOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> — <strong>propyl formate</strong>', 'HCOOCH(CH<sub>3</sub>)<sub>2</sub> — <strong>isopropyl formate</strong>', 'CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> — <strong>ethyl acetate</strong>', 'C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub> — <strong>methyl propionate</strong>'],
+      5: ['C<sub>4</sub>H<sub>9</sub>–OOCH (4 đồng phân formate)', 'CH<sub>3</sub>COO–C<sub>3</sub>H<sub>7</sub> (2 đồng phân acetate)', 'C<sub>2</sub>H<sub>5</sub>COO–C<sub>2</sub>H<sub>5</sub> — <strong>ethyl propionate</strong>', 'C<sub>3</sub>H<sub>7</sub>COO–CH<sub>3</sub> (2 đồng phân butyrate / isobutyrate)']
+    };
+
+    function formatEsterResult(nRaw, reasonHtml) {
+      const n = Math.round(nRaw);
+      if (n < 2 || Math.abs(nRaw - n) > 0.12) {
+        return `<div class="text-rose-700 dark:text-rose-300 font-semibold">Giải ra <code>n = ${fmtVi(nRaw, 3)}</code> — chưa phải số nguyên ≥ 2. Kiểm tra lại số liệu nhập vào nhé!</div>`;
+      }
+      const M = 14 * n + 32;
+      const isoList = ESTER_ISOMERS[n]
+        ? ESTER_ISOMERS[n].map(x => `<li>${x}</li>`).join('')
+        : `<li>Số đồng phân ester no đơn chức khoảng <strong>${Math.pow(2, n - 2)}</strong> chất.</li>`;
+      return `
+        <div>${reasonHtml} ⇒ <strong>n = ${n}</strong></div>
+        <div><strong>CTPT:</strong> <span class="font-mono font-extrabold text-base text-teal-700 dark:text-teal-300">C<sub>${n}</sub>H<sub>${2 * n}</sub>O<sub>2</sub></span> &nbsp;·&nbsp; <strong>M = ${M} g/mol</strong></div>
+        <div><strong>CTCT &amp; Tên gọi đồng phân ester:</strong><ul class="list-disc list-inside mt-1 space-y-0.5">${isoList}</ul></div>`;
+    }
+
+    function solveE1() {
+      const ne = parseNum('e1-ne');
+      const mode = document.getElementById('e1-mode').value;
+      const val = parseNum('e1-val');
+      const out = document.getElementById('e1-out');
+      if (isNaN(ne) || ne <= 0 || isNaN(val) || val <= 0) {
+        out.innerHTML = 'Hãy nhập số mol và giá trị dương.';
+        return;
+      }
+      let nRaw = 0, reason = '';
+      if (mode === 'co2') {
+        nRaw = val / ne;
+        reason = `<code>n = n<sub>CO₂</sub> / n<sub>E</sub> = ${fmtVi(val)} / ${fmtVi(ne)} = ${fmtVi(nRaw, 2)}</code>`;
+      } else if (mode === 'mco2') {
+        const nco2 = val / 44;
+        nRaw = nco2 / ne;
+        reason = `<code>n<sub>CO₂</sub> = ${fmtVi(val)} / 44 = ${fmtVi(nco2, 4)}</code> → <code>n = ${fmtVi(nRaw, 2)}</code>`;
+      } else if (mode === 'mh2o') {
+        const nh2o = val / 18;
+        nRaw = nh2o / ne;
+        reason = `<code>n<sub>H₂O</sub> = ${fmtVi(val)} / 18 = ${fmtVi(nh2o, 4)}</code> → <code>n = ${fmtVi(nRaw, 2)}</code>`;
+      } else {
+        nRaw = ((val / ne) * 2 + 2) / 3;
+        reason = `Từ PT: <code>(3n − 2)/2 = n<sub>O₂</sub>/n<sub>E</sub> = ${fmtVi(val / ne, 2)}</code>`;
+      }
+      out.innerHTML = formatEsterResult(nRaw, reason);
+    }
+
+    function onE2ModeChange() {
+      const m = document.getElementById('e2-mode').value;
+      const defaults = { M: 74, C: 48.65, H: 8.11, O: 43.24 };
+      document.getElementById('e2-val').value = defaults[m];
+      solveE2();
+    }
+    function setE2(mode, val) {
+      document.getElementById('e2-mode').value = mode;
+      document.getElementById('e2-val').value = val;
+      solveE2();
+    }
+    function solveE2() {
+      const mode = document.getElementById('e2-mode').value;
+      const val = parseNum('e2-val');
+      const out = document.getElementById('e2-out');
+      if (isNaN(val) || val <= 0) { out.innerHTML = 'Hãy nhập giá trị dương.'; return; }
+      let nRaw = 0, reason = '';
+      if (mode === 'M') {
+        nRaw = (val - 32) / 14;
+        reason = `<code>14n + 32 = ${fmtVi(val, 2)} ⇒ n = (${fmtVi(val, 2)} − 32) / 14 = ${fmtVi(nRaw, 2)}</code>`;
+      } else if (mode === 'C') {
+        nRaw = (32 * val) / (1200 - 14 * val);
+        reason = `<code>%C = 12n/(14n+32)×100 = ${fmtVi(val, 2)}% ⇒ n ≈ ${fmtVi(nRaw, 2)}</code>`;
+      } else if (mode === 'H') {
+        nRaw = (32 * val) / (200 - 14 * val);
+        reason = `<code>%H = 2n/(14n+32)×100 = ${fmtVi(val, 2)}% ⇒ n ≈ ${fmtVi(nRaw, 2)}</code>`;
+      } else {
+        nRaw = (3200 / val - 32) / 14;
+        reason = `<code>%O = 32/(14n+32)×100 = ${fmtVi(val, 2)}% ⇒ n ≈ ${fmtVi(nRaw, 2)}</code>`;
+      }
+      out.innerHTML = formatEsterResult(nRaw, reason);
+    }
+
+    // =========================================================================
+    // 3. TAB 2 — AMINE SOLVER (BÀI 3)
+    // =========================================================================
+    function onAmModeChange() {
+      const m = document.getElementById('am-mode').value;
+      const defaults = { C: 61.02, H: 15.25, N: 23.73, M: 59 };
+      document.getElementById('am-val').value = defaults[m];
+      solveAmine();
+    }
+    function setAm(mode, val, mass) {
+      document.getElementById('am-mode').value = mode;
+      document.getElementById('am-val').value = val;
+      document.getElementById('am-m').value = mass;
+      solveAmine();
+    }
+    function solveAmine() {
+      const mode = document.getElementById('am-mode').value;
+      const val = parseNum('am-val');
+      const mAm = parseNum('am-m');
+      const acid = document.getElementById('am-acid').value;
+      const out = document.getElementById('am-out');
+      if (isNaN(val) || val <= 0) { out.innerHTML = 'Nhập giá trị hợp lệ.'; return; }
+
+      let nRaw = 0;
+      if (mode === 'C') nRaw = (17 * val) / (1200 - 14 * val);
+      else if (mode === 'H') nRaw = (300 - 17 * val) / (14 * val - 200);
+      else if (mode === 'N') nRaw = (1400 / val - 17) / 14;
+      else nRaw = (val - 17) / 14;
+
+      const n = Math.round(nRaw);
+      if (n < 1 || n > 10 || Math.abs(nRaw - n) > 0.15) {
+        out.innerHTML = `<div class="text-rose-700 dark:text-rose-300 font-semibold">Giải ra <code>n = ${fmtVi(nRaw, 3)}</code> — chưa khớp amine no đơn chức nguyên (C<sub>n</sub>H<sub>2n+3</sub>N). Kiểm tra lại số %!</div>`;
+        return;
+      }
+      const M = 14 * n + 17;
+      const nMol = !isNaN(mAm) && mAm > 0 ? mAm / M : 0;
+      const mAcid = acid === 'HCl' ? nMol * 36.5 : (nMol / 2) * 98;
+      const mSalt = mAm + mAcid;
+      const iso = n <= 4 ? Math.pow(2, n - 1) : `≥ ${Math.pow(2, n - 1)}`;
+      const eqStr = acid === 'HCl'
+        ? `C<sub>${n}</sub>H<sub>${2 * n + 3}</sub>N + HCl → C<sub>${n}</sub>H<sub>${2 * n + 3}</sub>N·HCl`
+        : `2C<sub>${n}</sub>H<sub>${2 * n + 3}</sub>N + H<sub>2</sub>SO<sub>4</sub> → (C<sub>${n}</sub>H<sub>${2 * n + 3}</sub>N)<sub>2</sub>·H<sub>2</sub>SO<sub>4</sub>`;
+
+      out.innerHTML = `
+        <div><strong>Bước 1 — Tìm CTPT:</strong> <code>n ≈ ${fmtVi(nRaw, 2)} ⇒ <strong>n = ${n}</strong></code> → CTPT: <strong class="font-mono text-base text-indigo-700 dark:text-indigo-300">C<sub>${n}</sub>H<sub>${2 * n + 3}</sub>N</strong> (<strong>M = ${M} g/mol</strong> · ${iso} đồng phân)</div>
+        <div><strong>Phương trình:</strong> <span class="font-semibold">${eqStr}</span></div>
+        ${nMol > 0 ? `<div><strong>Bước 2 — Tính số mol &amp; muối (BTKL):</strong><br/>
+          • <code>n<sub>amine</sub> = ${fmtVi(mAm, 2)} / ${M} = <strong>${fmtVi(nMol, 4)} mol</strong></code><br/>
+          • <code>m<sub>${acid}</sub> = <strong>${fmtVi(mAcid, 3)} g</strong></code><br/>
+          • <code>m<sub>muối</sub> = ${fmtVi(mAm, 2)} + ${fmtVi(mAcid, 3)} = <strong class="text-base text-indigo-700 dark:text-indigo-300">${fmtVi(mSalt, 3)} gam</strong></code></div>` : ''}`;
+    }
+
+    // =========================================================================
+    // 4. TAB 3 — PIN ĐIỆN HÓA GALVANI
+    // =========================================================================
+    const EPOT = [
+      { n: 'Li', q: 1, e: -3.040 }, { n: 'K', q: 1, e: -2.931 }, { n: 'Ba', q: 2, e: -2.912 },
+      { n: 'Ca', q: 2, e: -2.840 }, { n: 'Na', q: 1, e: -2.713 }, { n: 'Mg', q: 2, e: -2.356 },
+      { n: 'Al', q: 3, e: -1.676 }, { n: 'Zn', q: 2, e: -0.763 }, { n: 'Cr', q: 3, e: -0.740 },
+      { n: 'Fe', q: 2, e: -0.440 }, { n: 'Cd', q: 2, e: -0.403 }, { n: 'Co', q: 2, e: -0.280 },
+      { n: 'Ni', q: 2, e: -0.257 }, { n: 'Sn', q: 2, e: -0.137 }, { n: 'Pb', q: 2, e: -0.126 },
+      { n: 'Cu', q: 2, e: 0.340 }, { n: 'Ag', q: 1, e: 0.799 }, { n: 'Au', q: 3, e: 1.520 }
+    ];
+
+    function initPinSelects() {
+      const html = EPOT.map((p, i) => `<option value="${i}">${p.n}${p.q > 1 ? p.q : ''}⁺/${p.n} (${p.e > 0 ? '+' : ''}${p.e.toFixed(3)} V)</option>`).join('');
+      const s1 = document.getElementById('pin-preset-1');
+      const s2 = document.getElementById('pin-preset-2');
+      s1.innerHTML = html; s2.innerHTML = html;
+      s1.value = 15; // Cu
+      s2.value = 16; // Ag
+      solvePin();
+    }
+    function pickPinPreset(slot) {
+      const p = EPOT[+document.getElementById('pin-preset-' + slot).value];
+      document.getElementById('pin-n' + slot).value = p.n;
+      document.getElementById('pin-q' + slot).value = p.q;
+      document.getElementById('pin-e' + slot).value = p.e.toFixed(3);
+      solvePin();
+    }
+    function gcdInt(a, b) { while (b) { const t = a % b; a = b; b = t; } return a || 1; }
+    function solvePin() {
+      const n1 = (document.getElementById('pin-n1').value || 'M1').trim();
+      const q1 = Math.max(1, parseInt(document.getElementById('pin-q1').value, 10) || 1);
+      const e1 = parseNum('pin-e1');
+      const n2 = (document.getElementById('pin-n2').value || 'M2').trim();
+      const q2 = Math.max(1, parseInt(document.getElementById('pin-q2').value, 10) || 1);
+      const e2 = parseNum('pin-e2');
+      const out = document.getElementById('pin-out');
+      if (isNaN(e1) || isNaN(e2)) { out.innerHTML = 'Hãy nhập giá trị E° hợp lệ cho cả 2 cặp.'; return; }
+
+      const an = e1 <= e2 ? { n: n1, q: q1, e: e1 } : { n: n2, q: q2, e: e2 };
+      const ca = e1 <= e2 ? { n: n2, q: q2, e: e2 } : { n: n1, q: q1, e: e1 };
+      const epin = ca.e - an.e;
+      const g = gcdInt(an.q, ca.q);
+      const cAn = ca.q / g, cCa = an.q / g;
+      const fAn = cAn > 1 ? cAn : '', fCa = cCa > 1 ? cCa : '';
+      const qAnSup = an.q > 1 ? `${an.q}+` : '+';
+      const qCaSup = ca.q > 1 ? `${ca.q}+` : '+';
+
+      out.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><strong>Anode (–, oxi hóa):</strong> ${an.n} (${fmtVi(an.e, 3)} V) &nbsp;·&nbsp; <strong>Cathode (+, khử):</strong> ${ca.n} (${fmtVi(ca.e, 3)} V)</div>
+          <span class="px-3 py-1 rounded-lg bg-amber-500 text-white font-mono font-extrabold text-sm">E°<sub>pin</sub> = ${fmtVi(epin, 3)} V</span>
+        </div>
+        <div><strong>Công thức:</strong> <code>E°<sub>pin</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> = (${fmtVi(ca.e, 3)}) − (${fmtVi(an.e, 3)}) = <strong>${fmtVi(epin, 3)} V</strong></code></div>
+        <div><strong>Bán phản ứng:</strong> Anode: <code>${an.n} → ${an.n}<sup>${qAnSup}</sup> + ${an.q}e⁻</code> &nbsp;|&nbsp; Cathode: <code>${ca.n}<sup>${qCaSup}</sup> + ${ca.q}e⁻ → ${ca.n}</code></div>
+        <div><strong>Phương trình pin:</strong> <code>${fAn}${an.n} + ${fCa}${ca.n}<sup>${qCaSup}</sup> → ${fAn}${an.n}<sup>${qAnSup}</sup> + ${fCa}${ca.n}</code></div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>Dòng electron (e⁻):</strong> di chuyển từ <strong>${an.n} → ${ca.n}</strong> qua dây dẫn ngoài.</div>`;
+    }
+
+    // =========================================================================
+    // 5. TAB 4 — AUTO-COMPLETING EQUATION BALANCER & STOICHIOMETRY
+    // =========================================================================
+    const ATOMIC_MASS = {
+      H: 1, He: 4, Li: 7, Be: 9, B: 11, C: 12, N: 14, O: 16, F: 19, Na: 23, Mg: 24, Al: 27, Si: 28,
+      P: 31, S: 32, Cl: 35.5, K: 39, Ca: 40, Cr: 52, Mn: 55, Fe: 56, Co: 59, Ni: 59, Cu: 64, Zn: 65,
+      Br: 80, Ag: 108, Cd: 112, Sn: 119, I: 127, Ba: 137, Au: 197, Hg: 201, Pb: 207
+    };
+    const EXACT_FIX = {
+      naoh: 'NaOH', koh: 'KOH', hcl: 'HCl', hbr: 'HBr', hi: 'HI', hno3: 'HNO3', h2so4: 'H2SO4', h3po4: 'H3PO4',
+      h2o: 'H2O', h2: 'H2', o2: 'O2', n2: 'N2', cl2: 'Cl2', br2: 'Br2', co: 'CO', co2: 'CO2', so2: 'SO2', no: 'NO', no2: 'NO2', nh3: 'NH3',
+      nacl: 'NaCl', kcl: 'KCl', cacl2: 'CaCl2', bacl2: 'BaCl2', mgcl2: 'MgCl2', alcl3: 'AlCl3', fecl2: 'FeCl2', fecl3: 'FeCl3', cucl2: 'CuCl2', zncl2: 'ZnCl2', agcl: 'AgCl',
+      na2co3: 'Na2CO3', k2co3: 'K2CO3', nahco3: 'NaHCO3', khco3: 'KHCO3', caco3: 'CaCO3', baco3: 'BaCO3', mgco3: 'MgCO3',
+      na2so4: 'Na2SO4', k2so4: 'K2SO4', baso4: 'BaSO4', cuso4: 'CuSO4', znso4: 'ZnSO4', feso4: 'FeSO4', mgso4: 'MgSO4', agno3: 'AgNO3',
+      fe2o3: 'Fe2O3', fe3o4: 'Fe3O4', feo: 'FeO', cuo: 'CuO', al2o3: 'Al2O3', mgo: 'MgO', cao: 'CaO', bao: 'BaO', na2o: 'Na2O', k2o: 'K2O', zno: 'ZnO',
+      feoh2: 'Fe(OH)2', feoh3: 'Fe(OH)3', cuoh2: 'Cu(OH)2', mgoh2: 'Mg(OH)2', aloh3: 'Al(OH)3', caoh2: 'Ca(OH)2', baoh2: 'Ba(OH)2',
+      li: 'Li', na: 'Na', k: 'K', mg: 'Mg', ca: 'Ca', ba: 'Ba', al: 'Al', fe: 'Fe', zn: 'Zn', cu: 'Cu', ag: 'Ag',
+      tristearin: '(C17H35COO)3C3H5', triolein: '(C17H33COO)3C3H5', tripalmitin: '(C15H31COO)3C3H5',
+      glucose: 'C6H12O6', glycine: 'H2NCH2COOH', alanine: 'CH3CH(NH2)COOH', aniline: 'C6H5NH2'
+    };
+
+    // Cơ sở dữ liệu chọn nhanh chất theo tên: Ester & Chất béo, Amino acid, Peptide, Amine
+    const CAT_LABELS = {
+      ester: 'Ester & Chất béo',
+      amino: 'Amino acid',
+      peptide: 'Peptide',
+      amine: 'Amine',
+      reagent: 'Thuốc thử hay gặp'
+    };
+    const CHEM_DB = [
+      // --- ESTER & CHẤT BÉO ---
+      { cat: 'ester', name: 'Methyl formate', alt: 'methyl methanoate, metyl fomat', ctct: 'HCOOCH3', eqFormula: 'HCOOCH3', ctpt: 'C2H4O2', M: 60, note: 'Có phản ứng tráng bạc (thuốc thử Tollens)' },
+      { cat: 'ester', name: 'Ethyl formate', alt: 'ethyl methanoate, etyl fomat', ctct: 'HCOOC2H5', eqFormula: 'HCOOC2H5', ctpt: 'C3H6O2', M: 74, note: 'Có phản ứng tráng bạc; đồng phân methyl acetate' },
+      { cat: 'ester', name: 'Methyl acetate', alt: 'methyl ethanoate, metyl axetat', ctct: 'CH3COOCH3', eqFormula: 'CH3COOCH3', ctpt: 'C3H6O2', M: 74, note: 'Đồng phân của ethyl formate' },
+      { cat: 'ester', name: 'Propyl formate', alt: 'n-propyl formate, propyl fomat', ctct: 'HCOOCH2CH2CH3', eqFormula: 'HCOOCH2CH2CH3', ctpt: 'C4H8O2', M: 88, note: 'Tráng bạc; đồng phân C4H8O2' },
+      { cat: 'ester', name: 'Isopropyl formate', alt: 'isopropyl fomat', ctct: 'HCOOCH(CH3)2', eqFormula: 'HCOOCH(CH3)2', ctpt: 'C4H8O2', M: 88, note: 'Tráng bạc; nhánh isopropyl' },
+      { cat: 'ester', name: 'Ethyl acetate', alt: 'ethyl ethanoate, etyl axetat', ctct: 'CH3COOC2H5', eqFormula: 'CH3COOC2H5', ctpt: 'C4H8O2', M: 88, note: 'Dung môi phổ biến, mùi thơm dễ chịu' },
+      { cat: 'ester', name: 'Methyl propionate', alt: 'methyl propanoate, metyl propionat', ctct: 'C2H5COOCH3', eqFormula: 'C2H5COOCH3', ctpt: 'C4H8O2', M: 88, note: 'Đồng phân C4H8O2' },
+      { cat: 'ester', name: 'Vinyl acetate', alt: 'vinyl axetat', ctct: 'CH3COOCH=CH2', eqFormula: 'CH3COOCH=CH2', ctpt: 'C4H6O2', M: 86, note: 'Thủy phân tạo aldehyde CH3CHO; mất màu Br2' },
+      { cat: 'ester', name: 'Methyl acrylate', alt: 'metyl acrylat', ctct: 'CH2=CHCOOCH3', eqFormula: 'CH2=CHCOOCH3', ctpt: 'C4H6O2', M: 86, note: 'Không no 1 nối đôi C=C; trùng hợp được' },
+      { cat: 'ester', name: 'Ethyl acrylate', alt: 'etyl acrylat', ctct: 'CH2=CHCOOC2H5', eqFormula: 'CH2=CHCOOC2H5', ctpt: 'C5H8O2', M: 100, note: 'Không no 1 nối đôi C=C; mất màu nước Br2' },
+      { cat: 'ester', name: 'Methyl methacrylate', alt: 'metyl metacrylat', ctct: 'CH2=C(CH3)COOCH3', eqFormula: 'CH2=C(CH3)COOCH3', ctpt: 'C5H8O2', M: 100, note: 'Trùng hợp tạo thủy tinh hữu cơ (PMMA)' },
+      { cat: 'ester', name: 'Isoamyl acetate', alt: 'isoamyl axetat, dầu chuối', ctct: 'CH3COOCH2CH2CH(CH3)2', eqFormula: 'CH3COOCH2CH2CH(CH3)2', ctpt: 'C7H14O2', M: 130, note: 'Có mùi chuối chín' },
+      { cat: 'ester', name: 'Benzyl acetate', alt: 'benzyl axetat', ctct: 'CH3COOCH2C6H5', eqFormula: 'CH3COOCH2C6H5', ctpt: 'C9H10O2', M: 150, note: 'Mùi hoa nhài; tác dụng NaOH tỉ lệ 1:1' },
+      { cat: 'ester', name: 'Phenyl acetate', alt: 'phenyl axetat', ctct: 'CH3COOC6H5', eqFormula: 'CH3COOC6H5', ctpt: 'C8H8O2', M: 136, note: 'Ester của phenol: + NaOH tỉ lệ 1:2 → 2 muối + H2O' },
+      { cat: 'ester', name: 'Tripalmitin', alt: 'glyceryl tripalmitate, chất béo no', ctct: '(C15H31COO)3C3H5', eqFormula: '(C15H31COO)3C3H5', ctpt: 'C51H98O6', M: 806, note: 'Chất béo no, trạng thái rắn ở nhiệt độ thường' },
+      { cat: 'ester', name: 'Tristearin', alt: 'glyceryl tristearate, chất béo no', ctct: '(C17H35COO)3C3H5', eqFormula: '(C17H35COO)3C3H5', ctpt: 'C57H110O6', M: 890, note: 'Chất béo no, trạng thái rắn; XPH tạo xà phòng' },
+      { cat: 'ester', name: 'Triolein', alt: 'glyceryl trioleate, chất béo lỏng', ctct: '(C17H33COO)3C3H5', eqFormula: '(C17H33COO)3C3H5', ctpt: 'C57H104O6', M: 884, note: 'Chất béo không no, lỏng; + 3H2 (Ni, t°) → tristearin' },
+      { cat: 'ester', name: 'Trilinolein', alt: 'glyceryl trilinoleate', ctct: '(C17H31COO)3C3H5', eqFormula: '(C17H31COO)3C3H5', ctpt: 'C57H98O6', M: 878, note: 'Chất béo không no (6 liên kết π C=C), trạng thái lỏng' },
+      // --- AMINO ACID ---
+      { cat: 'amino', name: 'Glycine (Gly)', alt: 'glyxin, aminoacetic acid, 2-aminoethanoic acid', ctct: 'H2NCH2COOH', eqFormula: 'H2NCH2COOH', ctpt: 'C2H5NO2', M: 75, note: '1 –NH2, 1 –COOH · Quỳ không đổi · %mN = 18,67%' },
+      { cat: 'amino', name: 'Alanine (Ala)', alt: 'alanin, 2-aminopropanoic acid', ctct: 'CH3CH(NH2)COOH', eqFormula: 'CH3CH(NH2)COOH', ctpt: 'C3H7NO2', M: 89, note: '1 –NH2, 1 –COOH · Quỳ không đổi · %mN = 15,73%' },
+      { cat: 'amino', name: 'Valine (Val)', alt: 'valin, 2-amino-3-methylbutanoic acid', ctct: 'CH3CH(CH3)CH(NH2)COOH', eqFormula: 'CH3CH(CH3)CH(NH2)COOH', ctpt: 'C5H11NO2', M: 117, note: '1 –NH2, 1 –COOH · Quỳ không đổi · %mN = 11,97%' },
+      { cat: 'amino', name: 'Glutamic acid (Glu)', alt: 'axit glutamic, 2-aminopentane-1,5-dioic acid, bột ngọt, umami', ctct: 'HOOCCH2CH2CH(NH2)COOH', eqFormula: 'HOOCCH2CH2CH(NH2)COOH', ctpt: 'C5H9NO4', M: 147, note: '1 –NH2, 2 –COOH · Quỳ hóa hồng · %mN = 9,52% · + 2NaOH' },
+      { cat: 'amino', name: 'Lysine (Lys)', alt: 'lysin, 2,6-diaminohexanoic acid', ctct: 'H2N(CH2)4CH(NH2)COOH', eqFormula: 'H2N(CH2)4CH(NH2)COOH', ctpt: 'C6H14N2O2', M: 146, note: '2 –NH2, 1 –COOH · Quỳ hóa xanh · %mN = 19,18% · + 2HCl' },
+      { cat: 'amino', name: 'Tyrosine (Tyr)', alt: 'tirosin, 2-amino-3-(4-hydroxyphenyl)propanoic acid', ctct: 'HOC6H4CH2CH(NH2)COOH', eqFormula: 'HOC6H4CH2CH(NH2)COOH', ctpt: 'C9H11NO3', M: 181, note: 'Có vòng phenol –OH · + 2NaOH · %mN = 7,73%' },
+      // --- PEPTIDE ---
+      { cat: 'peptide', name: 'Gly-Gly', alt: 'dipeptide gly-gly', ctct: 'H2NCH2CONHCH2COOH', eqFormula: 'Gly-Gly', ctpt: 'C4H8N2O3', M: 132, note: 'Dipeptide (1 LK peptide) · KHÔNG có phản ứng màu biuret' },
+      { cat: 'peptide', name: 'Gly-Ala', alt: 'dipeptide gly-ala', ctct: 'H2NCH2CONHCH(CH3)COOH', eqFormula: 'Gly-Ala', ctpt: 'C5H10N2O3', M: 146, note: 'Dipeptide (1 LK peptide) · KHÔNG biuret · Khác Ala-Gly' },
+      { cat: 'peptide', name: 'Ala-Gly', alt: 'dipeptide ala-gly', ctct: 'H2NCH(CH3)CONHCH2COOH', eqFormula: 'Ala-Gly', ctpt: 'C5H10N2O3', M: 146, note: 'Đồng phân của Gly-Ala (đảo thứ tự) · KHÔNG biuret' },
+      { cat: 'peptide', name: 'Ala-Ala', alt: 'dipeptide ala-ala', ctct: 'H2NCH(CH3)CONHCH(CH3)COOH', eqFormula: 'Ala-Ala', ctpt: 'C6H12N2O3', M: 160, note: 'Dipeptide (1 LK peptide) · KHÔNG biuret' },
+      { cat: 'peptide', name: 'Gly-Val', alt: 'dipeptide gly-val', ctct: 'H2NCH2CONHCH(CH(CH3)2)COOH', eqFormula: 'Gly-Val', ctpt: 'C7H14N2O3', M: 174, note: 'Dipeptide (1 LK peptide) · KHÔNG biuret' },
+      { cat: 'peptide', name: 'Gly-Ala-Val', alt: 'tripeptide gly-ala-val', ctct: 'Gly–Ala–Val', eqFormula: 'Gly-Ala-Val', ctpt: 'C10H19N3O4', M: 245, note: 'Tripeptide (2 LK peptide) · CÓ biuret (màu tím)' },
+      { cat: 'peptide', name: 'Gly-Gly-Gly', alt: 'tripeptide gly-gly-gly', ctct: 'Gly–Gly–Gly', eqFormula: 'Gly-Gly-Gly', ctpt: 'C6H11N3O4', M: 189, note: 'Tripeptide (2 LK peptide) · CÓ biuret (màu tím)' },
+      { cat: 'peptide', name: 'Ala-Gly-Ala', alt: 'tripeptide ala-gly-ala', ctct: 'Ala–Gly–Ala', eqFormula: 'Ala-Gly-Ala', ctpt: 'C8H15N3O4', M: 217, note: 'Tripeptide (2 LK peptide) · CÓ biuret (màu tím)' },
+      { cat: 'peptide', name: 'Gly-Ala-Gly-Val', alt: 'tetrapeptide gly-ala-gly-val', ctct: 'Gly–Ala–Gly–Val', eqFormula: 'Gly-Ala-Gly-Val', ctpt: 'C12H22N4O5', M: 302, note: 'Tetrapeptide (3 LK peptide) · CÓ biuret (màu tím)' },
+      // --- AMINE ---
+      { cat: 'amine', name: 'Methylamine', alt: 'methanamine, metylamin', ctct: 'CH3NH2', eqFormula: 'CH3NH2', ctpt: 'CH5N', M: 31, note: 'Bậc I · Chất khí, mùi khai · Quỳ hóa xanh' },
+      { cat: 'amine', name: 'Dimethylamine', alt: 'N-methylmethanamine, đimetylamin', ctct: '(CH3)2NH', eqFormula: '(CH3)2NH', ctpt: 'C2H7N', M: 45, note: 'Bậc II · Chất khí · Đồng phân của ethylamine' },
+      { cat: 'amine', name: 'Ethylamine', alt: 'ethanamine, etylamin', ctct: 'C2H5NH2', eqFormula: 'C2H5NH2', ctpt: 'C2H7N', M: 45, note: 'Bậc I · Chất khí, mùi khai · Quỳ hóa xanh' },
+      { cat: 'amine', name: 'Trimethylamine', alt: 'N,N-dimethylmethanamine, trimetylamin', ctct: '(CH3)3N', eqFormula: '(CH3)3N', ctpt: 'C3H9N', M: 59, note: 'Bậc III · Mùi cá tanh · 1 trong 4 đồng phân C3H9N' },
+      { cat: 'amine', name: 'Propylamine', alt: 'propan-1-amine, propylamin', ctct: 'C3H7NH2', eqFormula: 'C3H7NH2', ctpt: 'C3H9N', M: 59, note: 'Bậc I (CH3CH2CH2NH2) · C3H9N có 4 đồng phân' },
+      { cat: 'amine', name: 'Isopropylamine', alt: 'propan-2-amine, isopropylamin', ctct: '(CH3)2CHNH2', eqFormula: '(CH3)2CHNH2', ctpt: 'C3H9N', M: 59, note: 'Bậc I · Đồng phân của propylamine' },
+      { cat: 'amine', name: 'Ethylmethylamine', alt: 'N-methylethanamine, etylmetylamin', ctct: 'CH3NHC2H5', eqFormula: 'CH3NHC2H5', ctpt: 'C3H9N', M: 59, note: 'Bậc II · Đồng phân C3H9N' },
+      { cat: 'amine', name: 'Butylamine', alt: 'butan-1-amine, butylamin', ctct: 'C4H9NH2', eqFormula: 'C4H9NH2', ctpt: 'C4H11N', M: 73, note: 'Bậc I · C4H11N có 8 đồng phân (4 bậc I, 3 bậc II, 1 bậc III)' },
+      { cat: 'amine', name: 'Aniline', alt: 'phenylamine, benzenamine, anilin', ctct: 'C6H5NH2', eqFormula: 'C6H5NH2', ctpt: 'C6H7N', M: 93, note: 'Amine thơm bậc I · KHÔNG đổi màu quỳ · + Br2 tạo kết tủa trắng' }
+    ];
+    const BAL_REAGENTS = [
+      { cat: 'reagent', name: 'NaOH (dung dịch kiềm)', alt: '', ctct: 'NaOH', eqFormula: 'NaOH', ctpt: 'NaOH', M: 40, note: 'Xà phòng hóa, thủy phân kiềm, trung hòa' },
+      { cat: 'reagent', name: 'KOH (dung dịch kiềm)', alt: '', ctct: 'KOH', eqFormula: 'KOH', ctpt: 'KOH', M: 56, note: 'Thủy phân ester / chất béo tạo muối kali' },
+      { cat: 'reagent', name: 'HCl (acid)', alt: '', ctct: 'HCl', eqFormula: 'HCl', ctpt: 'HCl', M: 36.5, note: 'Tác dụng amine, amino acid, kim loại' },
+      { cat: 'reagent', name: 'H₂SO₄ (acid)', alt: '', ctct: 'H2SO4', eqFormula: 'H2SO4', ctpt: 'H2SO4', M: 98, note: 'Tác dụng amine, kim loại, base' },
+      { cat: 'reagent', name: 'H₂O (nước)', alt: '', ctct: 'H2O', eqFormula: 'H2O', ctpt: 'H2O', M: 18, note: 'Thủy phân acid, điện li, điện phân' },
+      { cat: 'reagent', name: 'O₂ (oxygen — đốt cháy)', alt: '', ctct: 'O2', eqFormula: 'O2', ctpt: 'O2', M: 32, note: 'Phản ứng đốt cháy hoàn toàn' },
+      { cat: 'reagent', name: 'H₂ (hydrogen)', alt: '', ctct: 'H2', eqFormula: 'H2', ctpt: 'H2', M: 2, note: 'Hiđro hóa triolein → tristearin' },
+      { cat: 'reagent', name: 'Br₂ (bromine)', alt: '', ctct: 'Br2', eqFormula: 'Br2', ctpt: 'Br2', M: 160, note: 'Nhận biết aniline tạo kết tủa trắng' }
+    ];
+    const BAL_PICK_LIST = [...CHEM_DB, ...BAL_REAGENTS];
+
+    const PEPTIDE_COUNTS = {
+      'Gly-Gly': { C: 4, H: 8, N: 2, O: 3 },
+      'Gly-Ala': { C: 5, H: 10, N: 2, O: 3 },
+      'Ala-Gly': { C: 5, H: 10, N: 2, O: 3 },
+      'Ala-Ala': { C: 6, H: 12, N: 2, O: 3 },
+      'Gly-Val': { C: 7, H: 14, N: 2, O: 3 },
+      'Gly-Ala-Val': { C: 10, H: 19, N: 3, O: 4 },
+      'Gly-Gly-Gly': { C: 6, H: 11, N: 3, O: 4 },
+      'Ala-Gly-Ala': { C: 8, H: 15, N: 3, O: 4 },
+      'Gly-Ala-Gly-Val': { C: 12, H: 22, N: 4, O: 5 }
+    };
+    const PEPTIDE_UNITS = {
+      Gly: { acid: 'H2NCH2COOH', saltNa: 'H2NCH2COONa', saltK: 'H2NCH2COOK', hcl: 'ClH3NCH2COOH' },
+      Ala: { acid: 'CH3CH(NH2)COOH', saltNa: 'CH3CH(NH2)COONa', saltK: 'CH3CH(NH2)COOK', hcl: 'CH3CH(NH3Cl)COOH' },
+      Val: { acid: 'CH3CH(CH3)CH(NH2)COOH', saltNa: 'CH3CH(CH3)CH(NH2)COONa', saltK: 'CH3CH(CH3)CH(NH2)COOK', hcl: 'CH3CH(CH3)CH(NH3Cl)COOH' }
+    };
+
+    // Map tra tên gọi (bỏ dấu, chữ thường, bỏ khoảng trắng/gạch ngang) -> công thức dùng cân bằng
+    function stripVn(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    }
+    const NAME_TO_FORMULA = {};
+    CHEM_DB.forEach(item => {
+      const keys = [item.name.replace(/\([^)]*\)/g, ''), ...item.alt.split(',')];
+      keys.forEach(k => {
+        const clean = stripVn(k).replace(/[\s\-–—]+/g, '');
+        if (clean.length >= 3) NAME_TO_FORMULA[clean] = item.eqFormula;
+      });
+      if (item.cat === 'peptide') {
+        NAME_TO_FORMULA[item.eqFormula.toLowerCase().replace(/[\s\-–—]+/g, '')] = item.eqFormula;
+      }
+    });
+    // Một số biệt danh ngắn hay gõ
+    Object.assign(NAME_TO_FORMULA, {
+      gly: 'H2NCH2COOH', ala: 'CH3CH(NH2)COOH', val: 'CH3CH(CH3)CH(NH2)COOH',
+      glu: 'HOOCCH2CH2CH(NH2)COOH', lys: 'H2N(CH2)4CH(NH2)COOH', tyr: 'HOC6H4CH2CH(NH2)COOH'
+    });
+
+    // Bỏ 'Co' và 'Cs' khỏi smartCase để tránh biến 'CO', 'COO', 'COOH', 'CO3' thành nguyên tố Cobalt (Co)
+    const LOWER_ELEMS = new Set(['Na','Cl','Mg','Al','Fe','Cu','Zn','Ag','Ca','Ba','Br','Cr','Mn','Ni','Sn','Pb','Si','Li','Hg','Au']);
+
+    function smartCase(upper) {
+      let i = 0, out = '';
+      while (i < upper.length) {
+        const ch = upper[i];
+        if (!/[A-Z]/.test(ch)) { out += ch; i++; continue; }
+        const two = upper.slice(i, i + 2);
+        const cand = two.length === 2 ? two[0] + two[1].toLowerCase() : '';
+        if (cand && LOWER_ELEMS.has(cand)) { out += cand; i += 2; }
+        else if (ATOMIC_MASS[ch]) { out += ch; i += 1; }
+        else if (cand && ATOMIC_MASS[cand] && cand !== 'Co' && cand !== 'Cs') { out += cand; i += 2; }
+        else return null;
+      }
+      return out;
+    }
+    function normFormula(raw) {
+      let s = String(raw || '').trim().replace(/^\d+\s*/, '').replace(/[₀-₉]/g, m => '₀₁₂₃₄₅₆₇₈₉'.indexOf(m)).replace(/\s+/g, '');
+      // Tách điện tích ion ở cuối công thức (ví dụ CH3COO⁻, H3O⁺, OH⁻, CH3COO-)
+      let charge = '';
+      const cm = s.match(/([⁺⁻]+)$/);
+      if (cm) { charge = cm[1]; s = s.slice(0, -cm[1].length); }
+      else if (s.length > 1 && s.endsWith('-')) { charge = '⁻'; s = s.slice(0, -1); }
+      // Tra theo tên chất tiếng Anh / tên SGK / tên peptide trước (không phân biệt dấu, gạch ngang, hoa/thường)
+      const nameKey = stripVn(s).replace(/[\s\-–—]+/g, '');
+      if (nameKey && NAME_TO_FORMULA[nameKey] && nameKey !== 'co' && nameKey !== 'no') return NAME_TO_FORMULA[nameKey] + charge;
+      const low = s.toLowerCase();
+      // Chỉ áp dụng EXACT_FIX khi nhập toàn chữ hoa hoặc toàn chữ thường để không ghi đè 'Co' viết đúng
+      if ((s === low || s === s.toUpperCase()) && EXACT_FIX[low]) return EXACT_FIX[low] + charge;
+      if (/^[A-Z0-9()=\-]+$/.test(s) && s.length >= 2) { const c = smartCase(s); if (c) return c + charge; }
+      if (/^[a-z0-9()=\-]+$/.test(s)) { const c = smartCase(s.toUpperCase()); if (c) return c + charge; }
+      return s + charge;
+    }
+    function parseFormula(raw) {
+      const norm = normFormula(raw);
+      if (PEPTIDE_COUNTS[norm]) return { ...PEPTIDE_COUNTS[norm] };
+      const s = norm.replace(/[⁺⁻]+$/, '');
+      const stack = [{}];
+      let i = 0;
+      while (i < s.length) {
+        const ch = s[i];
+        if (ch === '(') { stack.push({}); i++; }
+        else if (ch === ')') {
+          if (stack.length === 1) throw new Error(`Dư dấu ")" trong ${raw}`);
+          i++; let num = ''; while (i < s.length && /\d/.test(s[i])) num += s[i++];
+          const f = num ? parseInt(num, 10) : 1; const g = stack.pop(); const top = stack[stack.length - 1];
+          for (const el in g) top[el] = (top[el] || 0) + g[el] * f;
+        } else if (/[A-Z]/.test(ch)) {
+          let el = ch; i++; if (i < s.length && /[a-z]/.test(s[i])) el += s[i++];
+          if (!ATOMIC_MASS[el]) throw new Error(`Không nhận ra nguyên tố "${el}" trong "${raw}".`);
+          let num = ''; while (i < s.length && /\d/.test(s[i])) num += s[i++];
+          const cnt = num ? parseInt(num, 10) : 1; const top = stack[stack.length - 1];
+          top[el] = (top[el] || 0) + cnt;
+        } else if (ch === '-' || ch === '=') i++;
+        else throw new Error(`Ký tự lạ "${ch}" trong "${raw}".`);
+      }
+      if (stack.length !== 1) throw new Error(`Thiếu dấu ")" trong "${raw}".`);
+      return stack[0];
+    }
+    function fmtHtml(raw) {
+      return normFormula(raw)
+        .replace(/(\d+)/g, '<sub>$1</sub>')
+        .replace(/⁺/g, '<sup>+</sup>')
+        .replace(/⁻/g, '<sup>−</sup>');
+    }
+    function fmtDisplay(raw) {
+      return String(raw || '').replace(/(\d+)/g, '<sub>$1</sub>');
+    }
+
+    // =========================================================================
+    // PHÉP TOÁN PHÂN SỐ BIGINT & KHỬ GAUSS-JORDAN CÂN BẰNG PHƯƠNG TRÌNH
+    // =========================================================================
+    function bgAbs(a) { return a < 0n ? -a : a; }
+    function bgGcd(a, b) {
+      a = bgAbs(a); b = bgAbs(b);
+      while (b !== 0n) { const t = a % b; a = b; b = t; }
+      return a === 0n ? 1n : a;
+    }
+    function bgLcm(a, b) { return bgAbs((a / bgGcd(a, b)) * b); }
+    function rNorm(n, d = 1n) {
+      if (d === 0n) throw new Error('Lỗi chia cho 0 khi cân bằng phương trình.');
+      if (d < 0n) { n = -n; d = -d; }
+      if (n === 0n) return { n: 0n, d: 1n };
+      const g = bgGcd(n, d);
+      return { n: n / g, d: d / g };
+    }
+    function rAdd(a, b) { return rNorm(a.n * b.d + b.n * a.d, a.d * b.d); }
+    function rSub(a, b) { return rNorm(a.n * b.d - b.n * a.d, a.d * b.d); }
+    function rMul(a, b) { return rNorm(a.n * b.n, a.d * b.d); }
+    function rDiv(a, b) { return rNorm(a.n * b.d, a.d * b.n); }
+
+    function balanceMatrix(allCounts, nLeft) {
+      const elemSet = new Set();
+      allCounts.forEach(sc => Object.keys(sc).forEach(e => elemSet.add(e)));
+      const elements = Array.from(elemSet);
+      const nRows = elements.length, nCols = allCounts.length;
+      const mat = elements.map(el =>
+        allCounts.map((sc, j) => {
+          const cnt = BigInt(sc[el] || 0);
+          return rNorm(j < nLeft ? cnt : -cnt, 1n);
+        })
+      );
+      let pRow = 0;
+      const pCols = [];
+      for (let col = 0; col < nCols && pRow < nRows; col++) {
+        let pivot = -1;
+        for (let r = pRow; r < nRows; r++) {
+          if (mat[r][col].n !== 0n) { pivot = r; break; }
+        }
+        if (pivot === -1) continue;
+        if (pivot !== pRow) {
+          const tmp = mat[pRow]; mat[pRow] = mat[pivot]; mat[pivot] = tmp;
+        }
+        const pv = mat[pRow][col];
+        for (let j = col; j < nCols; j++) mat[pRow][j] = rDiv(mat[pRow][j], pv);
+        for (let r = 0; r < nRows; r++) {
+          if (r === pRow || mat[r][col].n === 0n) continue;
+          const factor = mat[r][col];
+          for (let j = col; j < nCols; j++) {
+            mat[r][j] = rSub(mat[r][j], rMul(factor, mat[pRow][j]));
+          }
+        }
+        pCols.push(col); pRow++;
+      }
+      const pSet = new Set(pCols);
+      const freeCols = []; for (let j = 0; j < nCols; j++) if (!pSet.has(j)) freeCols.push(j);
+      if (!freeCols.length) throw new Error('Phương trình không có nghiệm hệ số dương.');
+      const sol = Array.from({ length: nCols }, () => rNorm(0n, 1n));
+      freeCols.forEach(fc => { sol[fc] = rNorm(1n, 1n); });
+      for (let r = pCols.length - 1; r >= 0; r--) {
+        const pc = pCols[r]; let val = rNorm(0n, 1n);
+        for (let j = 0; j < nCols; j++) if (j !== pc && mat[r][j].n !== 0n) val = rSub(val, rMul(mat[r][j], sol[j]));
+        sol[pc] = val;
+      }
+      let lcm = 1n; sol.forEach(x => { lcm = bgLcm(lcm, x.d); });
+      let ints = sol.map(x => x.n * (lcm / x.d));
+      if (ints.every(x => x < 0n)) ints = ints.map(x => -x);
+      if (ints.some(x => x <= 0n)) throw new Error('Không tìm được hệ số dương hợp lệ.');
+      let g = ints[0]; for (let i = 1; i < ints.length; i++) g = bgGcd(g, ints[i]);
+      return { coeffs: ints.map(x => Number(x / g)), elements };
+    }
+
+    function makeSalt(m, mv, a, av) {
+      const g = gcdInt(mv, av);
+      const cm = av / g, ca = mv / g;
+      const poly = ['SO4', 'NO3', 'CO3', 'OH', 'PO4'].includes(a);
+      const mPart = m + (cm > 1 ? cm : '');
+      const aPart = ca > 1 ? (poly ? `(${a})${ca}` : `${a}${ca}`) : a;
+      return mPart + aPart;
+    }
+
+    function predictProducts(reactants) {
+      const has = x => reactants.includes(x);
+      const find = fn => reactants.find(fn);
+      const base = find(x => x === 'NaOH' || x === 'KOH');
+      const STRONG_ACID = { HCl: ['Cl', 1], HBr: ['Br', 1], H2SO4: ['SO4', 2], HNO3: ['NO3', 1] };
+      const BASE_MAP = {
+        NaOH: ['Na', 1], KOH: ['K', 1], 'Ca(OH)2': ['Ca', 2], 'Ba(OH)2': ['Ba', 2],
+        'Mg(OH)2': ['Mg', 2], 'Fe(OH)2': ['Fe', 2], 'Fe(OH)3': ['Fe', 3], 'Cu(OH)2': ['Cu', 2], 'Al(OH)3': ['Al', 3]
+      };
+      const OXIDE_MAP = {
+        Na2O: ['Na', 1], K2O: ['K', 1], CaO: ['Ca', 2], BaO: ['Ba', 2], MgO: ['Mg', 2],
+        ZnO: ['Zn', 2], FeO: ['Fe', 2], Fe2O3: ['Fe', 3], CuO: ['Cu', 2], Al2O3: ['Al', 3]
+      };
+      const CARB_MAP = {
+        Na2CO3: ['Na', 1], K2CO3: ['K', 1], NaHCO3: ['Na', 1], KHCO3: ['K', 1],
+        CaCO3: ['Ca', 2], BaCO3: ['Ba', 2], MgCO3: ['Mg', 2]
+      };
+      const METAL_V = { Li: 1, K: 1, Ba: 2, Ca: 2, Na: 1, Mg: 2, Al: 3, Zn: 2, Fe: 2, Ni: 2, Sn: 2, Pb: 2, Cu: 2, Ag: 1 };
+      const SALT_DISP = {
+        CuSO4: ['Cu', 2, 'SO4', 2], CuCl2: ['Cu', 2, 'Cl', 1], 'Cu(NO3)2': ['Cu', 2, 'NO3', 1],
+        AgNO3: ['Ag', 1, 'NO3', 1], FeSO4: ['Fe', 2, 'SO4', 2], FeCl2: ['Fe', 2, 'Cl', 1],
+        FeCl3: ['Fe', 3, 'Cl', 1], MgCl2: ['Mg', 2, 'Cl', 1], MgSO4: ['Mg', 2, 'SO4', 2],
+        ZnSO4: ['Zn', 2, 'SO4', 2], ZnCl2: ['Zn', 2, 'Cl', 1], AlCl3: ['Al', 3, 'Cl', 1],
+        CaCl2: ['Ca', 2, 'Cl', 1], BaCl2: ['Ba', 2, 'Cl', 1]
+      };
+      const ACT_RANK = { K: 1, Ba: 2, Ca: 3, Na: 4, Mg: 5, Al: 6, Zn: 7, Fe: 8, Ni: 9, Sn: 10, Pb: 11, H: 12, Cu: 13, Ag: 14 };
+
+      if (reactants.length === 2) {
+        // 1. Chất béo (triglyceride) & xà phòng + nước cứng
+        const fat = find(x => /^\((C\d+H\d+)COO\)3C3H5$/.test(x));
+        if (fat) {
+          const fm = fat.match(/^\((C\d+H\d+)COO\)3C3H5$/);
+          if (base) {
+            const mk = base === 'NaOH' ? 'Na' : 'K';
+            return { products: [`${fm[1]}COO${mk}`, 'C3H5(OH)3'], cond: 't°', rule: 'Phản ứng xà phòng hóa chất béo (tỉ lệ 1:3).' };
+          }
+          if (has('H2O')) {
+            return { products: [`${fm[1]}COOH`, 'C3H5(OH)3'], cond: 'H⁺, t°', rule: 'Thủy phân thuận nghịch chất béo trong môi trường acid.' };
+          }
+          if (has('H2')) {
+            if (fm[1] === 'C17H33' || fm[1] === 'C17H31') {
+              return { products: ['(C17H35COO)3C3H5'], cond: 'Ni, t°', rule: 'Hiđro hóa chất béo không no (lỏng) thành tristearin (rắn).' };
+            }
+            if (fm[1] === 'C15H29') {
+              return { products: ['(C15H31COO)3C3H5'], cond: 'Ni, t°', rule: 'Hiđro hóa chất béo không no thành tripalmitin.' };
+            }
+          }
+        }
+        const soap = find(x => /^C\d+H\d+COO(Na|K)$/.test(x));
+        if (soap && (has('CaCl2') || has('MgCl2') || has('Ca(HCO3)2') || has('Mg(HCO3)2'))) {
+          const sm = soap.match(/^(C\d+H\d+COO)(Na|K)$/);
+          const hm = (has('CaCl2') || has('Ca(HCO3)2')) ? 'Ca' : 'Mg';
+          const an = (has('CaCl2') || has('MgCl2')) ? 'Cl' : 'HCO3';
+          return { products: [`(${sm[1]})2${hm}`, `${sm[2]}${an}`], cond: '', rule: `Xà phòng gặp nước cứng chứa ion ${hm}²⁺ tạo kết tủa muối không tan (${sm[1]})₂${hm}↓.` };
+        }
+        // 2. Ester (hỗ trợ cả ester nhánh, vòng thơm, không no)
+        const ESTER_PARTS = {
+          'HCOOCH2CH2CH3': ['H', 'CH3CH2CH2'],
+          'HCOOCH(CH3)2': ['H', '(CH3)2CH'],
+          'CH3COOCH2CH2CH(CH3)2': ['CH3', '(CH3)2CHCH2CH2'],
+          'CH3COOCH2C6H5': ['CH3', 'C6H5CH2'],
+          'CH2=C(CH3)COOCH3': ['CH2=C(CH3)', 'CH3']
+        };
+        const getEsterParts = x => {
+          if (ESTER_PARTS[x]) return ESTER_PARTS[x];
+          const em = x.match(/^(H|CH2=CH|C\d*H\d+)COO(C\d*H\d+|CH=CH2|C6H5)$/);
+          return em ? [em[1], em[2]] : null;
+        };
+        const ester = find(x => getEsterParts(x) !== null);
+        if (ester && base) {
+          const [rAcid, rAlc] = getEsterParts(ester);
+          const mk = base === 'NaOH' ? 'Na' : 'K';
+          if (rAlc === 'CH=CH2') return { products: [`${rAcid}COO${mk}`, 'CH3CHO'], cond: 't°', rule: 'Thủy phân vinyl ester trong kiềm tạo muối + aldehyde.' };
+          if (rAlc === 'C6H5') return { products: [`${rAcid}COO${mk}`, `C6H5O${mk}`, 'H2O'], cond: 't°', rule: 'Thủy phân phenyl ester trong kiềm tạo 2 muối + nước (tỉ lệ 1:2).' };
+          return { products: [`${rAcid}COO${mk}`, `${rAlc}OH`], cond: 't°', rule: 'Thủy phân ester trong môi trường kiềm (xà phòng hóa).' };
+        }
+        if (ester && has('H2O')) {
+          const [rAcid, rAlc] = getEsterParts(ester);
+          if (rAlc === 'CH=CH2') return { products: [`${rAcid}COOH`, 'CH3CHO'], cond: 'H⁺, t°', rule: 'Thủy phân vinyl ester trong acid tạo carboxylic acid + aldehyde.' };
+          return { products: [`${rAcid}COOH`, `${rAlc}OH`], cond: 'H⁺, t°', rule: 'Thủy phân thuận nghịch ester trong môi trường acid.' };
+        }
+        // 3. Amino acid (kiểm tra trước carboxylic acid để không nhầm)
+        const aaKey = base === 'NaOH' ? 'Na' : 'K';
+        if (has('H2NCH2COOH') && has('HCl')) return { products: ['ClH3NCH2COOH'], cond: '', rule: 'Glycine tác dụng với HCl tạo muối.' };
+        if (has('H2NCH2COOH') && base) return { products: [`H2NCH2COO${aaKey}`, 'H2O'], cond: '', rule: 'Glycine tác dụng với dung dịch kiềm tạo muối + nước.' };
+        if (has('CH3CH(NH2)COOH') && has('HCl')) return { products: ['CH3CH(NH3Cl)COOH'], cond: '', rule: 'Alanine tác dụng với HCl tạo muối.' };
+        if (has('CH3CH(NH2)COOH') && base) return { products: [`CH3CH(NH2)COO${aaKey}`, 'H2O'], cond: '', rule: 'Alanine tác dụng với dung dịch kiềm tạo muối + nước.' };
+        if (has('CH3CH(CH3)CH(NH2)COOH') && has('HCl')) return { products: ['CH3CH(CH3)CH(NH3Cl)COOH'], cond: '', rule: 'Valine tác dụng với HCl tạo muối.' };
+        if (has('CH3CH(CH3)CH(NH2)COOH') && base) return { products: [`CH3CH(CH3)CH(NH2)COO${aaKey}`, 'H2O'], cond: '', rule: 'Valine tác dụng với dung dịch kiềm tạo muối + nước.' };
+        if (has('HOOCCH2CH2CH(NH2)COOH') && has('HCl')) return { products: ['HOOCCH2CH2CH(NH3Cl)COOH'], cond: '', rule: 'Glutamic acid tác dụng với HCl (tỉ lệ 1:1).' };
+        if (has('HOOCCH2CH2CH(NH2)COOH') && base) return { products: [`${aaKey}OOCCH2CH2CH(NH2)COO${aaKey}`, 'H2O'], cond: '', rule: 'Glutamic acid có 2 nhóm –COOH nên phản ứng với kiềm tỉ lệ 1:2.' };
+        if (has('H2N(CH2)4CH(NH2)COOH') && has('HCl')) return { products: ['ClH3N(CH2)4CH(NH3Cl)COOH'], cond: '', rule: 'Lysine có 2 nhóm –NH2 nên tác dụng với HCl tỉ lệ 1:2.' };
+        if (has('H2N(CH2)4CH(NH2)COOH') && base) return { products: [`H2N(CH2)4CH(NH2)COO${aaKey}`, 'H2O'], cond: '', rule: 'Lysine tác dụng với dung dịch kiềm tỉ lệ 1:1.' };
+        if (has('HOC6H4CH2CH(NH2)COOH') && has('HCl')) return { products: ['HOC6H4CH2CH(NH3Cl)COOH'], cond: '', rule: 'Tyrosine tác dụng với HCl tỉ lệ 1:1.' };
+        if (has('HOC6H4CH2CH(NH2)COOH') && base) return { products: [`${aaKey}OC6H4CH2CH(NH2)COO${aaKey}`, 'H2O'], cond: '', rule: 'Tyrosine có 1 –COOH và 1 –OH phenol nên phản ứng với kiềm tỉ lệ 1:2.' };
+        // 3b. Peptide (thủy phân hoàn toàn)
+        const pep = find(x => PEPTIDE_COUNTS[x]);
+        if (pep && base) {
+          const field = base === 'NaOH' ? 'saltNa' : 'saltK';
+          const prods = [...new Set(pep.split('-').map(u => PEPTIDE_UNITS[u][field]))];
+          prods.push('H2O');
+          return { products: prods, cond: 't°', rule: `Thủy phân hoàn toàn ${pep} trong dung dịch ${base} tạo muối của α-amino acid + nước.` };
+        }
+        if (pep && has('H2O')) {
+          const prods = [...new Set(pep.split('-').map(u => PEPTIDE_UNITS[u].acid))];
+          return { products: prods, cond: 'H⁺ / t°', rule: `Thủy phân hoàn toàn ${pep} tạo các α-amino acid.` };
+        }
+        if (pep && has('HCl')) {
+          return { error: `Để cân bằng thủy phân peptide trong HCl, bạn hãy thêm + H2O vào ô trái (VD: ${pep} + H2O + HCl).` };
+        }
+        // 4. Carboxylic acid (CH3COOH, HCOOH, C2H5COOH, C17H35COOH...)
+        const cAcid = find(x => /^(H|CH2=CH|C\d*H\d+)COOH$/.test(x));
+        if (cAcid) {
+          const r = cAcid.slice(0, -4);
+          if (has('H2O')) return { products: [`${r}COO⁻`, 'H3O⁺'], cond: '⇌', rule: `Cân bằng điện li yếu của ${cAcid} trong nước (tạo ion ${r}COO⁻ và H₃O⁺).` };
+          if (base) return { products: [`${r}COO${base === 'NaOH' ? 'Na' : 'K'}`, 'H2O'], cond: '', rule: `Phản ứng trung hòa ${cAcid} + ${base}.` };
+          if (has('Ca(OH)2') || has('Ba(OH)2')) {
+            const bm = has('Ca(OH)2') ? 'Ca' : 'Ba';
+            return { products: [`(${r}COO)2${bm}`, 'H2O'], cond: '', rule: 'Phản ứng trung hòa acid hữu cơ + base.' };
+          }
+          if (has('NaHCO3') || has('Na2CO3')) return { products: [`${r}COONa`, 'CO2', 'H2O'], cond: '', rule: 'Carboxylic acid đẩy khí CO₂ ra khỏi muối carbonate.' };
+          if (has('CaCO3')) return { products: [`(${r}COO)2Ca`, 'CO2', 'H2O'], cond: '', rule: 'Carboxylic acid tác dụng với CaCO₃ giải phóng CO₂.' };
+          const alkM = find(x => x === 'Na' || x === 'K');
+          if (alkM) return { products: [`${r}COO${alkM}`, 'H2'], cond: '', rule: 'Carboxylic acid tác dụng với kim loại kiềm giải phóng H₂.' };
+          const divM = find(x => x === 'Mg' || x === 'Zn' || x === 'Fe');
+          if (divM) return { products: [`(${r}COO)2${divM}`, 'H2'], cond: '', rule: 'Carboxylic acid tác dụng với kim loại giải phóng H₂.' };
+          const alc = find(x => /^C\d*H\d+OH$/.test(x));
+          if (alc) return { products: [`${r}COO${alc.slice(0, -2)}`, 'H2O'], cond: 'H₂SO₄ đặc, t°', rule: 'Phản ứng ester hóa giữa carboxylic acid và alcohol.' };
+        }
+        // Muối carboxylate + acid mạnh
+        const cSalt = find(x => /^(H|C\d*H\d+)COO(Na|K)$/.test(x));
+        const sAcid = find(x => STRONG_ACID[x]);
+        if (cSalt && sAcid) {
+          const sm = cSalt.match(/^(H|C\d*H\d+)COO(Na|K)$/);
+          const [an, av] = STRONG_ACID[sAcid];
+          return { products: [`${sm[1]}COOH`, makeSalt(sm[2], 1, an, av)], cond: '', rule: 'Acid mạnh đẩy acid yếu ra khỏi muối carboxylate.' };
+        }
+        // 5. Amine
+        const AMINE_SALT = {
+          'CH3NH2': ['CH3NH3Cl', '(CH3NH3)2SO4', 'CH3NH3NO3', 'CH3NH3⁺'],
+          '(CH3)2NH': ['(CH3)2NH2Cl', '((CH3)2NH2)2SO4', '(CH3)2NH2NO3', '(CH3)2NH2⁺'],
+          'C2H5NH2': ['C2H5NH3Cl', '(C2H5NH3)2SO4', 'C2H5NH3NO3', 'C2H5NH3⁺'],
+          '(CH3)3N': ['(CH3)3NHCl', '((CH3)3NH)2SO4', '(CH3)3NHNO3', '(CH3)3NH⁺'],
+          'C3H7NH2': ['C3H7NH3Cl', '(C3H7NH3)2SO4', 'C3H7NH3NO3', 'C3H7NH3⁺'],
+          '(CH3)2CHNH2': ['(CH3)2CHNH3Cl', '((CH3)2CHNH3)2SO4', '(CH3)2CHNH3NO3', '(CH3)2CHNH3⁺'],
+          'CH3NHC2H5': ['CH3NH2(C2H5)Cl', '(CH3NH2(C2H5))2SO4', 'CH3NH2(C2H5)NO3', 'CH3NH2(C2H5)⁺'],
+          'C4H9NH2': ['C4H9NH3Cl', '(C4H9NH3)2SO4', 'C4H9NH3NO3', 'C4H9NH3⁺'],
+          'C6H5NH2': ['C6H5NH3Cl', '(C6H5NH3)2SO4', 'C6H5NH3NO3', 'C6H5NH3⁺']
+        };
+        const amine = find(x => AMINE_SALT[x]);
+        if (amine && has('HCl')) return { products: [AMINE_SALT[amine][0]], cond: '', rule: 'Amine tác dụng với HCl tạo muối alkylammonium / arylammonium.' };
+        if (amine && has('H2SO4')) return { products: [AMINE_SALT[amine][1]], cond: '', rule: 'Amine tác dụng với H₂SO₄ tạo muối.' };
+        if (amine && has('HNO3')) return { products: [AMINE_SALT[amine][2]], cond: '', rule: 'Amine tác dụng với HNO₃ tạo muối.' };
+        if (amine && has('H2O')) return { products: [AMINE_SALT[amine][3], 'OH⁻'], cond: '⇌', rule: 'Tính base yếu của amine trong nước.' };
+        if (has('C6H5NH2') && has('Br2')) return { products: ['C6H2Br3NH2', 'HBr'], cond: '', rule: 'Aniline phản ứng thế với nước bromine tạo kết tủa trắng 2,4,6-tribromoaniline.' };
+        // 6. Carbohydrate
+        if (has('C6H12O6') && has('H2')) return { products: ['C6H14O6'], cond: 'Ni, t°', rule: 'Khử glucose bằng H₂ tạo sorbitol.' };
+        if (has('C12H22O11') && has('H2O')) return { products: ['C6H12O6'], cond: 'H⁺, t°', rule: 'Thủy phân saccharose / maltose tạo monosaccharide.' };
+        // 7. Đốt cháy (hữu cơ & đơn chất phi kim/kim loại)
+        if (has('O2')) {
+          const other = find(x => x !== 'O2');
+          if (other === 'H2') return { products: ['H2O'], cond: 't°', rule: 'Đốt cháy khí hydrogen.' };
+          if (other === 'S') return { products: ['SO2'], cond: 't°', rule: 'Đốt cháy lưu huỳnh.' };
+          if (other === 'P') return { products: ['P2O5'], cond: 't°', rule: 'Đốt cháy phosphorus.' };
+          if (other === 'CO') return { products: ['CO2'], cond: 't°', rule: 'Đốt cháy khí CO.' };
+          if (other === 'Fe') return { products: ['Fe3O4'], cond: 't°', rule: 'Đốt cháy Fe trong O₂ dư tạo Fe₃O₄.' };
+          if (other && METAL_V[other]) {
+            return { products: [makeSalt(other, METAL_V[other], 'O', 2)], cond: 't°', rule: 'Kim loại cháy trong khí oxygen.' };
+          }
+          if (other) {
+            const cnt = parseFormula(other); const els = Object.keys(cnt);
+            if (els.includes('C') && els.every(e => ['C','H','O','N'].includes(e))) {
+              const p = ['CO2']; if (cnt.H) p.push('H2O'); if (cnt.N) p.push('N2');
+              return { products: p, cond: 't°', rule: 'Đốt cháy hoàn toàn hợp chất hữu cơ.' };
+            }
+          }
+        }
+        // 8. Điện phân dung dịch
+        if (has('CuSO4') && has('H2O')) return { products: ['Cu', 'O2', 'H2SO4'], cond: 'đpdd trơ', rule: 'Điện phân dd CuSO₄ điện cực trơ.' };
+        if (has('NaCl') && has('H2O')) return { products: ['NaOH', 'H2', 'Cl2'], cond: 'đpdd có màng ngăn', rule: 'Điện phân dd NaCl bão hòa.' };
+        // 9. Vô cơ phổ thông (Acid, Base, Oxide, Muối, Kim loại)
+        const baseAny = find(x => BASE_MAP[x]);
+        const oxAny = find(x => OXIDE_MAP[x]);
+        const cbAny = find(x => CARB_MAP[x]);
+        const metAny = find(x => METAL_V[x]);
+        const saltAny = find(x => SALT_DISP[x]);
+        if (sAcid && baseAny) {
+          const [an, av] = STRONG_ACID[sAcid], [bm, bv] = BASE_MAP[baseAny];
+          return { products: [makeSalt(bm, bv, an, av), 'H2O'], cond: '', rule: 'Phản ứng trung hòa Acid + Base tạo muối + nước.' };
+        }
+        if (sAcid && oxAny) {
+          const [an, av] = STRONG_ACID[sAcid], [om, ov] = OXIDE_MAP[oxAny];
+          return { products: [makeSalt(om, ov, an, av), 'H2O'], cond: '', rule: 'Oxide base tác dụng với acid tạo muối + nước.' };
+        }
+        if (sAcid && cbAny) {
+          const [an, av] = STRONG_ACID[sAcid], [cm, cv] = CARB_MAP[cbAny];
+          return { products: [makeSalt(cm, cv, an, av), 'CO2', 'H2O'], cond: '', rule: 'Muối carbonate tác dụng với acid giải phóng khí CO₂.' };
+        }
+        if (sAcid && metAny) {
+          if (metAny === 'Cu' || metAny === 'Ag') return { error: `${metAny} đứng sau H trong dãy hoạt động hóa học nên không phản ứng với ${sAcid} loãng!` };
+          if (sAcid === 'HNO3') return { products: [makeSalt(metAny, metAny === 'Fe' ? 3 : METAL_V[metAny], 'NO3', 1), 'NO', 'H2O'], cond: '', rule: 'Kim loại tác dụng với HNO₃ loãng giải phóng khí NO.' };
+          const [an, av] = STRONG_ACID[sAcid];
+          return { products: [makeSalt(metAny, METAL_V[metAny], an, av), 'H2'], cond: '', rule: `Kim loại ${metAny} tác dụng với ${sAcid} giải phóng khí H₂.` };
+        }
+        if (metAny && has('H2O') && ['K','Na','Ca','Ba'].includes(metAny)) {
+          return { products: [makeSalt(metAny, METAL_V[metAny], 'OH', 1), 'H2'], cond: '', rule: `Kim loại ${metAny} phản ứng với nước ở nhiệt độ thường.` };
+        }
+        if (oxAny && has('H2O') && ['Na2O','K2O','CaO','BaO'].includes(oxAny)) {
+          const [om, ov] = OXIDE_MAP[oxAny];
+          return { products: [makeSalt(om, ov, 'OH', 1)], cond: '', rule: 'Oxide base tan trong nước tạo dung dịch kiềm.' };
+        }
+        if (metAny && saltAny && ACT_RANK[metAny] && !['K','Na','Ca','Ba'].includes(metAny)) {
+          const [sm, sv, sa, sav] = SALT_DISP[saltAny];
+          if (ACT_RANK[metAny] < ACT_RANK[sm]) {
+            return { products: [makeSalt(metAny, METAL_V[metAny], sa, sav), sm], cond: '', rule: `${metAny} mạnh hơn nên đẩy ${sm} ra khỏi dung dịch muối.` };
+          }
+          return { error: `${metAny} yếu hơn ${sm} nên không đẩy được ${sm} ra khỏi ${saltAny}!` };
+        }
+        if (saltAny && baseAny && ['NaOH','KOH','Ca(OH)2','Ba(OH)2'].includes(baseAny)) {
+          const [sm, sv, sa, sav] = SALT_DISP[saltAny], [bm, bv] = BASE_MAP[baseAny];
+          if (['Cu','Fe','Mg'].includes(sm)) return { products: [makeSalt(sm, sv, 'OH', 1), makeSalt(bm, bv, sa, sav)], cond: '', rule: 'Phản ứng trao đổi tạo kết tủa hydroxide.' };
+        }
+        if ((has('BaCl2') || has('Ba(NO3)2')) && (has('H2SO4') || has('Na2SO4') || has('K2SO4'))) {
+          const other = find(x => x !== 'BaCl2' && x !== 'Ba(NO3)2');
+          const cat = other === 'H2SO4' ? 'H' : other === 'Na2SO4' ? 'Na' : 'K';
+          const an = has('BaCl2') ? 'Cl' : 'NO3';
+          return { products: ['BaSO4', makeSalt(cat, 1, an, 1)], cond: '', rule: 'Trao đổi ion tạo kết tủa BaSO₄↓ trắng.' };
+        }
+        if (has('AgNO3') && (has('HCl') || has('NaCl') || has('KCl'))) {
+          const cat = has('HCl') ? 'H' : has('NaCl') ? 'Na' : 'K';
+          return { products: ['AgCl', makeSalt(cat, 1, 'NO3', 1)], cond: '', rule: 'Trao đổi ion tạo kết tủa AgCl↓ trắng.' };
+        }
+        if (has('CO2') && baseAny) {
+          const [bm, bv] = BASE_MAP[baseAny];
+          return { products: [makeSalt(bm, bv, 'CO3', 2), 'H2O'], cond: '', rule: 'CO₂ tác dụng với dung dịch kiềm tạo muối carbonate + nước.' };
+        }
+        if (metAny && has('Cl2')) return { products: [makeSalt(metAny, metAny === 'Fe' ? 3 : METAL_V[metAny], 'Cl', 1)], cond: 't°', rule: 'Kim loại phản ứng với khí chlorine.' };
+        if (has('H2') && has('Cl2')) return { products: ['HCl'], cond: 'ánh sáng', rule: 'Tổng hợp khí HCl.' };
+        if (has('N2') && has('H2')) return { products: ['NH3'], cond: 'xt, t°, p', rule: 'Tổng hợp ammonia.' };
+      }
+      if (reactants.length === 3) {
+        const pep3 = find(x => PEPTIDE_COUNTS[x]);
+        if (pep3 && has('H2O') && has('HCl')) {
+          const prods = [...new Set(pep3.split('-').map(u => PEPTIDE_UNITS[u].hcl))];
+          return { products: prods, cond: 't°', rule: `Thủy phân hoàn toàn ${pep3} trong dung dịch HCl tạo muối hydrochloride của α-amino acid.` };
+        }
+      }
+      if (reactants.length === 1) {
+        const r = reactants[0];
+        if (r === 'C6H12O6') return { products: ['C2H5OH', 'CO2'], cond: 'enzyme', rule: 'Lên men rượu từ glucose.' };
+        if (r === 'Al2O3') return { products: ['Al', 'O2'], cond: 'đpnc, cryolite', rule: 'Điện phân nóng chảy Al₂O₃.' };
+        if (r === 'NaCl') return { products: ['Na', 'Cl2'], cond: 'đpnc', rule: 'Điện phân nóng chảy NaCl.' };
+        if (r === 'H2O') return { products: ['H2', 'O2'], cond: 'đp', rule: 'Điện phân nước.' };
+        if (r === 'CaCO3') return { products: ['CaO', 'CO2'], cond: 't°', rule: 'Nhiệt phân đá vôi CaCO₃.' };
+        if (r === 'BaCO3') return { products: ['BaO', 'CO2'], cond: 't°', rule: 'Nhiệt phân BaCO₃.' };
+        if (r === 'NaHCO3') return { products: ['Na2CO3', 'CO2', 'H2O'], cond: 't°', rule: 'Nhiệt phân muối NaHCO₃.' };
+        if (r === 'Cu(OH)2') return { products: ['CuO', 'H2O'], cond: 't°', rule: 'Nhiệt phân Cu(OH)₂.' };
+        if (r === 'Fe(OH)3') return { products: ['Fe2O3', 'H2O'], cond: 't°', rule: 'Nhiệt phân Fe(OH)₃.' };
+        if (r === 'Al(OH)3') return { products: ['Al2O3', 'H2O'], cond: 't°', rule: 'Nhiệt phân Al(OH)₃.' };
+      }
+      return null;
+    }
+
+    const BAL_PRESETS = [
+      { label: 'Tristearin + NAOH', eq: '(C17H35COO)3C3H5 + NAOH', val: '89' },
+      { label: 'CH₃COOC₂H₅ + NaOH', eq: 'CH3COOC2H5 + NaOH', val: '8.8' },
+      { label: 'Gly-Ala + NaOH', eq: 'Gly-Ala + NaOH', val: '14.6' },
+      { label: 'Lysine + HCl', eq: 'lysine + HCl', val: '14.6' },
+      { label: 'CH₃COOH + H₂O', eq: 'CH3COOH + H2O', val: '6' },
+      { label: 'CH₃COOH + NaOH', eq: 'CH3COOH + NaOH', val: '6' },
+      { label: 'CH₃COOH + C₂H₅OH', eq: 'CH3COOH + C2H5OH', val: '6' },
+      { label: 'Đốt C₃H₆O₂', eq: 'C3H6O2 + O2', val: '7.4' },
+      { label: 'C₃H₇NH₂ + HCl', eq: 'C3H7NH2 + HCl', val: '5.9' },
+      { label: 'Fe + HCl', eq: 'Fe + HCl', val: '5.6' },
+      { label: 'Đpdd CuSO₄', eq: 'CuSO4 + H2O', val: '16' },
+      { label: 'Lên men glucose', eq: 'C6H12O6', val: '36' }
+    ];
+
+    let curBal = null;
+    let rightAutoFilled = false;
+    function onBalLeftInput() {
+      // Nếu ô phải là kết quả máy tự điền trước đó thì tự xóa khi user đổi chất tham gia
+      if (rightAutoFilled) {
+        document.getElementById('bal-right').value = '';
+        rightAutoFilled = false;
+      }
+    }
+    function onBalRightInput() { rightAutoFilled = false; }
+    function clearBalRight() {
+      const rEl = document.getElementById('bal-right');
+      rEl.value = '';
+      rightAutoFilled = false;
+      rEl.focus();
+    }
+
+    function runBalancer(presetVal) {
+      const err = document.getElementById('bal-error');
+      const info = document.getElementById('bal-auto-info');
+      const wrap = document.getElementById('bal-result-wrap');
+      const rEl = document.getElementById('bal-right');
+      err.classList.add('hidden'); info.classList.add('hidden');
+      let rawLeft = (document.getElementById('bal-left').value || '').trim();
+      let rawRight = (rEl.value || '').trim();
+      if (!rawLeft) return;
+      try {
+        // Nếu người dùng lỡ gõ dấu mũi tên trong ô trái thì tự tách sang ô phải (tránh cắt nhầm dấu '=' nối đôi)
+        if (/->|=>|→|\s+=\s+/.test(rawLeft)) {
+          const sp = rawLeft.split(/\s*(?:->|=>|→|\s=\s)\s*/);
+          rawLeft = (sp[0] || '').trim();
+          if (!rawRight && sp[1]) { rawRight = sp[1].trim(); rightAutoFilled = false; }
+          document.getElementById('bal-left').value = rawLeft;
+          rEl.value = rawRight;
+        }
+        let left = rawLeft.split(/\s*\+\s*/).filter(Boolean).map(normFormula);
+        left.forEach(parseFormula);
+        let right = [], cond = '', note = '';
+        if (!rawRight) {
+          const pred = predictProducts(left);
+          if (!pred) throw new Error('Máy chưa nhận diện tự động được cặp chất này. Bạn hãy điền sản phẩm vào ô bên phải để cân bằng nhé!');
+          if (pred.error) throw new Error(pred.error);
+          right = pred.products; cond = pred.cond; note = pred.rule;
+          rEl.value = right.join(' + ');
+          rightAutoFilled = true;
+          rEl.classList.add('border-emerald-400', 'dark:border-emerald-600');
+          setTimeout(() => rEl.classList.remove('border-emerald-400', 'dark:border-emerald-600'), 900);
+        } else {
+          right = rawRight.split(/\s*\+\s*/).filter(Boolean).map(normFormula);
+        }
+        const lCounts = left.map(parseFormula);
+        const rCounts = right.map(parseFormula);
+        const allCounts = [...lCounts, ...rCounts];
+        const { coeffs, elements } = balanceMatrix(allCounts, left.length);
+        const masses = allCounts.map(sc => Object.entries(sc).reduce((s, [e, q]) => s + ATOMIC_MASS[e] * q, 0));
+        curBal = { left, right, lCounts, rCounts, coeffs, elements, masses, cond };
+        wrap.classList.remove('hidden');
+        if (note) { info.innerHTML = `<strong>Nhận diện:</strong> ${note}`; info.classList.remove('hidden'); }
+
+        const nL = left.length;
+        const fmtSide = (arr, off) => arr.map((f, i) => `${coeffs[off + i] > 1 ? `<span class="text-emerald-600 dark:text-emerald-400 font-extrabold mr-0.5">${coeffs[off + i]}</span>` : ''}${fmtHtml(f)}`).join('<span class="mx-1.5 text-slate-400 font-normal">+</span>');
+        document.getElementById('bal-eq-display').innerHTML = `${fmtSide(left, 0)}<span class="rxn-arrow text-emerald-600 dark:text-emerald-400 mx-2">${cond ? `<span class="cond">${cond}</span>` : ''}<span class="shaft"></span></span>${fmtSide(right, nL)}`;
+
+        document.getElementById('bal-verify-body').innerHTML = elements.map(el => {
+          const sL = lCounts.reduce((s, sc, i) => s + (sc[el] || 0) * coeffs[i], 0);
+          const sR = rCounts.reduce((s, sc, i) => s + (sc[el] || 0) * coeffs[nL + i], 0);
+          return `<tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono font-bold">${el}</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">${sL}</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">${sR}</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600">${sL === sR ? '✓ Khớp' : '✗'}</td></tr>`;
+        }).join('');
+
+        const all = [...left, ...right];
+        document.getElementById('stoich-known').innerHTML = all.map((f, i) => `<option value="${i}">[${i < nL ? 'Tham gia' : 'Sản phẩm'}] ${f} (M=${fmtVi(masses[i], 2)})</option>`).join('');
+        if (presetVal) document.getElementById('stoich-val').value = presetVal;
+        calcStoich();
+      } catch (e) {
+        err.textContent = e.message; err.classList.remove('hidden'); wrap.classList.add('hidden');
+      }
+    }
+
+    function calcStoich() {
+      if (!curBal) return;
+      const all = [...curBal.left, ...curBal.right];
+      const kIdx = parseInt(document.getElementById('stoich-known').value, 10) || 0;
+      const mode = document.getElementById('stoich-mode').value;
+      const val = parseNum('stoich-val');
+      if (isNaN(val) || val < 0) return;
+      const nKnown = mode === 'm' ? val / curBal.masses[kIdx] : mode === 'n' ? val : val / 24.79;
+      const kCoeff = curBal.coeffs[kIdx];
+      document.getElementById('stoich-body').innerHTML = all.map((f, i) => {
+        const n = nKnown * (curBal.coeffs[i] / kCoeff);
+        const m = n * curBal.masses[i];
+        return `<tr class="${i === kIdx ? 'bg-indigo-50 dark:bg-indigo-950/40 font-semibold' : ''}">
+          <td class="p-2 border border-slate-200 dark:border-slate-700 chem">${fmtHtml(f)}</td>
+          <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono font-bold text-emerald-600">${curBal.coeffs[i]}</td>
+          <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">${fmtVi(curBal.masses[i], 2)}</td>
+          <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono font-bold text-indigo-700 dark:text-indigo-300">${fmtVi(n, 4)}</td>
+          <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono font-bold">${fmtVi(m, 3)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function copyBalancedEq() {
+      if (!curBal) return;
+      const { left, right, coeffs, cond } = curBal;
+      const fmt = (arr, off) => arr.map((f, i) => (coeffs[off + i] > 1 ? coeffs[off + i] : '') + f).join(' + ');
+      const text = `${fmt(left, 0)}${cond ? ` —(${cond})→ ` : ' → '}${fmt(right, left.length)}`;
+      copyText(text, 'Đã copy: ' + text);
+    }
+    function copyText(text, toastMsg) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(toastMsg || ('Đã copy: ' + text)); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 6. TAB 5 & TAB 4 PICKER — TRA CỨU TÊN CHẤT → CTCT / CTPT / M
+    // =========================================================================
+    let lkCat = 'all';
+    let lkSelectedIdx = 5; // Mặc định hiển thị Ethyl acetate
+
+    function buildGroupedOptions(list) {
+      const order = ['ester', 'amino', 'peptide', 'amine', 'reagent'];
+      return order.map(cat => {
+        const rows = list.map((item, idx) => ({ item, idx })).filter(x => x.item.cat === cat);
+        if (!rows.length) return '';
+        return `<optgroup label="${CAT_LABELS[cat]}">${rows.map(x => `<option value="${x.idx}">${x.item.name} — ${x.item.eqFormula} (M=${x.item.M})</option>`).join('')}</optgroup>`;
+      }).join('');
+    }
+
+    function initLookup() {
+      const balPicker = document.getElementById('bal-chem-picker');
+      balPicker.innerHTML = `<option value="">— Đề chỉ cho tên? Chọn nhanh chất (Ester · AA · Peptide · Amine) —</option>${buildGroupedOptions(BAL_PICK_LIST)}`;
+      const lkSel = document.getElementById('lk-select');
+      lkSel.innerHTML = buildGroupedOptions(CHEM_DB);
+      lkSel.value = lkSelectedIdx;
+      setLookupCat('all');
+      renderLookupDetail(lkSelectedIdx);
+    }
+
+    function updateBalPickerPreview() {
+      const raw = document.getElementById('bal-chem-picker').value;
+      const box = document.getElementById('bal-pick-preview');
+      if (raw === '') { box.classList.add('hidden'); return; }
+      const item = BAL_PICK_LIST[parseInt(raw, 10)];
+      if (!item) return;
+      box.innerHTML = `<strong>${item.name}:</strong> CTCT <code>${fmtDisplay(item.ctct)}</code> · CTPT <code>${fmtDisplay(item.ctpt)}</code> · <strong>M = ${item.M}</strong>${item.note ? ` · <span class="text-slate-500 dark:text-slate-400">${item.note}</span>` : ''}`;
+      box.classList.remove('hidden');
+    }
+
+    function addPickedChem(replace) {
+      const raw = document.getElementById('bal-chem-picker').value;
+      if (raw === '') { showToast('Hãy chọn một chất trong danh sách trước!'); return; }
+      const item = BAL_PICK_LIST[parseInt(raw, 10)];
+      const leftEl = document.getElementById('bal-left');
+      const cur = (leftEl.value || '').trim();
+      leftEl.value = (replace || !cur) ? item.eqFormula : `${cur} + ${item.eqFormula}`;
+      onBalLeftInput();
+      showToast(`Đã điền ${item.name} (${item.eqFormula}) vào ô trái`);
+      leftEl.focus();
+    }
+
+    function openLookupCat(cat) {
+      switchTab('lookup');
+      setLookupCat(cat);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLookupCat(cat) {
+      lkCat = cat;
+      document.querySelectorAll('.lk-cat-btn').forEach(b => {
+        const active = b.dataset.cat === cat;
+        b.className = `lk-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+          active ? 'bg-violet-600 text-white border-violet-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-violet-500'
+        }`;
+      });
+      renderLookupTable();
+    }
+
+    function onLookupSelect() {
+      const idx = parseInt(document.getElementById('lk-select').value, 10);
+      if (!isNaN(idx)) { lkSelectedIdx = idx; renderLookupDetail(idx); }
+    }
+
+    function renderLookupDetail(idx) {
+      const item = CHEM_DB[idx];
+      if (!item) return;
+      const badgeColors = {
+        ester: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300',
+        amino: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300',
+        peptide: 'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/50 dark:text-fuchsia-300',
+        amine: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300'
+      };
+      document.getElementById('lk-detail').innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-bold ${badgeColors[item.cat]} mb-1">${CAT_LABELS[item.cat]}</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${item.name}</h3>
+            <div class="text-[11.5px] text-slate-500 dark:text-slate-400">Tên khác / tên hay gặp: ${item.alt}</div>
+          </div>
+          <span class="px-3 py-1 rounded-xl bg-violet-600 text-white font-mono font-extrabold text-sm">M = ${item.M} g/mol</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-violet-200 dark:border-violet-800/60"><span class="text-[11px] font-bold text-slate-400 block">CTCT thu gọn</span><strong class="font-mono text-violet-700 dark:text-violet-300 break-all">${fmtDisplay(item.ctct)}</strong></div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-violet-200 dark:border-violet-800/60"><span class="text-[11px] font-bold text-slate-400 block">CTPT</span><strong class="font-mono text-slate-800 dark:text-slate-100">${fmtDisplay(item.ctpt)}</strong></div>
+        </div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>Lưu ý cần nhớ:</strong> ${item.note}</div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="useChemInBalancer(${idx})" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">⚡ Đưa vào cân bằng PT</button>
+          <button type="button" onclick="copyChemField(${idx}, 'ctct')" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-violet-500 text-xs font-bold transition">📋 Copy CTCT</button>
+          <button type="button" onclick="copyChemField(${idx}, 'ctpt')" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-violet-500 text-xs font-bold transition">📋 Copy CTPT</button>
+        </div>`;
+    }
+
+    function renderLookupTable() {
+      const q = stripVn(document.getElementById('lk-search').value || '').trim();
+      const rows = CHEM_DB.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+        if (lkCat !== 'all' && item.cat !== lkCat) return false;
+        if (!q) return true;
+        const hay = stripVn(`${item.name} ${item.alt} ${item.ctct} ${item.ctpt} ${item.M} ${item.note}`);
+        return hay.includes(q);
+      });
+      const tbody = document.getElementById('lk-tbody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">Không tìm thấy chất nào khớp từ khóa "${q}".</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(({ item, idx }) => `
+        <tr onclick="lkSelectedIdx=${idx};document.getElementById('lk-select').value=${idx};renderLookupDetail(${idx})" class="cursor-pointer border-b border-slate-100 dark:border-slate-800 hover:bg-violet-50/60 dark:hover:bg-violet-950/30 transition ${idx === lkSelectedIdx ? 'bg-violet-50/50 dark:bg-violet-950/25' : ''}">
+          <td class="p-2.5"><div class="font-bold text-slate-900 dark:text-slate-100">${item.name}</div><div class="text-[10.5px] text-slate-400">${item.alt}</div></td>
+          <td class="p-2.5 font-mono font-semibold text-violet-700 dark:text-violet-300 chem whitespace-nowrap">${fmtDisplay(item.ctct)}</td>
+          <td class="p-2.5 text-center font-mono chem whitespace-nowrap">${fmtDisplay(item.ctpt)}</td>
+          <td class="p-2.5 text-center font-mono font-bold">${item.M}</td>
+          <td class="p-2.5 text-[11px] text-slate-600 dark:text-slate-300">${item.note}</td>
+          <td class="p-2.5 text-center whitespace-nowrap" onclick="event.stopPropagation()">
+            <button type="button" onclick="useChemInBalancer(${idx})" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">⚡ Cân bằng</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function useChemInBalancer(idx) {
+      const item = CHEM_DB[idx];
+      if (!item) return;
+      document.getElementById('bal-left').value = item.eqFormula;
+      onBalLeftInput();
+      document.getElementById('bal-chem-picker').value = idx;
+      updateBalPickerPreview();
+      switchTab('balancer');
+      showToast(`Đã đưa ${item.name} sang ô cân bằng — chọn thêm chất thứ 2 rồi bấm Hoàn thiện!`);
+      document.getElementById('bal-left').focus();
+    }
+
+    function copyChemField(idx, field) {
+      const item = CHEM_DB[idx];
+      if (!item) return;
+      copyText(item[field], `Đã copy ${field.toUpperCase()}: ${item[field]}`);
+    }
+
+    // INIT
+    window.addEventListener('load', () => {
+      document.getElementById('bal-presets').innerHTML = BAL_PRESETS.map((p, i) => `<button type="button" onclick="document.getElementById('bal-left').value='${p.eq}';document.getElementById('bal-right').value='';runBalancer('${p.val}')" class="px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">${p.label}</button>`).join('');
+      switchTab('ester');
+      solveE1();
+      solveE2();
+      solveAmine();
+      initPinSelects();
+      initLookup();
+      runBalancer('89');
+    });
+  </script>
+</body>
+</html>
